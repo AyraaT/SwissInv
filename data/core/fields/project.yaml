@@ -16,10 +16,10 @@ fields:
   group: identification
   format: text
   definition:
-    de: Bezeichnung des Projekts, unter dem ein oder mehrere Quellobjekte zusammengefasst werden
-    fr: Désignation du projet regroupant un ou plusieurs bâtiments sources
-    it: Denominazione del progetto che raggruppa uno o più edifici di origine
-    en: Name of the project under which one or more donor buildings are grouped
+    de: Name des Projekts, für welches z. B. ein Wiederverwendungs-Audit durchgeführt wurde
+    fr: Nom du projet pour lequel, par exemple, un audit de réemploi a été réalisé
+    it: Nome del progetto per il quale è stato svolto, ad esempio, un audit di riuso
+    en: Name of the project for which, for example, a reuse audit was carried out
 - key: projectId
   label:
     de: Projekt-ID
@@ -29,10 +29,10 @@ fields:
   group: identification
   format: text
   definition:
-    de: Kennung des Projekts; Format und Vergabe der ID sind durch den Swiss Inv nicht vorgegeben
-    fr: Identifiant du projet; le format et l'attribution de l'ID ne sont pas prescrits par le Swiss Inv
-    it: Identificativo del progetto; il formato e l'assegnazione dell'ID non sono prescritti dallo Swiss Inv
-    en: Identifier of the project; format and assignment of the ID are not prescribed by Swiss Inv
+    de: Projekt-ID des Projekts, für welches z. B. ein Wiederverwendungs-Audit durchgeführt wurde
+    fr: Identifiant du projet pour lequel, par exemple, un audit de réemploi a été réalisé
+    it: Identificativo del progetto per il quale è stato svolto, ad esempio, un audit di riuso
+    en: ID of the project for which, for example, a reuse audit was carried out
 - key: projectOwner
   label:
     de: Eigentümerin
@@ -42,10 +42,10 @@ fields:
   group: participants
   format: contact
   definition:
-    de: Eigentümerin der betroffenen Quellobjekte
-    fr: Propriétaire des bâtiments sources concernés
-    it: Proprietario degli edifici di origine interessati
-    en: Owner of the donor buildings concerned
+    de: Angaben zur Eigentümerin der Quellobjekte
+    fr: Indications sur la propriétaire des bâtiments sources
+    it: Indicazioni sulla proprietaria degli edifici di origine
+    en: Details of the owner of the donor buildings
 - key: projectPlanner
   label:
     de: Planerin
@@ -55,10 +55,10 @@ fields:
   group: participants
   format: contact
   definition:
-    de: Planerin des Um- oder Rückbaus
-    fr: Bureau chargé de la planification de la transformation ou de la déconstruction
-    it: Progettista della trasformazione o della decostruzione
-    en: Planner of the conversion or deconstruction
+    de: Angaben zur Planerin für den Rück- oder Umbau der Quellobjekte
+    fr: Indications sur la planificatrice de la déconstruction ou de la transformation des bâtiments sources
+    it: Indicazioni sulla progettista della decostruzione o della trasformazione degli edifici di origine
+    en: Details of the planner of the deconstruction or conversion of the donor buildings
 - key: projectAuditClient
   label:
     de: Auftraggeberin
@@ -81,7 +81,7 @@ fields:
   group: participants
   format: contact
   definition:
-    de: Auftragnehmerin, die das Wiederverwendungs-Audit durchführt
-    fr: Mandataire qui réalise l'audit de réemploi
-    it: Mandatario che esegue l'audit di riuso
+    de: Auftragnehmerin des Wiederverwendungs-Audits
+    fr: Mandataire de l'audit de réemploi
+    it: Mandataria dell'audit di riuso
     en: Contractor carrying out the reuse audit

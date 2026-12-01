@@ -224,16 +224,16 @@ formats:
       number_format: '0'
   date:
     label:
-      de: JJJJ-MM-TT
-      fr: AAAA-MM-JJ
-      it: AAAA-MM-GG
-      en: YYYY-MM-DD
+      de: DD.MM.JJJJ
+      fr: JJ.MM.AAAA
+      it: GG.MM.AAAA
+      en: DD.MM.YYYY
     schema:
       type: string
-      format: date
+      pattern: ^\d{2}\.\d{2}\.\d{4}$
     excel:
       width: 14
-      number_format: YYYY-MM-DD
+      number_format: DD.MM.YYYY
   postalCode:
     label:
       de: Postleitzahl
@@ -244,6 +244,17 @@ formats:
       type: string
     excel:
       width: 12
+  coordinate:
+    label:
+      de: Koordinate
+      fr: Coordonnée
+      it: Coordinata
+      en: Coordinate
+    schema:
+      type: number
+    excel:
+      width: 14
+      number_format: '0.000000'
 obligations:
   muss:
     label:

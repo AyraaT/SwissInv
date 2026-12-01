@@ -14,17 +14,17 @@ Version: `2.0.0-draft`
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nom du projet | `projectName` | Texte libre (une ligne) | Noyau | Obligatoire | Obligatoire | Désignation du projet regroupant un ou plusieurs bâtiments sources |
-| ID du projet | `projectId` | Texte libre (une ligne) | Noyau |  |  | Identifiant du projet; le format et l'attribution de l'ID ne sont pas prescrits par le Swiss Inv |
+| Nom du projet | `projectName` | Texte libre (une ligne) | Noyau | Obligatoire | Obligatoire | Nom du projet pour lequel, par exemple, un audit de réemploi a été réalisé |
+| ID du projet | `projectId` | Texte libre (une ligne) | Noyau |  |  | Identifiant du projet pour lequel, par exemple, un audit de réemploi a été réalisé |
 
 ### Intervenants du projet
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Propriétaire | `projectOwner` | Contact | Noyau | Obligatoire | Obligatoire | Propriétaire des bâtiments sources concernés |
-| Planificateur | `projectPlanner` | Contact | Noyau |  |  | Bureau chargé de la planification de la transformation ou de la déconstruction |
+| Propriétaire | `projectOwner` | Contact | Noyau | Obligatoire | Obligatoire | Indications sur la propriétaire des bâtiments sources |
+| Planificateur | `projectPlanner` | Contact | Noyau |  |  | Indications sur la planificatrice de la déconstruction ou de la transformation des bâtiments sources |
 | Mandant | `projectAuditClient` | Contact | Noyau | Obligatoire | Obligatoire | Mandant de l'audit de réemploi |
-| Mandataire | `projectAuditor` | Contact | Noyau | Obligatoire | Obligatoire | Mandataire qui réalise l'audit de réemploi |
+| Mandataire | `projectAuditor` | Contact | Noyau | Obligatoire | Obligatoire | Mandataire de l'audit de réemploi |
 
 ## Champs de données Contacts
 
@@ -32,26 +32,26 @@ Version: `2.0.0-draft`
 
 | Champ | Clé | Format | Niveau | Définition |
 | --- | --- | --- | --- | --- |
-| Nom | `contactName` | Texte libre (une ligne) | Noyau | Prénom et nom de la personne de contact |
-| Rôle dans le projet | `contactRole` | Texte libre (une ligne) | Noyau | Rôle ou fonction de la personne de contact dans le projet |
+| Nom | `{prefix}Name` | Texte libre (une ligne) | Noyau | Prénom et nom de la personne de contact |
+| Rôle dans le projet | `{prefix}Role` | Texte libre (une ligne) | Noyau | Rôle de la personne de contact ou de l'entreprise dans le projet |
 
 ### Adresse
 
 | Champ | Clé | Format | Niveau | Définition |
 | --- | --- | --- | --- | --- |
-| Entreprise | `contactCompany` | Texte libre (plusieurs lignes) | Noyau | Nom de l'entreprise ou de l'organisation |
-| Rue | `contactStreet` | Texte libre (une ligne) | Noyau | Nom de la rue de l'adresse de la personne de contact |
-| Numéro | `contactHouseNumber` | Texte libre (une ligne) | Noyau | Numéro de maison de l'adresse de la personne de contact |
-| Code postal | `contactPostalCode` | Code postal | Noyau | Code postal de l'adresse de la personne de contact |
-| Localité | `contactCity` | Texte libre (une ligne) | Noyau | Localité de l'adresse de la personne de contact |
-| Pays | `contactCountry` | Code pays selon ISO 3166 | Noyau | Pays de l'adresse de la personne de contact sous forme de code pays à deux lettres selon ISO 3166-1 (p. ex. CH) |
+| Entreprise | `{prefix}Company` | Texte libre (plusieurs lignes) | Noyau | Nom complet de l'entreprise |
+| Rue | `{prefix}Street` | Texte libre (une ligne) | Noyau | Les indications d'adresse se rapportent en règle générale à l'adresse de l'entreprise |
+| Numéro | `{prefix}HouseNumber` | Texte libre (une ligne) | Noyau | Numéro de maison de l'adresse de la personne de contact ou de l'entreprise |
+| Code postal | `{prefix}PostalCode` | Code postal | Noyau | Code postal de l'adresse de la personne de contact ou de l'entreprise |
+| Localité | `{prefix}City` | Texte libre (une ligne) | Noyau | Localité de l'adresse de la personne de contact ou de l'entreprise |
+| Pays | `{prefix}Country` | Code pays selon ISO 3166 | Noyau | Pays de l'adresse de la personne de contact ou de l'entreprise sous forme de code pays à deux lettres selon ISO 3166-1 (p. ex. CH) |
 
 ### Coordonnées
 
 | Champ | Clé | Format | Niveau | Définition |
 | --- | --- | --- | --- | --- |
-| Téléphone | `contactPhone` | Numéro de téléphone | Noyau | Numéro de téléphone de la personne de contact, si possible au format international avec indicatif du pays |
-| E-mail | `contactEmail` | Adresse e-mail | Noyau | Adresse e-mail de la personne de contact |
+| Téléphone | `{prefix}Phone` | Numéro de téléphone | Noyau | Un numéro de téléphone de la personne de contact ou de l'entreprise |
+| E-mail | `{prefix}Email` | Adresse e-mail | Noyau | Une adresse e-mail de la personne de contact ou de l'entreprise |
 
 ## Champs de données Bâtiments sources
 
@@ -59,39 +59,42 @@ Version: `2.0.0-draft`
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| EGID | `donorBuildingEgid` | Texte libre (une ligne) | Noyau |  | Obligatoire | Identificateur fédéral de bâtiment: numéro d'identification du bâtiment dans le RegBL fédéral. Source: catalogue des caractères RegBL 5.0, caractère EGID. |
-| EGRID | `donorBuildingEgrid` | Texte libre (une ligne) | Noyau |  | Obligatoire | Identificateur fédéral (E-GRID) de l'immeuble (bien-fonds), objet de la propriété foncière, sur lequel le bâtiment est construit. Source: catalogue des caractères RegBL 5.0, caractère GEGRID. |
-| Rue | `donorBuildingStreet` | Texte libre (une ligne) | Noyau | Obligatoire | Obligatoire | Nom de la rue de l'adresse du bâtiment source |
+| EGID | `donorBuildingEgid` | Texte libre (une ligne) | Noyau |  | Obligatoire | Identificateur fédéral de bâtiment; indiquer au maximum un EGID. Source: catalogue des caractères RegBL 5.0, caractère EGID. |
+| EGRID | `donorBuildingEgrid` | Texte libre (une ligne) | Noyau |  | Obligatoire | Identificateur fédéral des immeubles; indiquer au maximum un EGRID. Source: catalogue des caractères RegBL 5.0, caractère GEGRID. |
+| Rue | `donorBuildingStreet` | Texte libre (une ligne) | Noyau | Obligatoire | Obligatoire | Les indications se rapportent à l'adresse du bâtiment source; en cas de plusieurs adresses, remplir tous les champs pour une adresse appropriée et indiquer les autres adresses dans le champ «Informations complémentaires sur l'adresse» |
 | Numéro | `donorBuildingHouseNumber` | Texte libre (une ligne) | Noyau | Obligatoire | Obligatoire | Numéro de maison de l'adresse du bâtiment source |
 | Code postal | `donorBuildingPostalCode` | Code postal | Noyau | Obligatoire | Obligatoire | Code postal de l'adresse du bâtiment source |
 | Localité | `donorBuildingCity` | Texte libre (une ligne) | Noyau | Obligatoire | Obligatoire | Localité de l'adresse du bâtiment source |
 | Pays | `donorBuildingCountry` | Code pays selon ISO 3166 | Noyau | Recommandé | Recommandé | Pays de l'adresse du bâtiment source sous forme de code pays à deux lettres selon ISO 3166-1 (p. ex. CH) |
+| Informations complémentaires sur l'adresse | `donorBuildingAddressNotes` | Texte libre (plusieurs lignes) | Noyau |  |  | Indications complémentaires sur l'adresse, par exemple autres adresses du bâtiment source |
+| Latitude | `donorBuildingLatitude` | Coordonnée | Noyau |  |  | Les indications se rapportent à l'adresse du bâtiment source; indiquer au maximum une paire de coordonnées (une valeur numérique par champ); système de référence: WGS84 (EPSG:4326) |
+| Longitude | `donorBuildingLongitude` | Coordonnée | Noyau |  |  | Les indications se rapportent à l'adresse du bâtiment source; indiquer au maximum une paire de coordonnées (une valeur numérique par champ); système de référence: WGS84 (EPSG:4326) |
 
 ### Données du bâtiment
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Classe de bâtiment | `donorBuildingGklas` | Liste de sélection → [gwr-gklas](#list-gwr-gklas) | Noyau | Recommandé | Recommandé | Ventilation des bâtiments selon la classification d'Eurostat. Source: catalogue des caractères RegBL 5.0, caractère GKLAS. |
-| Catégorie de bâtiment | `donorBuildingGkat` | Liste de sélection → [gwr-gkat](#list-gwr-gkat) | Noyau | Recommandé | Recommandé | Subdivision des bâtiments selon leur affectation. Source: catalogue des caractères RegBL 5.0, caractère GKAT. |
+| Classe d'ouvrage | `donorBuildingGklas` | Liste de sélection → [gwr-gklas](#list-gwr-gklas) | Noyau | Recommandé | Recommandé | Ventilation des bâtiments selon la classification d'Eurostat. Source: catalogue des caractères RegBL 5.0, caractère GKLAS. |
+| Type d'utilisation | `donorBuildingGkat` | Liste de sélection → [gwr-gkat](#list-gwr-gkat) | Noyau | Recommandé | Recommandé | Subdivision des bâtiments selon leur affectation. Source: catalogue des caractères RegBL 5.0, caractère GKAT. |
 | Epoque de construction | `donorBuildingGbaup` | Liste de sélection → [gwr-gbaup](#list-gwr-gbaup) | Noyau | Recommandé | Recommandé | Indication sur l'époque de l'achèvement du bâtiment. Source: catalogue des caractères RegBL 5.0, caractère GBAUP. |
-| Mode de construction | `donorBuildingConstructionType` | Liste de sélection → [construction-type](#list-construction-type) | Noyau | Recommandé | Recommandé | Mode de construction ou structure porteuse prédominante du bâtiment, par exemple construction massive, à ossature ou en bois |
-| Année de construction du bâtiment | `donorBuildingGbauj` | AAAA | Noyau | Recommandé | Recommandé | Indication sur l'année de l'achèvement du bâtiment. Source: catalogue des caractères RegBL 5.0, caractère GBAUJ. |
-| Volume du bâtiment | `donorBuildingGvol` | Valeur numérique [m³] | Noyau | Recommandé | Recommandé | Indication sur le volume du bâtiment. Source: catalogue des caractères RegBL 5.0, caractère GVOL. |
-| Surface du bâtiment | `donorBuildingGarea` | Valeur numérique [m²] | Noyau | Recommandé | Recommandé | Surface du bâtiment en mètres carrés. Source: catalogue des caractères RegBL 5.0, caractère GAREA. |
-| Nombre de niveaux | `donorBuildingGastw` | Valeur numérique | Noyau | Recommandé | Recommandé | Nombre d'étages et de sous-sols, rez-de-chaussée inclus. Source: catalogue des caractères RegBL 5.0, caractère GASTW. |
-| Date de construction | `donorBuildingConstructionDate` | AAAA-MM-JJ | Extension |  |  | Date d'achèvement du bâtiment, si elle est connue plus précisément que l'année de construction |
+| Mode de construction | `donorBuildingConstructionType` | Liste de sélection → [construction-type](#list-construction-type) | Noyau | Recommandé | Recommandé | Mode de construction ou structure porteuse prédominante du bâtiment selon le catalogue des caractères RegBL ou SIA 180, par exemple construction massive, à ossature ou en bois |
+| Année de construction | `donorBuildingGbauj` | AAAA | Noyau | Recommandé | Recommandé | Indication sur l'année de l'achèvement du bâtiment. Source: catalogue des caractères RegBL 5.0, caractère GBAUJ. |
+| Volume du bâtiment | `donorBuildingGvol` | Valeur numérique [m³] | Noyau | Recommandé | Recommandé | Volume du bâtiment selon le catalogue des caractères RegBL 5.0 (caractère GVOL) ou SIA 416 |
+| Surface de plancher | `donorBuildingGarea` | Valeur numérique [m²] | Noyau | Recommandé | Recommandé | Surface de plancher du bâtiment selon le catalogue des caractères RegBL 5.0 (caractère GAREA) ou SIA 416 |
+| Nombre d'étages complets | `donorBuildingGastw` | Valeur numérique | Noyau | Recommandé | Recommandé | Nombre d'étages et de sous-sols, rez-de-chaussée inclus. Source: catalogue des caractères RegBL 5.0, caractère GASTW. |
+| Date de construction | `donorBuildingConstructionDate` | JJ.MM.AAAA | Extension |  |  | Date d'achèvement du bâtiment, si elle est connue plus précisément que l'année de construction |
 
 ### Détails
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Transformations antérieures | `donorBuildingPreviousRenovations` | Texte libre (plusieurs lignes) | Noyau |  |  | Transformations, rénovations ou agrandissements antérieurs connus du bâtiment, si possible avec l'année |
-| Accès | `donorBuildingAccess` | Texte libre (plusieurs lignes) | Noyau |  | Obligatoire | Accessibilité du bâtiment pour le démontage et l'évacuation, par exemple accès routier, ascenseur, emplacement pour grue |
-| Informations complémentaires | `donorBuildingDetails` | Texte libre (plusieurs lignes) | Noyau |  |  | Autres indications pertinentes sur le bâtiment source qui ne sont pas couvertes par les autres champs |
+| Transformations antérieures | `donorBuildingPreviousRenovations` | Texte libre (plusieurs lignes) | Noyau |  |  | Liste chronologique de toutes les transformations connues |
+| Accès | `donorBuildingAccess` | Texte libre (plusieurs lignes) | Noyau |  | Obligatoire | Indications sur la desserte pouvant être pertinentes pour la logistique de déconstruction (p. ex. ascenseur disponible, de plain-pied) |
+| Informations complémentaires | `donorBuildingDetails` | Texte libre (plusieurs lignes) | Noyau |  |  | Autres informations éventuelles sur les bâtiments sources pouvant être pertinentes pour le réemploi |
 | Événements exceptionnels | `donorBuildingSpecialEvents` | Texte libre (plusieurs lignes) | Extension |  |  | Événements exceptionnels ayant pu influencer l'état des éléments, par exemple incendie, dégât d'eau ou vacance prolongée |
 | Année de la dernière transformation | `donorBuildingLastRenovationYear` | AAAA | Extension |  |  | Année de la dernière transformation ou rénovation du bâtiment |
-| Démontage dès le | `donorBuildingDismantlingStartDate` | AAAA-MM-JJ | Extension |  |  | Date à partir de laquelle les éléments peuvent être démontés dans le bâtiment source |
-| Démontage jusqu'au | `donorBuildingDismantlingEndDate` | AAAA-MM-JJ | Extension |  |  | Date à laquelle le démontage des éléments doit être terminé |
+| Démontage dès le | `donorBuildingDismantlingStartDate` | JJ.MM.AAAA | Extension |  |  | Date à partir de laquelle les éléments peuvent être démontés dans le bâtiment source |
+| Démontage jusqu'au | `donorBuildingDismantlingEndDate` | JJ.MM.AAAA | Extension |  |  | Date à laquelle le démontage des éléments doit être terminé |
 | Annexes | `donorBuildingAttachments` | Texte libre (plusieurs lignes) | Extension |  |  | Désignation et emplacement des documents relatifs au bâtiment source, par exemple plans ou diagnostic polluants |
 
 ## Champs de données Éléments de réemploi
@@ -109,6 +112,7 @@ Version: `2.0.0-draft`
 | UUID de la position principale | `parentUuid` | UUID | Extension |  |  | Indique l'appartenance à une position globale supérieure |
 | Code eBKP-Gate | `ebkpGateCode` | Liste de sélection → [ebkp-gate](#list-ebkp-gate) | Extension |  |  | Selon eBKP-Gate; le code et la désignation doivent figurer dans des champs séparés |
 | Désignation eBKP-Gate | `ebkpGateLabel` | Texte libre (une ligne) | Extension |  |  | Désignation correspondant au code eBKP-Gate; le code et la désignation doivent figurer dans des champs séparés |
+| Entité IFC | `ifcEntity` | Texte libre (une ligne) | Extension |  |  | Selon le standard IFC |
 
 ### Quantité
 
@@ -123,16 +127,16 @@ Version: `2.0.0-draft`
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dimension extérieure hauteur | `zDim` | Valeur numérique [cm] | Noyau |  | Obligatoire | Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART |
-| Dimension extérieure largeur | `yDim` | Valeur numérique [cm] | Noyau |  | Obligatoire | Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART |
-| Dimension extérieure profondeur / longueur | `xDim` | Valeur numérique [cm] | Noyau |  | Obligatoire | Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART |
+| Dimension extérieure hauteur | `dimensionZ` | Valeur numérique [cm] | Noyau |  | Obligatoire | Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART |
+| Dimension extérieure largeur | `dimensionY` | Valeur numérique [cm] | Noyau |  | Obligatoire | Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART |
+| Dimension extérieure profondeur / longueur | `dimensionX` | Valeur numérique [cm] | Noyau |  | Obligatoire | Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART |
 | Indications libres sur les dimensions | `dimensionNotes` | Texte libre (plusieurs lignes) | Noyau |  | Obligatoire | Indication des dimensions pertinentes qui ne sont pas couvertes par les dimensions extérieures ou d'autres attributs |
 
 ### Détails
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Informations complémentaires | `description` | Texte libre (plusieurs lignes) | Noyau | Recommandé | Recommandé | Description des propriétés pertinentes qui ne sont pas couvertes par les dimensions extérieures ou d'autres attributs |
+| Informations complémentaires | `details` | Texte libre (plusieurs lignes) | Noyau | Recommandé | Recommandé | Description des propriétés pertinentes qui ne sont pas couvertes par les dimensions extérieures ou d'autres attributs |
 | Catégorie de matériau | `material` | Liste de sélection (choix multiple) → [material](#list-material) | Noyau | Obligatoire | Obligatoire | Catégories de matériau dont l'élément est principalement constitué; plusieurs peuvent être choisies, par exemple, pour une fenêtre en bois, bois massif pour le cadre et verre pour le vitrage |
 | Informations complémentaires sur le matériau | `materialNotes` | Texte libre (plusieurs lignes) | Noyau |  | Obligatoire | Précisions sur le matériau qui ne sont pas couvertes par la catégorie de matériau |
 
@@ -140,14 +144,14 @@ Version: `2.0.0-draft`
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Diagnostic polluants | `pollutantReport` | Liste de sélection → [pollutant-report](#list-pollutant-report) | Noyau |  | Obligatoire | Indique s'il existe, pour l'élément, une évaluation de la pollution par un diagnostic polluants |
+| Diagnostic polluants | `pollutantReport` | Liste de sélection → [pollutant-report](#list-pollutant-report) | Noyau |  | Obligatoire | Indique s'il existe, pour les éléments concernés, une évaluation de la pollution par un diagnostic polluants |
 | État visuel | `visualCondition` | Liste de sélection → [visual-condition](#list-visual-condition) | Noyau |  | Obligatoire | D'éventuelles précisions sur l'état visuel peuvent être ajoutées dans le champ «Explication de la recommandation» |
 | État fonctionnel | `functionalCondition` | Liste de sélection → [functional-condition](#list-functional-condition) | Noyau |  | Obligatoire | D'éventuelles précisions sur l'état fonctionnel peuvent être ajoutées dans le champ «Explication de la recommandation» |
-| Effort de démontage | `demountability` | Liste de sélection → [demountability](#list-demountability) | Noyau |  | Obligatoire | D'éventuelles précisions sur l'effort de démontage peuvent être ajoutées dans le champ «Explication de la recommandation» |
-| Recommandation relevé détaillé | `recDetailedAssessment` | Liste de sélection → [rec-detailed-assessment](#list-rec-detailed-assessment) | Noyau | Obligatoire |  | L'auditeur de l'audit de réemploi de niveau I recommande si un relevé approfondi de l'élément doit être réalisé dans l'audit de réemploi de niveau II |
-| Recommandation placement | `recDistribution` | Liste de sélection → [rec-distribution](#list-rec-distribution) | Noyau |  | Obligatoire | L'auditeur de l'audit de réemploi de niveau II recommande si un placement de l'élément doit être visé |
-| Explication de la recommandation | `recNotes` | Texte libre (plusieurs lignes) | Noyau |  | Recommandé | Éventuelles précisions sur l'évaluation ainsi que sur la recommandation de placement de l'élément |
-| Informations complémentaires sur les polluants | `pollutantNotes` | Texte libre (plusieurs lignes) | Extension |  |  | Indications complémentaires sur le diagnostic polluants, par exemple auteur, date ainsi que type et degré de pollution |
+| Effort de démontage | `demountability` | Liste de sélection → [demountability](#list-demountability) | Noyau |  | Obligatoire | Se rapporte toujours aux éléments en place dans le bâtiment source. D'éventuelles précisions sur l'effort de démontage peuvent être ajoutées dans le champ «Explication de la recommandation» |
+| Recommandation relevé détaillé | `recommendationDetailedAssessment` | Liste de sélection → [recommendation-detailed-assessment](#list-recommendation-detailed-assessment) | Noyau | Obligatoire |  | L'auditeur de l'audit de réemploi de niveau I recommande si un relevé approfondi des éléments doit être réalisé dans l'audit de réemploi de niveau II |
+| Recommandation placement | `recommendationDistribution` | Liste de sélection → [recommendation-distribution](#list-recommendation-distribution) | Noyau |  | Obligatoire | L'auditeur de l'audit de réemploi de niveau II recommande si un placement des éléments doit être visé |
+| Explication de la recommandation | `recommendationNotes` | Texte libre (plusieurs lignes) | Noyau |  | Recommandé | Éventuelles précisions sur l'évaluation ainsi que sur la recommandation de placement des éléments |
+| Informations complémentaires sur les polluants | `pollutantNotes` | Texte libre (plusieurs lignes) | Extension |  |  | Par exemple détails sur la pollution tels que type et degré, auteur et date du diagnostic polluants ou renvoi au diagnostic polluants |
 | Type d'assemblage | `connection` | Liste de sélection (choix multiple) → [connection](#list-connection) | Extension |  |  | Sont visés tous les assemblages pertinents pour le démontage ou le montage de l'élément; les informations supplémentaires non couvertes par la liste de sélection peuvent être ajoutées en texte libre dans le champ «Informations complémentaires sur le type d'assemblage» |
 | Informations complémentaires sur le type d'assemblage | `connectionNotes` | Texte libre (plusieurs lignes) | Extension |  |  | Informations supplémentaires sur l'assemblage qui ne sont pas couvertes par la liste de sélection |
 
@@ -155,21 +159,24 @@ Version: `2.0.0-draft`
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Statut de réemploi | `reUseStatus` | Liste de sélection → [reuse-status](#list-reuse-status) | Extension |  |  | État actuel de l'élément dans le processus de réemploi |
-| Code postal du lieu | `locationPostalCode` | Code postal | Extension |  |  | Code postal de l'emplacement actuel de l'élément |
-| Pays du lieu | `locationCountry` | Code pays selon ISO 3166 | Extension |  |  | Pays de l'emplacement actuel de l'élément sous forme de code pays à deux lettres selon ISO 3166-1 (p. ex. CH) |
-| Date d'entrée en stock | `storageStartDate` | AAAA-MM-JJ | Extension |  |  | Date à laquelle l'élément a été mis en stock |
-| Date de sortie de stock | `storageEndDate` | AAAA-MM-JJ | Extension |  |  | Date à laquelle l'élément a quitté le stock ou doit le quitter au plus tard |
-| Informations complémentaires sur la logistique | `logisticsNotes` | Texte libre (plusieurs lignes) | Extension |  |  | Informations complémentaires sur le stockage, l'emballage et le transport de l'élément |
+| Statut de réemploi | `reUseStatus` | Liste de sélection → [reuse-status](#list-reuse-status) | Extension |  |  | Décrit l'étape actuelle du processus de réemploi ou l'utilisation alternative qui suit |
+| Rue | `locationStreet` | Texte libre (une ligne) | Extension |  |  | Se rapporte à l'emplacement actuel de l'élément (bâtiment source ou dépôt), en règle générale pour informer l'acquéreuse du lieu d'enlèvement ou de la distance de livraison |
+| Numéro | `locationHouseNumber` | Texte libre (une ligne) | Extension |  |  | Numéro de l'emplacement actuel de l'élément |
+| Code postal | `locationPostalCode` | Code postal | Extension |  |  | Code postal de l'emplacement actuel de l'élément |
+| Localité | `locationCity` | Texte libre (une ligne) | Extension |  |  | Localité de l'emplacement actuel de l'élément |
+| Pays | `locationCountry` | Code pays selon ISO 3166 | Extension |  |  | Pays de l'emplacement actuel de l'élément sous forme de code pays à deux lettres selon ISO 3166-1 (p. ex. CH) |
+| Date d'entrée en stock | `storageStartDate` | JJ.MM.AAAA | Extension |  |  | Date de l'entrée en stock |
+| Date de sortie de stock | `storageEndDate` | JJ.MM.AAAA | Extension |  |  | Date de la sortie de stock |
+| Informations complémentaires sur la logistique | `logisticsNotes` | Texte libre (plusieurs lignes) | Extension |  |  | Informations complémentaires, p. ex. emballage ou conditions de stockage et de transport |
 
 ### Conditions
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Date de début de disponibilité | `availabilityStartDate` | AAAA-MM-JJ | Extension |  |  | Date à partir de laquelle l'élément est disponible pour les repreneurs |
-| Date de fin de disponibilité | `availabilityEndDate` | AAAA-MM-JJ | Extension |  |  | Date jusqu'à laquelle l'élément est disponible pour les repreneurs |
-| Prix de vente | `price` | Valeur numérique [CHF] | Extension |  |  | Prix de vente en francs suisses par unité choisie pour l'indication de la quantité |
-| Conditions de remise | `handoverConditions` | Texte libre (plusieurs lignes) | Extension |  |  | Conditions de remise, par exemple retrait au bâtiment source ou au dépôt, démontage par le repreneur, délais |
+| Date de début de disponibilité | `availabilityStartDate` | JJ.MM.AAAA | Extension |  |  | Date à partir de laquelle les éléments sont physiquement disponibles pour d'éventuelles acquéreuses |
+| Date de fin de disponibilité | `availabilityEndDate` | JJ.MM.AAAA | Extension |  |  | Date jusqu'à laquelle les éléments sont physiquement disponibles pour d'éventuelles acquéreuses |
+| Prix de vente | `price` | Valeur numérique [CHF] | Extension |  |  | Prix par unité choisie pour l'indication de la quantité auquel une acquéreuse peut acquérir l'élément aux conditions de remise; prix brut en francs suisses, toutes taxes comprises |
+| Conditions de remise | `handoverConditions` | Texte libre (plusieurs lignes) | Extension |  |  | Autres conditions de remise, p. ex. indications sur l'enlèvement, la livraison, le démontage par l'acquéreuse, les options de remise en état, la personne de contact |
 
 ### Analyse
 
@@ -189,7 +196,7 @@ Version: `2.0.0-draft`
 | Année de fabrication | `yearOfManufacture` | AAAA | Extension |  |  | Année au cours de laquelle l'élément a été fabriqué |
 | Couleur | `color` | Texte libre (une ligne) | Extension |  |  | Couleurs pertinentes de l'élément |
 | Poids | `weight` | Valeur numérique [kg] | Extension |  |  | Poids par unité choisie pour l'indication de la quantité |
-| Exposition aux intempéries | `weatheringExposure` | Texte libre (une ligne) | Extension |  |  | Indique si et dans quelle mesure l'élément a été exposé aux intempéries, par exemple intérieur, extérieur protégé, extérieur exposé |
+| Exposition dans le bâtiment source | `exposureInDonorBuilding` | Texte libre (plusieurs lignes) | Extension |  |  | Exposition de l'élément dans le bâtiment source (p. ex. intempéries) |
 | Zone dans le bâtiment | `zoneInDonorBuilding` | Texte libre (une ligne) | Extension |  |  | Zone ou secteur du bâtiment source auquel l'élément est attribué |
 | Matériau selon KBOB | `materialKbob` | Texte libre (plusieurs lignes) | Extension |  |  | Matériaux de l'élément selon la liste KBOB, avec leur part respective |
 | Couleur en HEX | `colorInHex` | Texte libre (une ligne) | Extension |  |  | Couleur de l'élément en valeur hexadécimale, par exemple #A0522D |
@@ -228,7 +235,7 @@ Version: `2.0.0-draft`
 | Champ | Clé | Format | Niveau | Définition |
 | --- | --- | --- | --- | --- |
 | Auteur | `logAuthor` | Texte libre (une ligne) | Extension | Personne qui a créé l'entrée |
-| Date | `logDate` | AAAA-MM-JJ | Extension | Date de l'événement |
+| Date | `logDate` | JJ.MM.AAAA | Extension | Date de l'événement |
 | Événement | `logEvent` | Texte libre (une ligne) | Extension | Ce qui a été créé ou modifié, par exemple «Audit niveau I établi» |
 | Téléphone | `logPhone` | Numéro de téléphone | Extension | Numéro de téléphone de l'auteur |
 | E-mail | `logEmail` | Adresse e-mail | Extension | Adresse e-mail de l'auteur |
@@ -262,7 +269,7 @@ Noyau
 | `m3` | m³ | Mètre cube |
 | `kg` | kg | Kilogramme |
 | `t` | t | Tonne |
-| `na` | Aucune indication | Unité inconnue |
+| `na` | Inconnue | Unité inconnue |
 
 <a id="list-material"></a>
 
@@ -299,8 +306,8 @@ Noyau
 
 | Clé | Désignation | Définition |
 | --- | --- | --- |
-| `available` | Disponible | Pour l'élément concerné, il existe une évaluation de la pollution par un diagnostic polluants |
-| `notAvailable` | Non disponible | Pour l'élément concerné, il n'existe pas d'évaluation de la pollution par un diagnostic polluants |
+| `available` | Disponible | Pour les éléments concernés, il existe une évaluation de la pollution par un diagnostic polluants |
+| `notAvailable` | Non disponible | Pour les éléments concernés, il n'existe pas d'évaluation de la pollution par un diagnostic polluants |
 
 <a id="list-visual-condition"></a>
 
@@ -308,13 +315,15 @@ Noyau
 
 Noyau
 
+Les définitions des niveaux d'évaluation ne sont pas des prescriptions strictes, mais servent d'orientation. Dans l'audit de réemploi, des éléments d'état visuel différent peuvent être regroupés. L'évaluation est alors indiquée comme moyenne approximative des échantillons examinés.
+
 | Clé | Désignation | Définition |
 | --- | --- | --- |
-| `0` | Aucune évaluation |  |
-| `1` | Comme neuf |  |
-| `2` | Légères traces d'usure |  |
-| `3` | Fortes traces d'usure |  |
-| `4` | Endommagé |  |
+| `0` | Aucune évaluation | L'état visuel n'a pas été examiné ou n'a pas pu être évalué |
+| `1` | Comme neuf | Aucune trace d'usure, ou de légères salissures pouvant être éliminées par un simple nettoyage |
+| `2` | Légères traces d'usure | Légères traces d'usure et, le cas échéant, besoin d'une remise en état de l'aspect visuel |
+| `3` | Fortes traces d'usure | Fortes traces d'usure ou légers dommages pouvant être améliorés par une remise en état |
+| `4` | Endommagé | Dommages qui ne peuvent être remis en état qu'avec un effort important ou en remplaçant des composants |
 
 <a id="list-functional-condition"></a>
 
@@ -322,13 +331,15 @@ Noyau
 
 Noyau
 
+Les définitions des niveaux d'évaluation ne sont pas des prescriptions strictes, mais servent d'orientation. Dans l'audit de réemploi, des éléments d'état fonctionnel différent peuvent être regroupés. L'évaluation est alors indiquée comme moyenne approximative des échantillons examinés.
+
 | Clé | Désignation | Définition |
 | --- | --- | --- |
-| `0` | Aucune évaluation |  |
-| `1` | Entièrement fonctionnel |  |
-| `2` | Fonctionnement limité |  |
-| `3` | Défectueux (réparable) |  |
-| `4` | Défectueux (irréparable) |  |
+| `0` | Aucune évaluation | L'état fonctionnel n'a pas été examiné ou n'a pas pu être évalué |
+| `1` | Entièrement fonctionnel | Le fonctionnement est intact et une remise en état en vue du réemploi n'est pas nécessaire |
+| `2` | Fonctionnement limité | Le fonctionnement est limité et une remise en état en vue du réemploi n'est pas impérativement nécessaire |
+| `3` | Défectueux (réparable) | L'élément ne fonctionne pas, mais son fonctionnement peut être rétabli par une remise en état appropriée |
+| `4` | Défectueux (irréparable) | L'élément ne fonctionne pas et son fonctionnement ne peut pas être rétabli par une remise en état appropriée |
 
 <a id="list-demountability"></a>
 
@@ -336,41 +347,41 @@ Noyau
 
 Noyau
 
+Les définitions des niveaux d'évaluation ne sont pas des prescriptions strictes, mais servent d'orientation. L'effort de démontage se rapporte toujours aux éléments en place dans le bâtiment source. Dans l'audit de réemploi, des éléments présentant un effort de démontage différent peuvent être regroupés. L'évaluation est alors indiquée comme moyenne approximative des échantillons examinés.
+
 | Clé | Désignation | Définition |
 | --- | --- | --- |
-| `0` | Aucune évaluation |  |
-| `1` | Très simple |  |
-| `2` | Simple |  |
-| `3` | Laborieux |  |
-| `4` | Très laborieux |  |
+| `0` | Aucune évaluation | L'effort de démontage n'a pas été examiné ou n'a pas pu être évalué |
+| `1` | Très simple | Démontabilité, besoin en moyens auxiliaires, accessibilité et préparation pour la logistique sont dans l'ensemble très simples |
+| `2` | Simple | Démontabilité, besoin en moyens auxiliaires, accessibilité et préparation pour la logistique sont dans l'ensemble simples |
+| `3` | Laborieux | Démontabilité, besoin en moyens auxiliaires, accessibilité et préparation pour la logistique sont dans l'ensemble laborieux |
+| `4` | Très laborieux | Démontabilité, besoin en moyens auxiliaires, accessibilité et préparation pour la logistique sont dans l'ensemble très laborieux |
 
-<a id="list-rec-detailed-assessment"></a>
+<a id="list-recommendation-detailed-assessment"></a>
 
-### Recommandation relevé détaillé (`rec-detailed-assessment`)
+### Recommandation relevé détaillé (`recommendation-detailed-assessment`)
 
 Noyau
 
 | Clé | Désignation | Définition |
 | --- | --- | --- |
-| `unknown` | Aucune indication | L'auditeur ne formule pas de recommandation |
-| `yes` | Oui | L'auditeur de l'audit de réemploi de niveau I recommande un relevé approfondi de l'élément dans l'audit de réemploi de niveau II |
-| `no` | Non | L'auditeur de l'audit de réemploi de niveau I ne recommande pas de relevé approfondi de l'élément dans l'audit de réemploi de niveau II |
+| `true` | Oui | L'auditeur de l'audit de réemploi de niveau I recommande un relevé approfondi de l'élément dans l'audit de réemploi de niveau II |
+| `false` | Non | L'auditeur de l'audit de réemploi de niveau I ne recommande pas de relevé approfondi de l'élément dans l'audit de réemploi de niveau II |
 
-<a id="list-rec-distribution"></a>
+<a id="list-recommendation-distribution"></a>
 
-### Recommandation placement (`rec-distribution`)
+### Recommandation placement (`recommendation-distribution`)
 
 Noyau
 
 | Clé | Désignation | Définition |
 | --- | --- | --- |
-| `unknown` | Aucune indication | L'auditeur ne formule pas de recommandation |
-| `yes` | Oui | L'auditeur de l'audit de réemploi de niveau II recommande de viser un placement de l'élément |
-| `no` | Non | L'auditeur de l'audit de réemploi de niveau II ne recommande pas de viser un placement de l'élément |
+| `true` | Oui | L'auditeur de l'audit de réemploi de niveau II recommande de viser un placement de l'élément |
+| `false` | Non | L'auditeur de l'audit de réemploi de niveau II ne recommande pas de viser un placement de l'élément |
 
 <a id="list-gwr-gkat"></a>
 
-### Catégorie de bâtiment (RegBL GKAT) (`gwr-gkat`)
+### Type d'utilisation (RegBL GKAT) (`gwr-gkat`)
 
 Noyau
 
@@ -387,7 +398,7 @@ Codes et désignations repris tels quels du catalogue des caractères du Registr
 
 <a id="list-gwr-gklas"></a>
 
-### Classe de bâtiment (RegBL GKLAS) (`gwr-gklas`)
+### Classe d'ouvrage (RegBL GKLAS) (`gwr-gklas`)
 
 Noyau
 
@@ -469,11 +480,6 @@ Extension
 
 | Clé | Désignation | Définition |
 | --- | --- | --- |
-| `0` | Aucune indication |  |
-| `1` | Posé librement |  |
-| `2` | Vissé / Enfiché |  |
-| `3` | Cloué / Riveté |  |
-| `4` | Fixé à demeure |  |
 | `unknown` | Assemblage inconnu |  |
 | `screwed` | Vissé |  |
 | `nailed` | Cloué |  |
@@ -501,7 +507,7 @@ Extension
 | `installedInDonorBuilding` | En place dans le bâtiment source | L'élément est en place dans le bâtiment source |
 | `demounted` | Démonté | L'élément est démonté |
 | `stored` | En stock | L'élément est entreposé temporairement dans un dépôt |
-| `reused` | Réemployé | L'élément a été réemployé avec succès dans un bâtiment de destination |
+| `reused` | Réemployé | L'élément a été livré à un bâtiment de destination en vue du réemploi et/ou y est déjà installé |
 | `retainedInPlace` | Maintien en place | L'élément n'est pas réemployé, car il est conservé dans le bâtiment existant |
 | `noReuse` | Pas de réemploi | L'élément n'est ni réemployé ni conservé, mais p. ex. recyclé ou éliminé |
 
@@ -528,8 +534,9 @@ Classification externe; le Swiss Inv ne contient pas de liste de sélection prop
 | `email` | Adresse e-mail |
 | `uuid` | UUID |
 | `year` | AAAA |
-| `date` | AAAA-MM-JJ |
+| `date` | JJ.MM.AAAA |
 | `postalCode` | Code postal |
+| `coordinate` | Coordonnée |
 
 ## Obligation
 

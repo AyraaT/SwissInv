@@ -53,8 +53,9 @@ body:
         - "E-Mail-Adresse"
         - "UUID"
         - "JJJJ"
-        - "JJJJ-MM-TT"
+        - "DD.MM.JJJJ"
         - "Postleitzahl"
+        - "Koordinate"
         # GENERIERT:ENDE
         - Anderes (bitte unten beschreiben)
     validations:

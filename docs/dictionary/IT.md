@@ -14,17 +14,17 @@ Versione: `2.0.0-draft`
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Nome del progetto | `projectName` | Testo libero (una riga) | Nucleo | Obbligatorio | Obbligatorio | Denominazione del progetto che raggruppa uno o più edifici di origine |
-| ID del progetto | `projectId` | Testo libero (una riga) | Nucleo |  |  | Identificativo del progetto; il formato e l'assegnazione dell'ID non sono prescritti dallo Swiss Inv |
+| Nome del progetto | `projectName` | Testo libero (una riga) | Nucleo | Obbligatorio | Obbligatorio | Nome del progetto per il quale è stato svolto, ad esempio, un audit di riuso |
+| ID del progetto | `projectId` | Testo libero (una riga) | Nucleo |  |  | Identificativo del progetto per il quale è stato svolto, ad esempio, un audit di riuso |
 
 ### Partecipanti al progetto
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Proprietario | `projectOwner` | Contatto | Nucleo | Obbligatorio | Obbligatorio | Proprietario degli edifici di origine interessati |
-| Progettista | `projectPlanner` | Contatto | Nucleo |  |  | Progettista della trasformazione o della decostruzione |
+| Proprietario | `projectOwner` | Contatto | Nucleo | Obbligatorio | Obbligatorio | Indicazioni sulla proprietaria degli edifici di origine |
+| Progettista | `projectPlanner` | Contatto | Nucleo |  |  | Indicazioni sulla progettista della decostruzione o della trasformazione degli edifici di origine |
 | Committente | `projectAuditClient` | Contatto | Nucleo | Obbligatorio | Obbligatorio | Committente dell'audit di riuso |
-| Mandatario | `projectAuditor` | Contatto | Nucleo | Obbligatorio | Obbligatorio | Mandatario che esegue l'audit di riuso |
+| Mandatario | `projectAuditor` | Contatto | Nucleo | Obbligatorio | Obbligatorio | Mandataria dell'audit di riuso |
 
 ## Campi di dati Contatti
 
@@ -32,26 +32,26 @@ Versione: `2.0.0-draft`
 
 | Campo | Chiave | Formato | Livello | Definizione |
 | --- | --- | --- | --- | --- |
-| Nome | `contactName` | Testo libero (una riga) | Nucleo | Nome e cognome della persona di contatto |
-| Ruolo nel progetto | `contactRole` | Testo libero (una riga) | Nucleo | Ruolo o funzione della persona di contatto nel progetto |
+| Nome | `{prefix}Name` | Testo libero (una riga) | Nucleo | Nome e cognome della persona di contatto |
+| Ruolo nel progetto | `{prefix}Role` | Testo libero (una riga) | Nucleo | Ruolo della persona di contatto o dell'impresa nel progetto |
 
 ### Indirizzo
 
 | Campo | Chiave | Formato | Livello | Definizione |
 | --- | --- | --- | --- | --- |
-| Impresa | `contactCompany` | Testo libero (più righe) | Nucleo | Nome dell'impresa o dell'organizzazione |
-| Via | `contactStreet` | Testo libero (una riga) | Nucleo | Nome della via dell'indirizzo della persona di contatto |
-| Numero civico | `contactHouseNumber` | Testo libero (una riga) | Nucleo | Numero civico dell'indirizzo della persona di contatto |
-| Codice postale | `contactPostalCode` | Codice postale | Nucleo | Codice postale dell'indirizzo della persona di contatto |
-| Località | `contactCity` | Testo libero (una riga) | Nucleo | Località dell'indirizzo della persona di contatto |
-| Paese | `contactCountry` | Codice paese secondo ISO 3166 | Nucleo | Paese dell'indirizzo della persona di contatto come codice paese a due lettere secondo ISO 3166-1 (ad es. CH) |
+| Impresa | `{prefix}Company` | Testo libero (più righe) | Nucleo | Nome completo dell'impresa |
+| Via | `{prefix}Street` | Testo libero (una riga) | Nucleo | Le indicazioni sull'indirizzo si riferiscono di norma all'indirizzo dell'impresa |
+| Numero civico | `{prefix}HouseNumber` | Testo libero (una riga) | Nucleo | Numero civico dell'indirizzo della persona di contatto o dell'impresa |
+| Codice postale | `{prefix}PostalCode` | Codice postale | Nucleo | Codice postale dell'indirizzo della persona di contatto o dell'impresa |
+| Località | `{prefix}City` | Testo libero (una riga) | Nucleo | Località dell'indirizzo della persona di contatto o dell'impresa |
+| Paese | `{prefix}Country` | Codice paese secondo ISO 3166 | Nucleo | Paese dell'indirizzo della persona di contatto o dell'impresa come codice paese a due lettere secondo ISO 3166-1 (ad es. CH) |
 
 ### Recapiti
 
 | Campo | Chiave | Formato | Livello | Definizione |
 | --- | --- | --- | --- | --- |
-| Telefono | `contactPhone` | Numero di telefono | Nucleo | Numero di telefono della persona di contatto, possibilmente in formato internazionale con prefisso del paese |
-| E-mail | `contactEmail` | Indirizzo e-mail | Nucleo | Indirizzo e-mail della persona di contatto |
+| Telefono | `{prefix}Phone` | Numero di telefono | Nucleo | Un numero di telefono della persona di contatto o dell'impresa |
+| E-mail | `{prefix}Email` | Indirizzo e-mail | Nucleo | Un indirizzo e-mail della persona di contatto o dell'impresa |
 
 ## Campi di dati Edifici di origine
 
@@ -59,39 +59,42 @@ Versione: `2.0.0-draft`
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| EGID | `donorBuildingEgid` | Testo libero (una riga) | Nucleo |  | Obbligatorio | Identificatore federale dell'edificio: numero di identificazione dell'edificio nel REA federale. Fonte: catalogo dei caratteri REA 5.0, carattere EGID. |
-| EGRID | `donorBuildingEgrid` | Testo libero (una riga) | Nucleo |  | Obbligatorio | Identificatore federale (E-GRID) del fondo, oggetto della proprietà fondiaria, sul quale si trova l'edificio. Fonte: catalogo dei caratteri REA 5.0, carattere GEGRID. |
-| Via | `donorBuildingStreet` | Testo libero (una riga) | Nucleo | Obbligatorio | Obbligatorio | Nome della via dell'indirizzo dell'edificio di origine |
+| EGID | `donorBuildingEgid` | Testo libero (una riga) | Nucleo |  | Obbligatorio | Identificatore federale degli edifici; indicare al massimo un EGID. Fonte: catalogo dei caratteri REA 5.0, carattere EGID. |
+| EGRID | `donorBuildingEgrid` | Testo libero (una riga) | Nucleo |  | Obbligatorio | Identificatore federale dei fondi; indicare al massimo un EGRID. Fonte: catalogo dei caratteri REA 5.0, carattere GEGRID. |
+| Via | `donorBuildingStreet` | Testo libero (una riga) | Nucleo | Obbligatorio | Obbligatorio | Le indicazioni si riferiscono all'indirizzo dell'edificio di origine; in caso di più indirizzi, compilare tutti i campi per un indirizzo adeguato e indicare gli altri indirizzi nel campo «Informazioni supplementari sull'indirizzo» |
 | Numero civico | `donorBuildingHouseNumber` | Testo libero (una riga) | Nucleo | Obbligatorio | Obbligatorio | Numero civico dell'indirizzo dell'edificio di origine |
 | Codice postale | `donorBuildingPostalCode` | Codice postale | Nucleo | Obbligatorio | Obbligatorio | Codice postale dell'indirizzo dell'edificio di origine |
 | Località | `donorBuildingCity` | Testo libero (una riga) | Nucleo | Obbligatorio | Obbligatorio | Località dell'indirizzo dell'edificio di origine |
 | Paese | `donorBuildingCountry` | Codice paese secondo ISO 3166 | Nucleo | Raccomandato | Raccomandato | Paese dell'indirizzo dell'edificio di origine come codice paese a due lettere secondo ISO 3166-1 (ad es. CH) |
+| Informazioni supplementari sull'indirizzo | `donorBuildingAddressNotes` | Testo libero (più righe) | Nucleo |  |  | Indicazioni supplementari sull'indirizzo, ad esempio altri indirizzi dell'edificio di origine |
+| Latitudine | `donorBuildingLatitude` | Coordinata | Nucleo |  |  | Le indicazioni si riferiscono all'indirizzo dell'edificio di origine; indicare al massimo una coppia di coordinate (un valore numerico per campo); sistema di riferimento: WGS84 (EPSG:4326) |
+| Longitudine | `donorBuildingLongitude` | Coordinata | Nucleo |  |  | Le indicazioni si riferiscono all'indirizzo dell'edificio di origine; indicare al massimo una coppia di coordinate (un valore numerico per campo); sistema di riferimento: WGS84 (EPSG:4326) |
 
 ### Dati dell'edificio
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Classe di edificio | `donorBuildingGklas` | Elenco di selezione → [gwr-gklas](#list-gwr-gklas) | Nucleo | Raccomandato | Raccomandato | Suddivisione degli edifici secondo la classificazione di Eurostat. Fonte: catalogo dei caratteri REA 5.0, carattere GKLAS. |
-| Categoria di edificio | `donorBuildingGkat` | Elenco di selezione → [gwr-gkat](#list-gwr-gkat) | Nucleo | Raccomandato | Raccomandato | Suddivisione degli edifici secondo la destinazione. Fonte: catalogo dei caratteri REA 5.0, carattere GKAT. |
+| Classe d'opera | `donorBuildingGklas` | Elenco di selezione → [gwr-gklas](#list-gwr-gklas) | Nucleo | Raccomandato | Raccomandato | Suddivisione degli edifici secondo la classificazione di Eurostat. Fonte: catalogo dei caratteri REA 5.0, carattere GKLAS. |
+| Tipo di utilizzo | `donorBuildingGkat` | Elenco di selezione → [gwr-gkat](#list-gwr-gkat) | Nucleo | Raccomandato | Raccomandato | Suddivisione degli edifici secondo la destinazione. Fonte: catalogo dei caratteri REA 5.0, carattere GKAT. |
 | Epoca di costruzione | `donorBuildingGbaup` | Elenco di selezione → [gwr-gbaup](#list-gwr-gbaup) | Nucleo | Raccomandato | Raccomandato | Indicazione dell'epoca di completamento dell'edificio. Fonte: catalogo dei caratteri REA 5.0, carattere GBAUP. |
-| Tipo di costruzione | `donorBuildingConstructionType` | Elenco di selezione → [construction-type](#list-construction-type) | Nucleo | Raccomandato | Raccomandato | Tipo di costruzione o struttura portante predominante dell'edificio, ad esempio costruzione massiccia, a scheletro o in legno |
-| Anno di costruzione dell'edificio | `donorBuildingGbauj` | AAAA | Nucleo | Raccomandato | Raccomandato | Indicazione dell'anno di completamento dell'edificio. Fonte: catalogo dei caratteri REA 5.0, carattere GBAUJ. |
-| Volume dell'edificio | `donorBuildingGvol` | Valore numerico [m³] | Nucleo | Raccomandato | Raccomandato | Indicazione del volume dell'edificio. Fonte: catalogo dei caratteri REA 5.0, carattere GVOL. |
-| Superficie dell'edificio | `donorBuildingGarea` | Valore numerico [m²] | Nucleo | Raccomandato | Raccomandato | Superficie dell'edificio in metri quadrati. Fonte: catalogo dei caratteri REA 5.0, carattere GAREA. |
-| Numero di piani | `donorBuildingGastw` | Valore numerico | Nucleo | Raccomandato | Raccomandato | Numero di piani compreso il pianterreno. Fonte: catalogo dei caratteri REA 5.0, carattere GASTW. |
-| Data di costruzione | `donorBuildingConstructionDate` | AAAA-MM-GG | Estensione |  |  | Data di completamento dell'edificio, se nota con maggiore precisione rispetto all'anno di costruzione |
+| Tipo di costruzione | `donorBuildingConstructionType` | Elenco di selezione → [construction-type](#list-construction-type) | Nucleo | Raccomandato | Raccomandato | Tipo di costruzione o struttura portante predominante dell'edificio secondo il catalogo dei caratteri REA o SIA 180, ad esempio costruzione massiccia, a scheletro o in legno |
+| Anno di costruzione | `donorBuildingGbauj` | AAAA | Nucleo | Raccomandato | Raccomandato | Indicazione dell'anno di completamento dell'edificio. Fonte: catalogo dei caratteri REA 5.0, carattere GBAUJ. |
+| Volume dell'edificio | `donorBuildingGvol` | Valore numerico [m³] | Nucleo | Raccomandato | Raccomandato | Volume dell'edificio secondo il catalogo dei caratteri REA 5.0 (carattere GVOL) o SIA 416 |
+| Superficie di piano | `donorBuildingGarea` | Valore numerico [m²] | Nucleo | Raccomandato | Raccomandato | Superficie di piano dell'edificio secondo il catalogo dei caratteri REA 5.0 (carattere GAREA) o SIA 416 |
+| Numero di piani interi | `donorBuildingGastw` | Valore numerico | Nucleo | Raccomandato | Raccomandato | Numero di piani compreso il pianterreno. Fonte: catalogo dei caratteri REA 5.0, carattere GASTW. |
+| Data di costruzione | `donorBuildingConstructionDate` | GG.MM.AAAA | Estensione |  |  | Data di completamento dell'edificio, se nota con maggiore precisione rispetto all'anno di costruzione |
 
 ### Dettagli
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Trasformazioni precedenti | `donorBuildingPreviousRenovations` | Testo libero (più righe) | Nucleo |  |  | Trasformazioni, risanamenti o ampliamenti precedenti noti dell'edificio, se possibile con l'anno |
-| Accesso | `donorBuildingAccess` | Testo libero (più righe) | Nucleo |  | Obbligatorio | Accessibilità dell'edificio per lo smontaggio e il trasporto, ad esempio accesso stradale, ascensore, area per gru |
-| Ulteriori informazioni | `donorBuildingDetails` | Testo libero (più righe) | Nucleo |  |  | Ulteriori indicazioni rilevanti sull'edificio di origine non coperte dagli altri campi |
+| Trasformazioni precedenti | `donorBuildingPreviousRenovations` | Testo libero (più righe) | Nucleo |  |  | Elenco cronologico di tutti gli interventi di trasformazione noti |
+| Accesso | `donorBuildingAccess` | Testo libero (più righe) | Nucleo |  | Obbligatorio | Indicazioni sull'accesso che possono essere rilevanti per la logistica della decostruzione (ad es. ascensore disponibile, a livello del suolo) |
+| Ulteriori informazioni | `donorBuildingDetails` | Testo libero (più righe) | Nucleo |  |  | Eventuali altre informazioni sugli edifici di origine che possono essere rilevanti per il riuso |
 | Eventi straordinari | `donorBuildingSpecialEvents` | Testo libero (più righe) | Estensione |  |  | Eventi straordinari che possono aver influito sullo stato dei componenti, ad esempio incendio, danni da acqua o lunga inoccupazione |
 | Anno dell'ultima trasformazione | `donorBuildingLastRenovationYear` | AAAA | Estensione |  |  | Anno dell'ultima trasformazione o dell'ultimo risanamento dell'edificio |
-| Smontaggio dal | `donorBuildingDismantlingStartDate` | AAAA-MM-GG | Estensione |  |  | Data a partire dalla quale i componenti possono essere smontati nell'edificio di origine |
-| Smontaggio fino al | `donorBuildingDismantlingEndDate` | AAAA-MM-GG | Estensione |  |  | Data entro la quale lo smontaggio dei componenti deve essere concluso |
+| Smontaggio dal | `donorBuildingDismantlingStartDate` | GG.MM.AAAA | Estensione |  |  | Data a partire dalla quale i componenti possono essere smontati nell'edificio di origine |
+| Smontaggio fino al | `donorBuildingDismantlingEndDate` | GG.MM.AAAA | Estensione |  |  | Data entro la quale lo smontaggio dei componenti deve essere concluso |
 | Allegati | `donorBuildingAttachments` | Testo libero (più righe) | Estensione |  |  | Denominazione e ubicazione dei documenti relativi all'edificio di origine, ad esempio piani o perizia sulle sostanze nocive |
 
 ## Campi di dati Componenti di riuso
@@ -109,6 +112,7 @@ Versione: `2.0.0-draft`
 | UUID della posizione principale | `parentUuid` | UUID | Estensione |  |  | Indica l'appartenenza a una posizione complessiva sovraordinata |
 | Codice eBKP-Gate | `ebkpGateCode` | Elenco di selezione → [ebkp-gate](#list-ebkp-gate) | Estensione |  |  | Secondo eBKP-Gate; codice e denominazione vanno indicati in campi separati |
 | Denominazione eBKP-Gate | `ebkpGateLabel` | Testo libero (una riga) | Estensione |  |  | Denominazione corrispondente al codice eBKP-Gate; codice e denominazione vanno indicati in campi separati |
+| Entità IFC | `ifcEntity` | Testo libero (una riga) | Estensione |  |  | Secondo lo standard IFC |
 
 ### Quantità
 
@@ -123,16 +127,16 @@ Versione: `2.0.0-draft`
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Dimensione esterna altezza | `zDim` | Valore numerico [cm] | Nucleo |  | Obbligatorio | Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART |
-| Dimensione esterna larghezza | `yDim` | Valore numerico [cm] | Nucleo |  | Obbligatorio | Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART |
-| Dimensione esterna profondità / lunghezza | `xDim` | Valore numerico [cm] | Nucleo |  | Obbligatorio | Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART |
+| Dimensione esterna altezza | `dimensionZ` | Valore numerico [cm] | Nucleo |  | Obbligatorio | Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART |
+| Dimensione esterna larghezza | `dimensionY` | Valore numerico [cm] | Nucleo |  | Obbligatorio | Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART |
+| Dimensione esterna profondità / lunghezza | `dimensionX` | Valore numerico [cm] | Nucleo |  | Obbligatorio | Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART |
 | Indicazioni libere sulle dimensioni | `dimensionNotes` | Testo libero (più righe) | Nucleo |  | Obbligatorio | Indicazione delle dimensioni rilevanti non coperte dalle dimensioni esterne o da altri attributi |
 
 ### Dettagli
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Ulteriori informazioni | `description` | Testo libero (più righe) | Nucleo | Raccomandato | Raccomandato | Descrizione delle proprietà rilevanti non coperte dalle dimensioni esterne o da altri attributi |
+| Ulteriori informazioni | `details` | Testo libero (più righe) | Nucleo | Raccomandato | Raccomandato | Descrizione delle proprietà rilevanti non coperte dalle dimensioni esterne o da altri attributi |
 | Categoria di materiale | `material` | Elenco di selezione (scelta multipla) → [material](#list-material) | Nucleo | Obbligatorio | Obbligatorio | Categorie di materiale di cui il componente è principalmente costituito; se ne possono scegliere più d'una, ad esempio, per una finestra in legno, legno massiccio per il telaio e vetro per la vetratura |
 | Informazioni supplementari sul materiale | `materialNotes` | Testo libero (più righe) | Nucleo |  | Obbligatorio | Precisazioni sul materiale non coperte dalla categoria di materiale |
 
@@ -140,14 +144,14 @@ Versione: `2.0.0-draft`
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Perizia sulle sostanze nocive | `pollutantReport` | Elenco di selezione → [pollutant-report](#list-pollutant-report) | Nucleo |  | Obbligatorio | Indica se per il componente è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
+| Perizia sulle sostanze nocive | `pollutantReport` | Elenco di selezione → [pollutant-report](#list-pollutant-report) | Nucleo |  | Obbligatorio | Indica se per i componenti interessati è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
 | Stato visivo | `visualCondition` | Elenco di selezione → [visual-condition](#list-visual-condition) | Nucleo |  | Obbligatorio | Eventuali precisazioni sullo stato visivo possono essere aggiunte nel campo «Spiegazione della raccomandazione» |
 | Stato funzionale | `functionalCondition` | Elenco di selezione → [functional-condition](#list-functional-condition) | Nucleo |  | Obbligatorio | Eventuali precisazioni sullo stato funzionale possono essere aggiunte nel campo «Spiegazione della raccomandazione» |
-| Onere di smontaggio | `demountability` | Elenco di selezione → [demountability](#list-demountability) | Nucleo |  | Obbligatorio | Eventuali precisazioni sull'onere di smontaggio possono essere aggiunte nel campo «Spiegazione della raccomandazione» |
-| Raccomandazione rilievo dettagliato | `recDetailedAssessment` | Elenco di selezione → [rec-detailed-assessment](#list-rec-detailed-assessment) | Nucleo | Obbligatorio |  | L'auditor dell'audit di riuso di livello I raccomanda se effettuare un rilievo approfondito del componente nell'audit di riuso di livello II |
-| Raccomandazione collocamento | `recDistribution` | Elenco di selezione → [rec-distribution](#list-rec-distribution) | Nucleo |  | Obbligatorio | L'auditor dell'audit di riuso di livello II raccomanda se puntare al collocamento del componente |
-| Spiegazione della raccomandazione | `recNotes` | Testo libero (più righe) | Nucleo |  | Raccomandato | Eventuali precisazioni sulla valutazione e sulla raccomandazione di collocamento del componente |
-| Informazioni supplementari sulle sostanze nocive | `pollutantNotes` | Testo libero (più righe) | Estensione |  |  | Indicazioni supplementari sulla perizia, ad esempio autore, data nonché tipo e grado di contaminazione |
+| Onere di smontaggio | `demountability` | Elenco di selezione → [demountability](#list-demountability) | Nucleo |  | Obbligatorio | Si riferisce sempre ai componenti installati nell'edificio di origine. Eventuali precisazioni sull'onere di smontaggio possono essere aggiunte nel campo «Spiegazione della raccomandazione» |
+| Raccomandazione rilievo dettagliato | `recommendationDetailedAssessment` | Elenco di selezione → [recommendation-detailed-assessment](#list-recommendation-detailed-assessment) | Nucleo | Obbligatorio |  | L'auditor dell'audit di riuso di livello I raccomanda se effettuare un rilievo approfondito dei componenti nell'audit di riuso di livello II |
+| Raccomandazione collocamento | `recommendationDistribution` | Elenco di selezione → [recommendation-distribution](#list-recommendation-distribution) | Nucleo |  | Obbligatorio | L'auditor dell'audit di riuso di livello II raccomanda se puntare al collocamento dei componenti |
+| Spiegazione della raccomandazione | `recommendationNotes` | Testo libero (più righe) | Nucleo |  | Raccomandato | Eventuali precisazioni sulla valutazione e sulla raccomandazione di collocamento dei componenti |
+| Informazioni supplementari sulle sostanze nocive | `pollutantNotes` | Testo libero (più righe) | Estensione |  |  | Ad esempio dettagli sulla contaminazione come tipo e grado, autore e data della perizia o rimando alla perizia sulle sostanze nocive |
 | Tipo di collegamento | `connection` | Elenco di selezione (scelta multipla) → [connection](#list-connection) | Estensione |  |  | Si intendono tutti i collegamenti rilevanti per lo smontaggio o il montaggio del componente; le informazioni supplementari non coperte dall'elenco di selezione possono essere aggiunte come testo libero nel campo «Informazioni supplementari sul tipo di collegamento» |
 | Informazioni supplementari sul tipo di collegamento | `connectionNotes` | Testo libero (più righe) | Estensione |  |  | Informazioni supplementari sul collegamento non coperte dall'elenco di selezione |
 
@@ -155,21 +159,24 @@ Versione: `2.0.0-draft`
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Stato di riuso | `reUseStatus` | Elenco di selezione → [reuse-status](#list-reuse-status) | Estensione |  |  | Stato attuale del componente nel processo di riuso |
-| Codice postale dell'ubicazione | `locationPostalCode` | Codice postale | Estensione |  |  | Codice postale dell'ubicazione attuale del componente |
-| Paese dell'ubicazione | `locationCountry` | Codice paese secondo ISO 3166 | Estensione |  |  | Paese dell'ubicazione attuale del componente come codice paese a due lettere secondo ISO 3166-1 (ad es. CH) |
-| Data di entrata a magazzino | `storageStartDate` | AAAA-MM-GG | Estensione |  |  | Data in cui il componente è stato immagazzinato |
-| Data di uscita dal magazzino | `storageEndDate` | AAAA-MM-GG | Estensione |  |  | Data in cui il componente è uscito dal magazzino o deve uscirne al più tardi |
-| Informazioni supplementari sulla logistica | `logisticsNotes` | Testo libero (più righe) | Estensione |  |  | Informazioni supplementari su stoccaggio, imballaggio e trasporto del componente |
+| Stato di riuso | `reUseStatus` | Elenco di selezione → [reuse-status](#list-reuse-status) | Estensione |  |  | Descrive la fase attuale del processo di riuso o l'utilizzo alternativo successivo |
+| Via | `locationStreet` | Testo libero (una riga) | Estensione |  |  | Si riferisce all'ubicazione attuale del componente (edificio di origine o magazzino), di norma per informare l'acquirente sul luogo di ritiro o sulla distanza di consegna |
+| Numero civico | `locationHouseNumber` | Testo libero (una riga) | Estensione |  |  | Numero civico dell'ubicazione attuale del componente |
+| Codice postale | `locationPostalCode` | Codice postale | Estensione |  |  | Codice postale dell'ubicazione attuale del componente |
+| Località | `locationCity` | Testo libero (una riga) | Estensione |  |  | Località dell'ubicazione attuale del componente |
+| Paese | `locationCountry` | Codice paese secondo ISO 3166 | Estensione |  |  | Paese dell'ubicazione attuale del componente come codice paese a due lettere secondo ISO 3166-1 (ad es. CH) |
+| Data di entrata a magazzino | `storageStartDate` | GG.MM.AAAA | Estensione |  |  | Data di entrata a magazzino |
+| Data di uscita dal magazzino | `storageEndDate` | GG.MM.AAAA | Estensione |  |  | Data di uscita dal magazzino |
+| Informazioni supplementari sulla logistica | `logisticsNotes` | Testo libero (più righe) | Estensione |  |  | Informazioni supplementari, ad es. imballaggio o condizioni di stoccaggio e trasporto |
 
 ### Condizioni
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Data di inizio disponibilità | `availabilityStartDate` | AAAA-MM-GG | Estensione |  |  | Data a partire dalla quale il componente è disponibile per gli acquirenti |
-| Data di fine disponibilità | `availabilityEndDate` | AAAA-MM-GG | Estensione |  |  | Data fino alla quale il componente è disponibile per gli acquirenti |
-| Prezzo di vendita | `price` | Valore numerico [CHF] | Estensione |  |  | Prezzo di vendita in franchi svizzeri per unità scelta per l'indicazione della quantità |
-| Condizioni di consegna | `handoverConditions` | Testo libero (più righe) | Estensione |  |  | Condizioni di consegna, ad esempio ritiro presso l'edificio di origine o il magazzino, smontaggio a cura dell'acquirente, termini |
+| Data di inizio disponibilità | `availabilityStartDate` | GG.MM.AAAA | Estensione |  |  | Data a partire dalla quale i componenti sono fisicamente disponibili per potenziali acquirenti |
+| Data di fine disponibilità | `availabilityEndDate` | GG.MM.AAAA | Estensione |  |  | Data fino alla quale i componenti sono fisicamente disponibili per potenziali acquirenti |
+| Prezzo di vendita | `price` | Valore numerico [CHF] | Estensione |  |  | Prezzo per unità scelta per l'indicazione della quantità al quale un'acquirente può acquistare il componente alle condizioni di consegna; prezzo lordo in franchi svizzeri, comprese tutte le imposte |
+| Condizioni di consegna | `handoverConditions` | Testo libero (più righe) | Estensione |  |  | Altre condizioni di consegna, ad es. indicazioni su ritiro, consegna, smontaggio in proprio, opzioni di ripristino, persona di contatto |
 
 ### Analisi
 
@@ -189,7 +196,7 @@ Versione: `2.0.0-draft`
 | Anno di fabbricazione | `yearOfManufacture` | AAAA | Estensione |  |  | Anno in cui il componente è stato fabbricato |
 | Colore | `color` | Testo libero (una riga) | Estensione |  |  | Colori rilevanti del componente |
 | Peso | `weight` | Valore numerico [kg] | Estensione |  |  | Peso per unità scelta per l'indicazione della quantità |
-| Esposizione alle intemperie | `weatheringExposure` | Testo libero (una riga) | Estensione |  |  | Indica se e in che misura il componente è stato esposto alle intemperie, ad esempio interno, esterno protetto, esterno esposto |
+| Esposizione nell'edificio di origine | `exposureInDonorBuilding` | Testo libero (più righe) | Estensione |  |  | Esposizione del componente nell'edificio di origine (ad es. agenti atmosferici) |
 | Zona nell'edificio | `zoneInDonorBuilding` | Testo libero (una riga) | Estensione |  |  | Zona o settore dell'edificio di origine a cui è attribuito il componente |
 | Materiale secondo KBOB | `materialKbob` | Testo libero (più righe) | Estensione |  |  | Materiali del componente secondo l'elenco KBOB, con la rispettiva quota |
 | Colore in HEX | `colorInHex` | Testo libero (una riga) | Estensione |  |  | Colore del componente come valore esadecimale, ad esempio #A0522D |
@@ -228,7 +235,7 @@ Versione: `2.0.0-draft`
 | Campo | Chiave | Formato | Livello | Definizione |
 | --- | --- | --- | --- | --- |
 | Autore | `logAuthor` | Testo libero (una riga) | Estensione | Persona che ha creato la voce |
-| Data | `logDate` | AAAA-MM-GG | Estensione | Data dell'evento |
+| Data | `logDate` | GG.MM.AAAA | Estensione | Data dell'evento |
 | Evento | `logEvent` | Testo libero (una riga) | Estensione | Che cosa è stato creato o modificato, ad esempio «Audit livello I redatto» |
 | Telefono | `logPhone` | Numero di telefono | Estensione | Numero di telefono dell'autore |
 | E-mail | `logEmail` | Indirizzo e-mail | Estensione | Indirizzo e-mail dell'autore |
@@ -262,7 +269,7 @@ Nucleo
 | `m3` | m³ | Metro cubo |
 | `kg` | kg | Chilogrammo |
 | `t` | t | Tonnellata |
-| `na` | Nessuna indicazione | Unità sconosciuta |
+| `na` | Sconosciuta | Unità sconosciuta |
 
 <a id="list-material"></a>
 
@@ -299,8 +306,8 @@ Nucleo
 
 | Chiave | Denominazione | Definizione |
 | --- | --- | --- |
-| `available` | Disponibile | Per il componente interessato è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
-| `notAvailable` | Non disponibile | Per il componente interessato non è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
+| `available` | Disponibile | Per i componenti interessati è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
+| `notAvailable` | Non disponibile | Per i componenti interessati non è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
 
 <a id="list-visual-condition"></a>
 
@@ -308,13 +315,15 @@ Nucleo
 
 Nucleo
 
+Le definizioni dei livelli di valutazione non sono prescrizioni rigide, ma servono da orientamento. Nell'audit di riuso possono essere raggruppati componenti con stato visivo diverso. La valutazione va allora indicata come media approssimativa dei campioni esaminati.
+
 | Chiave | Denominazione | Definizione |
 | --- | --- | --- |
-| `0` | Nessuna valutazione |  |
-| `1` | Come nuovo |  |
-| `2` | Lievi tracce d'uso |  |
-| `3` | Forti tracce d'uso |  |
-| `4` | Danneggiato |  |
+| `0` | Nessuna valutazione | Lo stato visivo non è stato esaminato o non ha potuto essere valutato |
+| `1` | Come nuovo | Nessuna traccia d'uso oppure lievi sporcizie eliminabili con una semplice pulizia |
+| `2` | Lievi tracce d'uso | Lievi tracce d'uso ed eventualmente necessità di un ripristino dello stato visivo |
+| `3` | Forti tracce d'uso | Forti tracce d'uso o lievi danni migliorabili con un ripristino |
+| `4` | Danneggiato | Danni ripristinabili solo con un notevole onere o sostituendo dei componenti |
 
 <a id="list-functional-condition"></a>
 
@@ -322,13 +331,15 @@ Nucleo
 
 Nucleo
 
+Le definizioni dei livelli di valutazione non sono prescrizioni rigide, ma servono da orientamento. Nell'audit di riuso possono essere raggruppati componenti con stato funzionale diverso. La valutazione va allora indicata come media approssimativa dei campioni esaminati.
+
 | Chiave | Denominazione | Definizione |
 | --- | --- | --- |
-| `0` | Nessuna valutazione |  |
-| `1` | Pienamente funzionante |  |
-| `2` | Funzionamento limitato |  |
-| `3` | Difettoso (riparabile) |  |
-| `4` | Difettoso (irreparabile) |  |
+| `0` | Nessuna valutazione | Lo stato funzionale non è stato esaminato o non ha potuto essere valutato |
+| `1` | Pienamente funzionante | La funzionalità è piena e non è necessario un ripristino per il riuso |
+| `2` | Funzionamento limitato | La funzionalità è limitata e un ripristino per il riuso non è strettamente necessario |
+| `3` | Difettoso (riparabile) | Il componente non funziona, ma la funzionalità può essere ripristinata con un intervento adeguato |
+| `4` | Difettoso (irreparabile) | Il componente non funziona e la funzionalità non può essere ripristinata con un intervento adeguato |
 
 <a id="list-demountability"></a>
 
@@ -336,41 +347,41 @@ Nucleo
 
 Nucleo
 
+Le definizioni dei livelli di valutazione non sono prescrizioni rigide, ma servono da orientamento. L'onere di smontaggio si riferisce sempre ai componenti installati nell'edificio di origine. Nell'audit di riuso possono essere raggruppati componenti con onere di smontaggio diverso. La valutazione va allora indicata come media approssimativa dei campioni esaminati.
+
 | Chiave | Denominazione | Definizione |
 | --- | --- | --- |
-| `0` | Nessuna valutazione |  |
-| `1` | Molto semplice |  |
-| `2` | Semplice |  |
-| `3` | Oneroso |  |
-| `4` | Molto oneroso |  |
+| `0` | Nessuna valutazione | L'onere di smontaggio non è stato esaminato o non ha potuto essere valutato |
+| `1` | Molto semplice | Smontabilità, necessità di mezzi ausiliari, accessibilità e preparazione per la logistica sono nel complesso molto semplici |
+| `2` | Semplice | Smontabilità, necessità di mezzi ausiliari, accessibilità e preparazione per la logistica sono nel complesso semplici |
+| `3` | Oneroso | Smontabilità, necessità di mezzi ausiliari, accessibilità e preparazione per la logistica sono nel complesso onerose |
+| `4` | Molto oneroso | Smontabilità, necessità di mezzi ausiliari, accessibilità e preparazione per la logistica sono nel complesso molto onerose |
 
-<a id="list-rec-detailed-assessment"></a>
+<a id="list-recommendation-detailed-assessment"></a>
 
-### Raccomandazione rilievo dettagliato (`rec-detailed-assessment`)
+### Raccomandazione rilievo dettagliato (`recommendation-detailed-assessment`)
 
 Nucleo
 
 | Chiave | Denominazione | Definizione |
 | --- | --- | --- |
-| `unknown` | Nessuna indicazione | L'auditor non formula alcuna raccomandazione |
-| `yes` | Sì | L'auditor dell'audit di riuso di livello I raccomanda un rilievo approfondito del componente nell'audit di riuso di livello II |
-| `no` | No | L'auditor dell'audit di riuso di livello I non raccomanda un rilievo approfondito del componente nell'audit di riuso di livello II |
+| `true` | Sì | L'auditor dell'audit di riuso di livello I raccomanda un rilievo approfondito del componente nell'audit di riuso di livello II |
+| `false` | No | L'auditor dell'audit di riuso di livello I non raccomanda un rilievo approfondito del componente nell'audit di riuso di livello II |
 
-<a id="list-rec-distribution"></a>
+<a id="list-recommendation-distribution"></a>
 
-### Raccomandazione collocamento (`rec-distribution`)
+### Raccomandazione collocamento (`recommendation-distribution`)
 
 Nucleo
 
 | Chiave | Denominazione | Definizione |
 | --- | --- | --- |
-| `unknown` | Nessuna indicazione | L'auditor non formula alcuna raccomandazione |
-| `yes` | Sì | L'auditor dell'audit di riuso di livello II raccomanda di puntare al collocamento del componente |
-| `no` | No | L'auditor dell'audit di riuso di livello II non raccomanda di puntare al collocamento del componente |
+| `true` | Sì | L'auditor dell'audit di riuso di livello II raccomanda di puntare al collocamento del componente |
+| `false` | No | L'auditor dell'audit di riuso di livello II non raccomanda di puntare al collocamento del componente |
 
 <a id="list-gwr-gkat"></a>
 
-### Categoria di edificio (REA GKAT) (`gwr-gkat`)
+### Tipo di utilizzo (REA GKAT) (`gwr-gkat`)
 
 Nucleo
 
@@ -387,7 +398,7 @@ Codici e denominazioni ripresi alla lettera dal catalogo delle caratteristiche d
 
 <a id="list-gwr-gklas"></a>
 
-### Classe di edificio (REA GKLAS) (`gwr-gklas`)
+### Classe d'opera (REA GKLAS) (`gwr-gklas`)
 
 Nucleo
 
@@ -469,11 +480,6 @@ Estensione
 
 | Chiave | Denominazione | Definizione |
 | --- | --- | --- |
-| `0` | Nessuna indicazione |  |
-| `1` | Posato libero |  |
-| `2` | Avvitato / A innesto |  |
-| `3` | Inchiodato / Rivettato |  |
-| `4` | Fissato in modo permanente |  |
 | `unknown` | Collegamento sconosciuto |  |
 | `screwed` | Avvitato |  |
 | `nailed` | Inchiodato |  |
@@ -501,7 +507,7 @@ Estensione
 | `installedInDonorBuilding` | Installato nell'edificio di origine | Il componente è installato nell'edificio di origine |
 | `demounted` | Smontato | Il componente è smontato |
 | `stored` | A magazzino | Il componente è depositato temporaneamente in un magazzino |
-| `reused` | Riutilizzato | Il componente è stato riutilizzato con successo in un edificio di destinazione |
+| `reused` | Riutilizzato | Il componente è stato consegnato a un edificio di destinazione per il riuso e/o vi è già installato |
 | `retainedInPlace` | Mantenimento in opera | Il componente non viene riutilizzato perché resta nell'edificio esistente |
 | `noReuse` | Nessun riuso | Il componente non viene riutilizzato né conservato, ma ad es. riciclato o smaltito |
 
@@ -528,8 +534,9 @@ Classificazione esterna; lo Swiss Inv non contiene un proprio elenco di selezion
 | `email` | Indirizzo e-mail |
 | `uuid` | UUID |
 | `year` | AAAA |
-| `date` | AAAA-MM-GG |
+| `date` | GG.MM.AAAA |
 | `postalCode` | Codice postale |
+| `coordinate` | Coordinata |
 
 ## Obbligo
 

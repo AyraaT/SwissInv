@@ -120,7 +120,7 @@ requirements:
     en: Further information
   obligation: sollte
   fields:
-  - description
+  - details
 - information:
     de: Empfehlung für oder gegen eine vertiefte Aufnahme
     fr: Recommandation pour ou contre un relevé approfondi
@@ -128,4 +128,4 @@ requirements:
     en: Recommendation for or against an in-depth survey
   obligation: muss
   fields:
-  - recDetailedAssessment
+  - recommendationDetailedAssessment

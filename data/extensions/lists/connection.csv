@@ -1,9 +1,4 @@
 key,group,de,fr,it,en,definition_de,definition_fr,definition_it,definition_en
-0,,Keine Angabe,Aucune indication,Nessuna indicazione,Not specified,,,,
-1,,Lose,Posé librement,Posato libero,Loose,,,,
-2,,Geschraubt / Gesteckt,Vissé / Enfiché,Avvitato / A innesto,Screwed / Plugged,,,,
-3,,Genagelt / Genietet,Cloué / Riveté,Inchiodato / Rivettato,Nailed / Riveted,,,,
-4,,Festverbaut,Fixé à demeure,Fissato in modo permanente,Permanently fixed,,,,
 unknown,,Verbindung unbekannt,Assemblage inconnu,Collegamento sconosciuto,Connection unknown,,,,
 screwed,,Geschraubt,Vissé,Avvitato,Screwed,,,,
 nailed,,Genagelt,Cloué,Inchiodato,Nailed,,,,

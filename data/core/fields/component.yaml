@@ -126,7 +126,7 @@ fields:
     fr: Il est recommandé de choisir une unité adaptée au placement des éléments
     it: Si raccomanda un'unità adatta al collocamento dei componenti
     en: A unit suitable for placing the components with takers is recommended
-- key: zDim
+- key: dimensionZ
   label:
     de: Aussenmass Höhe
     fr: Dimension extérieure hauteur
@@ -140,7 +140,7 @@ fields:
     fr: Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART
     it: Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART
     en: The three outer dimensions are intended to standardise how dimensions are given for as many component shapes as possible; they follow the bounding box of the buildingSMART IFC standard
-- key: yDim
+- key: dimensionY
   label:
     de: Aussenmass Breite
     fr: Dimension extérieure largeur
@@ -154,7 +154,7 @@ fields:
     fr: Les trois dimensions extérieures visent à uniformiser l'indication des dimensions pour le plus grand nombre possible de formes d'éléments; elles se fondent sur le parallélépipède englobant du standard IFC de buildingSMART
     it: Le tre dimensioni esterne mirano a uniformare l'indicazione delle misure per il maggior numero possibile di forme di componenti; si basano sul parallelepipedo di delimitazione dello standard IFC di buildingSMART
     en: The three outer dimensions are intended to standardise how dimensions are given for as many component shapes as possible; they follow the bounding box of the buildingSMART IFC standard
-- key: xDim
+- key: dimensionX
   label:
     de: Aussenmass Tiefe / Länge
     fr: Dimension extérieure profondeur / longueur
@@ -181,7 +181,7 @@ fields:
     fr: Indication des dimensions pertinentes qui ne sont pas couvertes par les dimensions extérieures ou d'autres attributs
     it: Indicazione delle dimensioni rilevanti non coperte dalle dimensioni esterne o da altri attributi
     en: Relevant dimensions not covered by the outer dimensions or other attributes
-- key: description
+- key: details
   label:
     de: Weitere Informationen
     fr: Informations complémentaires
@@ -232,10 +232,10 @@ fields:
   format: code
   list: pollutant-report
   definition:
-    de: Angabe, ob für das Bauteil eine Beurteilung der Schadstoffbelastung durch ein Schadstoffgutachten vorliegt
-    fr: Indique s'il existe, pour l'élément, une évaluation de la pollution par un diagnostic polluants
-    it: Indica se per il componente è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive
-    en: States whether an assessment of contamination by a pollutant report exists for the component
+    de: Angabe, ob für die betroffenen Bauteile eine Beurteilung der Schadstoffbelastung durch ein Schadstoffgutachten vorliegt
+    fr: Indique s'il existe, pour les éléments concernés, une évaluation de la pollution par un diagnostic polluants
+    it: Indica se per i componenti interessati è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive
+    en: States whether an assessment of contamination by a pollutant report exists for the components concerned
 - key: visualCondition
   label:
     de: Visueller Zustand
@@ -274,11 +274,11 @@ fields:
   format: code
   list: demountability
   definition:
-    de: Allfällige Ausführungen zum Demontageaufwand können im Datenfeld «Erläuterung der Empfehlung» ergänzt werden
-    fr: D'éventuelles précisions sur l'effort de démontage peuvent être ajoutées dans le champ «Explication de la recommandation»
-    it: Eventuali precisazioni sull'onere di smontaggio possono essere aggiunte nel campo «Spiegazione della raccomandazione»
-    en: Any remarks on the dismantling effort can be added in the data field «Explanation of the recommendation»
-- key: recDetailedAssessment
+    de: Bezieht sich immer auf im Quellobjekt verbaute Bauteile. Allfällige Ausführungen zum Demontageaufwand können im Datenfeld «Erläuterung der Empfehlung» ergänzt werden
+    fr: Se rapporte toujours aux éléments en place dans le bâtiment source. D'éventuelles précisions sur l'effort de démontage peuvent être ajoutées dans le champ «Explication de la recommandation»
+    it: Si riferisce sempre ai componenti installati nell'edificio di origine. Eventuali precisazioni sull'onere di smontaggio possono essere aggiunte nel campo «Spiegazione della raccomandazione»
+    en: Always refers to components installed in the donor building. Any remarks on the dismantling effort can be added in the data field «Explanation of the recommendation»
+- key: recommendationDetailedAssessment
   label:
     de: Empfehlung Detailaufnahme
     fr: Recommandation relevé détaillé
@@ -286,13 +286,13 @@ fields:
     en: Recommendation detailed survey
   group: assessment
   format: code
-  list: rec-detailed-assessment
+  list: recommendation-detailed-assessment
   definition:
-    de: Die Auditorin des Wiederverwendungs-Audit Stufe I empfiehlt, ob eine vertiefte Aufnahme des Bauteils im Wiederverwendungs-Audit Stufe II durchgeführt werden sollte
-    fr: L'auditeur de l'audit de réemploi de niveau I recommande si un relevé approfondi de l'élément doit être réalisé dans l'audit de réemploi de niveau II
-    it: L'auditor dell'audit di riuso di livello I raccomanda se effettuare un rilievo approfondito del componente nell'audit di riuso di livello II
-    en: The auditor of the reuse audit stage I recommends whether an in-depth survey of the component should be carried out in the reuse audit stage II
-- key: recDistribution
+    de: Die Auditorin des Wiederverwendungs-Audit Stufe I empfiehlt, ob eine vertiefte Aufnahme der Bauteile im Wiederverwendungs-Audit Stufe II durchgeführt werden sollte
+    fr: L'auditeur de l'audit de réemploi de niveau I recommande si un relevé approfondi des éléments doit être réalisé dans l'audit de réemploi de niveau II
+    it: L'auditor dell'audit di riuso di livello I raccomanda se effettuare un rilievo approfondito dei componenti nell'audit di riuso di livello II
+    en: The auditor of the reuse audit stage I recommends whether an in-depth survey of the components should be carried out in the reuse audit stage II
+- key: recommendationDistribution
   label:
     de: Empfehlung Vermittlung
     fr: Recommandation placement
@@ -300,13 +300,13 @@ fields:
     en: Recommendation placement
   group: assessment
   format: code
-  list: rec-distribution
+  list: recommendation-distribution
   definition:
-    de: Die Auditorin des Wiederverwendungs-Audit Stufe II empfiehlt, ob eine Vermittlung des Bauteils angestrebt werden sollte
-    fr: L'auditeur de l'audit de réemploi de niveau II recommande si un placement de l'élément doit être visé
-    it: L'auditor dell'audit di riuso di livello II raccomanda se puntare al collocamento del componente
-    en: The auditor of the reuse audit stage II recommends whether placement of the component should be sought
-- key: recNotes
+    de: Die Auditorin des Wiederverwendungs-Audit Stufe II empfiehlt, ob eine Vermittlung der Bauteile angestrebt werden sollte
+    fr: L'auditeur de l'audit de réemploi de niveau II recommande si un placement des éléments doit être visé
+    it: L'auditor dell'audit di riuso di livello II raccomanda se puntare al collocamento dei componenti
+    en: The auditor of the reuse audit stage II recommends whether placement of the components should be sought
+- key: recommendationNotes
   label:
     de: Erläuterung der Empfehlung
     fr: Explication de la recommandation
@@ -315,7 +315,7 @@ fields:
   group: assessment
   format: multiline
   definition:
-    de: Allfällige Ausführungen zur Bewertung sowie zur Empfehlung für eine Vermittlung des Bauteils
-    fr: Éventuelles précisions sur l'évaluation ainsi que sur la recommandation de placement de l'élément
-    it: Eventuali precisazioni sulla valutazione e sulla raccomandazione di collocamento del componente
-    en: Any remarks on the assessment and on the recommendation to place the component
+    de: Allfällige Ausführungen zur Bewertung sowie zur Empfehlung für eine Vermittlung der Bauteile
+    fr: Éventuelles précisions sur l'évaluation ainsi que sur la recommandation de placement des éléments
+    it: Eventuali precisazioni sulla valutazione e sulla raccomandazione di collocamento dei componenti
+    en: Any remarks on the assessment and on the recommendation to place the components

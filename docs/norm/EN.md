@@ -69,14 +69,14 @@ For the project and the donor buildings, at least the information in the followi
 |  |  | Postal code | `donorBuildingPostalCode` | Postal code |
 |  |  | City | `donorBuildingCity` | Free text (single line) |
 | Country of the donor building | Should | Country | `donorBuildingCountry` | Country code according to ISO 3166 |
-| Building data according to the RBD and construction type | Should | Building class | `donorBuildingGklas` | Code list |
-|  |  | Building category | `donorBuildingGkat` | Code list |
+| Building data according to the RBD and construction type | Should | Structure class | `donorBuildingGklas` | Code list |
+|  |  | Type of use | `donorBuildingGkat` | Code list |
 |  |  | Period of construction | `donorBuildingGbaup` | Code list |
 |  |  | Construction type | `donorBuildingConstructionType` | Code list |
-|  |  | Year of construction of the building | `donorBuildingGbauj` | YYYY |
+|  |  | Year of construction | `donorBuildingGbauj` | YYYY |
 |  |  | Building volume | `donorBuildingGvol` | Number [m³] |
-|  |  | Surface area of building (floor area) | `donorBuildingGarea` | Number [m²] |
-|  |  | Number of floors | `donorBuildingGastw` | Number |
+|  |  | Floor area | `donorBuildingGarea` | Number [m²] |
+|  |  | Number of full storeys | `donorBuildingGastw` | Number |
 <!-- GENERIERT:ENDE -->
 
 For each component, at least the information marked «Must» in the column «Obligation» of table X: «Information to be recorded per component in the reuse audit stage I» is to be recorded. The column «Data field» recommends suitable data fields from table Y: «Data fields Reuse components», which should be used for this information.
@@ -99,8 +99,8 @@ An **assessment of pollutant contamination** with regard to reuse is not part of
 |  |  | Quantity (max) | `quantityMax` | Number |
 |  |  | Unit | `unit` | Code list |
 | At least one material category | Must | Material category | `material` | Code list (multiple choice) |
-| Further information | Should | Further information | `description` | Free text (multi-line) |
-| Recommendation for or against an in-depth survey | Must | Recommendation detailed survey | `recDetailedAssessment` | Code list |
+| Further information | Should | Further information | `details` | Free text (multi-line) |
+| Recommendation for or against an in-depth survey | Must | Recommendation detailed survey | `recommendationDetailedAssessment` | Code list |
 <!-- GENERIERT:ENDE -->
 
 Definitions and formats of the data fields are given in the [data dictionary](../dictionary/EN.md).
@@ -148,14 +148,14 @@ For the project and the donor buildings, at least the information in the followi
 |  |  | Postal code | `donorBuildingPostalCode` | Postal code |
 |  |  | City | `donorBuildingCity` | Free text (single line) |
 | Country of the donor building | Should | Country | `donorBuildingCountry` | Country code according to ISO 3166 |
-| Building data according to the RBD and construction type | Should | Building class | `donorBuildingGklas` | Code list |
-|  |  | Building category | `donorBuildingGkat` | Code list |
+| Building data according to the RBD and construction type | Should | Structure class | `donorBuildingGklas` | Code list |
+|  |  | Type of use | `donorBuildingGkat` | Code list |
 |  |  | Period of construction | `donorBuildingGbaup` | Code list |
 |  |  | Construction type | `donorBuildingConstructionType` | Code list |
-|  |  | Year of construction of the building | `donorBuildingGbauj` | YYYY |
+|  |  | Year of construction | `donorBuildingGbauj` | YYYY |
 |  |  | Building volume | `donorBuildingGvol` | Number [m³] |
-|  |  | Surface area of building (floor area) | `donorBuildingGarea` | Number [m²] |
-|  |  | Number of floors | `donorBuildingGastw` | Number |
+|  |  | Floor area | `donorBuildingGarea` | Number [m²] |
+|  |  | Number of full storeys | `donorBuildingGastw` | Number |
 | EGID and EGRID | Must | EGID | `donorBuildingEgid` | Free text (single line) |
 |  |  | EGRID | `donorBuildingEgrid` | Free text (single line) |
 | Access | Must | Access | `donorBuildingAccess` | Free text (multi-line) |
@@ -184,19 +184,19 @@ Besides the required fields, **further properties** can be recorded in suitable 
 | Precise quantity | Must | Quantity (min) | `quantityMin` | Number |
 |  |  | Quantity (max) | `quantityMax` | Number |
 |  |  | Unit | `unit` | Code list |
-| Outer dimensions of the component or relevant category-specific dimensions | Must | Outer dimension height | `zDim` | Number [cm] |
-|  |  | Outer dimension width | `yDim` | Number [cm] |
-|  |  | Outer dimension depth / length | `xDim` | Number [cm] |
+| Outer dimensions of the component or relevant category-specific dimensions | Must | Outer dimension height | `dimensionZ` | Number [cm] |
+|  |  | Outer dimension width | `dimensionY` | Number [cm] |
+|  |  | Outer dimension depth / length | `dimensionX` | Number [cm] |
 |  |  | Free dimension details | `dimensionNotes` | Free text (multi-line) |
 | At least one material category | Must | Material category | `material` | Code list (multiple choice) |
 | Further material details | Must | Material notes | `materialNotes` | Free text (multi-line) |
-| Further information | Should | Further information | `description` | Free text (multi-line) |
+| Further information | Should | Further information | `details` | Free text (multi-line) |
 | Reference to pollutant report | Must | Pollutant report | `pollutantReport` | Code list |
 | Assessment of condition | Must | Visual condition | `visualCondition` | Code list |
 |  |  | Functional condition | `functionalCondition` | Code list |
 | Estimate of dismantling effort | Must | Dismantling effort | `demountability` | Code list |
-| Recommendation for or against placement | Must | Recommendation placement | `recDistribution` | Code list |
-| Reasons for the recommendation | Should | Explanation of the recommendation | `recNotes` | Free text (multi-line) |
+| Recommendation for or against placement | Must | Recommendation placement | `recommendationDistribution` | Code list |
+| Reasons for the recommendation | Should | Explanation of the recommendation | `recommendationNotes` | Free text (multi-line) |
 | Main photo of the component | Must | Image files and other attachments are not part of the tabular data format; they are delivered separately |  |  |
 | At least two further overview or detail photos | Should | Image files and other attachments are not part of the tabular data format; they are delivered separately |  |  |
 <!-- GENERIERT:ENDE -->

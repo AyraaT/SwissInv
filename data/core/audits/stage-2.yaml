@@ -149,9 +149,9 @@ requirements:
     en: Outer dimensions of the component or relevant category-specific dimensions
   obligation: muss
   fields:
-  - zDim
-  - yDim
-  - xDim
+  - dimensionZ
+  - dimensionY
+  - dimensionX
   - dimensionNotes
 - information:
     de: Mindestens eine Materialkategorie
@@ -176,7 +176,7 @@ requirements:
     en: Further information
   obligation: sollte
   fields:
-  - description
+  - details
 - information:
     de: Verweis auf Schadstoffgutachten
     fr: Renvoi au diagnostic polluants
@@ -209,7 +209,7 @@ requirements:
     en: Recommendation for or against placement
   obligation: muss
   fields:
-  - recDistribution
+  - recommendationDistribution
 - information:
     de: Begründung der Empfehlung
     fr: Justification de la recommandation
@@ -217,7 +217,7 @@ requirements:
     en: Reasons for the recommendation
   obligation: sollte
   fields:
-  - recNotes
+  - recommendationNotes
 - information:
     de: Titelfoto des Bauteils
     fr: Photo principale de l'élément

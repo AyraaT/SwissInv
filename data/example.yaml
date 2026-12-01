@@ -13,9 +13,9 @@ record:
   quantityMin: 14
   quantityMax: 14
   unit: pc
-  zDim: 140
-  yDim: 120
-  xDim: 6.8
+  dimensionZ: 140
+  dimensionY: 120
+  dimensionX: 6.8
   material: [on01, mi05]
   materialNotes:
     de: Lärche, lasiert
@@ -24,4 +24,4 @@ record:
     en: Larch, glazed finish
   visualCondition: '2'
   functionalCondition: '1'
-card: [ebkphCode, material, materialNotes, zDim, yDim, quantityMin, visualCondition, functionalCondition]
+card: [ebkphCode, material, materialNotes, dimensionZ, dimensionY, quantityMin, visualCondition, functionalCondition]

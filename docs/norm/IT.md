@@ -69,14 +69,14 @@ Per il progetto e gli edifici di origine vanno rilevate almeno le informazioni d
 |  |  | Codice postale | `donorBuildingPostalCode` | Codice postale |
 |  |  | Località | `donorBuildingCity` | Testo libero (una riga) |
 | Paese dell'edificio di origine | Raccomandato | Paese | `donorBuildingCountry` | Codice paese secondo ISO 3166 |
-| Dati dell'edificio secondo il REA e tipo di costruzione | Raccomandato | Classe di edificio | `donorBuildingGklas` | Elenco di selezione |
-|  |  | Categoria di edificio | `donorBuildingGkat` | Elenco di selezione |
+| Dati dell'edificio secondo il REA e tipo di costruzione | Raccomandato | Classe d'opera | `donorBuildingGklas` | Elenco di selezione |
+|  |  | Tipo di utilizzo | `donorBuildingGkat` | Elenco di selezione |
 |  |  | Epoca di costruzione | `donorBuildingGbaup` | Elenco di selezione |
 |  |  | Tipo di costruzione | `donorBuildingConstructionType` | Elenco di selezione |
-|  |  | Anno di costruzione dell'edificio | `donorBuildingGbauj` | AAAA |
+|  |  | Anno di costruzione | `donorBuildingGbauj` | AAAA |
 |  |  | Volume dell'edificio | `donorBuildingGvol` | Valore numerico [m³] |
-|  |  | Superficie dell'edificio | `donorBuildingGarea` | Valore numerico [m²] |
-|  |  | Numero di piani | `donorBuildingGastw` | Valore numerico |
+|  |  | Superficie di piano | `donorBuildingGarea` | Valore numerico [m²] |
+|  |  | Numero di piani interi | `donorBuildingGastw` | Valore numerico |
 <!-- GENERIERT:ENDE -->
 
 Per ogni componente vanno rilevate almeno le informazioni indicate come «Obbligatorio» nella colonna «Obbligo» della tabella X: «Informazioni da rilevare per componente nell'audit di riuso livello I». Nella colonna «Campo» sono raccomandati campi adeguati della tabella Y: «Campi di dati Componenti di riuso», da utilizzare per tali informazioni.
@@ -99,8 +99,8 @@ Le **ulteriori proprietà** dei componenti vanno rilevate come testo nel campo �
 |  |  | Quantità (max) | `quantityMax` | Valore numerico |
 |  |  | Unità | `unit` | Elenco di selezione |
 | Almeno una categoria di materiale | Obbligatorio | Categoria di materiale | `material` | Elenco di selezione (scelta multipla) |
-| Ulteriori informazioni | Raccomandato | Ulteriori informazioni | `description` | Testo libero (più righe) |
-| Raccomandazione a favore o contro un rilievo approfondito | Obbligatorio | Raccomandazione rilievo dettagliato | `recDetailedAssessment` | Elenco di selezione |
+| Ulteriori informazioni | Raccomandato | Ulteriori informazioni | `details` | Testo libero (più righe) |
+| Raccomandazione a favore o contro un rilievo approfondito | Obbligatorio | Raccomandazione rilievo dettagliato | `recommendationDetailedAssessment` | Elenco di selezione |
 <!-- GENERIERT:ENDE -->
 
 Le definizioni e i formati dei campi si trovano nel [repertorio dei campi di dati](../dictionary/IT.md).
@@ -148,14 +148,14 @@ Per il progetto e gli edifici di origine vanno rilevate almeno le informazioni d
 |  |  | Codice postale | `donorBuildingPostalCode` | Codice postale |
 |  |  | Località | `donorBuildingCity` | Testo libero (una riga) |
 | Paese dell'edificio di origine | Raccomandato | Paese | `donorBuildingCountry` | Codice paese secondo ISO 3166 |
-| Dati dell'edificio secondo il REA e tipo di costruzione | Raccomandato | Classe di edificio | `donorBuildingGklas` | Elenco di selezione |
-|  |  | Categoria di edificio | `donorBuildingGkat` | Elenco di selezione |
+| Dati dell'edificio secondo il REA e tipo di costruzione | Raccomandato | Classe d'opera | `donorBuildingGklas` | Elenco di selezione |
+|  |  | Tipo di utilizzo | `donorBuildingGkat` | Elenco di selezione |
 |  |  | Epoca di costruzione | `donorBuildingGbaup` | Elenco di selezione |
 |  |  | Tipo di costruzione | `donorBuildingConstructionType` | Elenco di selezione |
-|  |  | Anno di costruzione dell'edificio | `donorBuildingGbauj` | AAAA |
+|  |  | Anno di costruzione | `donorBuildingGbauj` | AAAA |
 |  |  | Volume dell'edificio | `donorBuildingGvol` | Valore numerico [m³] |
-|  |  | Superficie dell'edificio | `donorBuildingGarea` | Valore numerico [m²] |
-|  |  | Numero di piani | `donorBuildingGastw` | Valore numerico |
+|  |  | Superficie di piano | `donorBuildingGarea` | Valore numerico [m²] |
+|  |  | Numero di piani interi | `donorBuildingGastw` | Valore numerico |
 | EGID e EGRID | Obbligatorio | EGID | `donorBuildingEgid` | Testo libero (una riga) |
 |  |  | EGRID | `donorBuildingEgrid` | Testo libero (una riga) |
 | Accesso | Obbligatorio | Accesso | `donorBuildingAccess` | Testo libero (più righe) |
@@ -184,19 +184,19 @@ Oltre ai campi obbligatori, **ulteriori proprietà** possono essere rilevate in 
 | Indicazione precisa della quantità | Obbligatorio | Quantità (min) | `quantityMin` | Valore numerico |
 |  |  | Quantità (max) | `quantityMax` | Valore numerico |
 |  |  | Unità | `unit` | Elenco di selezione |
-| Dimensioni esterne del componente o dimensioni rilevanti specifiche della categoria | Obbligatorio | Dimensione esterna altezza | `zDim` | Valore numerico [cm] |
-|  |  | Dimensione esterna larghezza | `yDim` | Valore numerico [cm] |
-|  |  | Dimensione esterna profondità / lunghezza | `xDim` | Valore numerico [cm] |
+| Dimensioni esterne del componente o dimensioni rilevanti specifiche della categoria | Obbligatorio | Dimensione esterna altezza | `dimensionZ` | Valore numerico [cm] |
+|  |  | Dimensione esterna larghezza | `dimensionY` | Valore numerico [cm] |
+|  |  | Dimensione esterna profondità / lunghezza | `dimensionX` | Valore numerico [cm] |
 |  |  | Indicazioni libere sulle dimensioni | `dimensionNotes` | Testo libero (più righe) |
 | Almeno una categoria di materiale | Obbligatorio | Categoria di materiale | `material` | Elenco di selezione (scelta multipla) |
 | Ulteriori indicazioni sul materiale | Obbligatorio | Informazioni supplementari sul materiale | `materialNotes` | Testo libero (più righe) |
-| Ulteriori informazioni | Raccomandato | Ulteriori informazioni | `description` | Testo libero (più righe) |
+| Ulteriori informazioni | Raccomandato | Ulteriori informazioni | `details` | Testo libero (più righe) |
 | Rimando alla perizia sulle sostanze nocive | Obbligatorio | Perizia sulle sostanze nocive | `pollutantReport` | Elenco di selezione |
 | Valutazione dello stato | Obbligatorio | Stato visivo | `visualCondition` | Elenco di selezione |
 |  |  | Stato funzionale | `functionalCondition` | Elenco di selezione |
 | Stima dell'onere di smontaggio | Obbligatorio | Onere di smontaggio | `demountability` | Elenco di selezione |
-| Raccomandazione a favore o contro il collocamento | Obbligatorio | Raccomandazione collocamento | `recDistribution` | Elenco di selezione |
-| Motivazione della raccomandazione | Raccomandato | Spiegazione della raccomandazione | `recNotes` | Testo libero (più righe) |
+| Raccomandazione a favore o contro il collocamento | Obbligatorio | Raccomandazione collocamento | `recommendationDistribution` | Elenco di selezione |
+| Motivazione della raccomandazione | Raccomandato | Spiegazione della raccomandazione | `recommendationNotes` | Testo libero (più righe) |
 | Foto principale del componente | Obbligatorio | I file immagine e gli altri allegati non sono contenuti nel formato di dati tabellare; vanno consegnati separatamente |  |  |
 | Almeno altre due foto d'insieme o di dettaglio | Raccomandato | I file immagine e gli altri allegati non sono contenuti nel formato di dati tabellare; vanno consegnati separatamente |  |  |
 <!-- GENERIERT:ENDE -->

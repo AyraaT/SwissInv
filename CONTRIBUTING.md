@@ -12,7 +12,8 @@
 ## Regeln
 
 - **Keys sind endgültig.** Nach der Veröffentlichung werden sie nie umbenannt, gelöscht oder neu belegt.
-- **Keys von Datenfeldern:** englisch, camelCase, ausgeschrieben (`weatheringExposure`). Projekt-Datenfelder beginnen mit `project`, Kontakte mit `contact`, Quellobjekte mit `donorBuilding`; Bauteil-Datenfelder haben kein Präfix.
+- **Keys von Datenfeldern:** englisch, camelCase, ausgeschrieben (`exposureInDonorBuilding`). Das Präfix weist die Entität aus: `project` für das Projekt, `donorBuilding` für Quellobjekte, `location` für den aktuellen Standort; Bauteil-Datenfelder haben kein Präfix.
+- **Kontakte:** Die Datenfelder der Kontakte werden mit dem Key der Rolle als Präfix gebildet. Aus `{prefix}Name` wird für die Eigentümerin (`projectOwner`) zum Beispiel `projectOwnerName`.
 - **Feste Endungen:** `…Notes` für ergänzenden Freitext, `…Code` / `…Label` für Code und Bezeichnung einer Klassifikation, `…Min` / `…Max` für Bereiche, `…StartDate` / `…EndDate` für Zeiträume.
 - **Keys von Listenwerten:** englisches Wort in camelCase (`screwed`); bei abgestuften Skalen Ziffern mit `0` für «keine Einschätzung»; bei externen Klassifikationen der Originalcode.
 - **Vier Sprachen sind Pflicht:** Bezeichnung und Definition auf Deutsch, Französisch, Italienisch und Englisch. Wer eine Sprache nicht beherrscht, vermerkt das im Pull Request.

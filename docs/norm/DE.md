@@ -69,14 +69,14 @@ Für Projekt und Quellobjekte sind mindestens die Informationen der folgenden Ta
 |  |  | Postleitzahl | `donorBuildingPostalCode` | Postleitzahl |
 |  |  | Ort | `donorBuildingCity` | Freitext (einzeilig) |
 | Land des Quellobjekts | Sollte | Land | `donorBuildingCountry` | Ländercode nach ISO 3166 |
-| Gebäudedaten nach GWR und Bauweise | Sollte | Gebäudeklasse | `donorBuildingGklas` | Auswahlliste |
-|  |  | Gebäudekategorie | `donorBuildingGkat` | Auswahlliste |
+| Gebäudedaten nach GWR und Bauweise | Sollte | Bauwerksklasse | `donorBuildingGklas` | Auswahlliste |
+|  |  | Nutzungsart | `donorBuildingGkat` | Auswahlliste |
 |  |  | Bauperiode | `donorBuildingGbaup` | Auswahlliste |
 |  |  | Bauweise | `donorBuildingConstructionType` | Auswahlliste |
-|  |  | Baujahr des Gebäudes | `donorBuildingGbauj` | JJJJ |
+|  |  | Baujahr | `donorBuildingGbauj` | JJJJ |
 |  |  | Gebäudevolumen | `donorBuildingGvol` | Zahlenwert [m³] |
-|  |  | Gebäudefläche | `donorBuildingGarea` | Zahlenwert [m²] |
-|  |  | Anzahl Geschosse | `donorBuildingGastw` | Zahlenwert |
+|  |  | Geschossfläche | `donorBuildingGarea` | Zahlenwert [m²] |
+|  |  | Anzahl Vollgeschosse | `donorBuildingGastw` | Zahlenwert |
 <!-- GENERIERT:ENDE -->
 
 Für jedes Bauteil sind mindestens die Informationen zu erfassen, welche in Tabelle X: «Zu erfassende Informationen pro Bauteil im Wiederverwendungs-Audit Stufe I» in der Spalte «Verpflichtung» als «Muss» ausgewiesen sind. In der Spalte «Datenfelder» werden geeignete Datenfelder aus der Tabelle Y: «Datenfelder Re-Use-Bauteile» empfohlen, die für die Angaben der Informationen genutzt werden sollten.
@@ -99,8 +99,8 @@ Eine **Bewertung der Schadstoffbelastung** für die Wiederverwendung ist nicht T
 |  |  | Menge (max) | `quantityMax` | Zahlenwert |
 |  |  | Einheit | `unit` | Auswahlliste |
 | Mindestens eine Materialkategorie | Muss | Materialkategorie | `material` | Auswahlliste (Mehrfachauswahl) |
-| Weitere Informationen | Sollte | Weitere Informationen | `description` | Freitext (mehrzeilig) |
-| Empfehlung für oder gegen eine vertiefte Aufnahme | Muss | Empfehlung Detailaufnahme | `recDetailedAssessment` | Auswahlliste |
+| Weitere Informationen | Sollte | Weitere Informationen | `details` | Freitext (mehrzeilig) |
+| Empfehlung für oder gegen eine vertiefte Aufnahme | Muss | Empfehlung Detailaufnahme | `recommendationDetailedAssessment` | Auswahlliste |
 <!-- GENERIERT:ENDE -->
 
 Ausführungen zu Definitionen und Formatierungen der Datenfelder sind dem [Datenfeldverzeichnis](../dictionary/DE.md) zu entnehmen.
@@ -148,14 +148,14 @@ Für Projekt und Quellobjekte sind mindestens die Informationen der folgenden Ta
 |  |  | Postleitzahl | `donorBuildingPostalCode` | Postleitzahl |
 |  |  | Ort | `donorBuildingCity` | Freitext (einzeilig) |
 | Land des Quellobjekts | Sollte | Land | `donorBuildingCountry` | Ländercode nach ISO 3166 |
-| Gebäudedaten nach GWR und Bauweise | Sollte | Gebäudeklasse | `donorBuildingGklas` | Auswahlliste |
-|  |  | Gebäudekategorie | `donorBuildingGkat` | Auswahlliste |
+| Gebäudedaten nach GWR und Bauweise | Sollte | Bauwerksklasse | `donorBuildingGklas` | Auswahlliste |
+|  |  | Nutzungsart | `donorBuildingGkat` | Auswahlliste |
 |  |  | Bauperiode | `donorBuildingGbaup` | Auswahlliste |
 |  |  | Bauweise | `donorBuildingConstructionType` | Auswahlliste |
-|  |  | Baujahr des Gebäudes | `donorBuildingGbauj` | JJJJ |
+|  |  | Baujahr | `donorBuildingGbauj` | JJJJ |
 |  |  | Gebäudevolumen | `donorBuildingGvol` | Zahlenwert [m³] |
-|  |  | Gebäudefläche | `donorBuildingGarea` | Zahlenwert [m²] |
-|  |  | Anzahl Geschosse | `donorBuildingGastw` | Zahlenwert |
+|  |  | Geschossfläche | `donorBuildingGarea` | Zahlenwert [m²] |
+|  |  | Anzahl Vollgeschosse | `donorBuildingGastw` | Zahlenwert |
 | EGID und EGRID | Muss | EGID | `donorBuildingEgid` | Freitext (einzeilig) |
 |  |  | EGRID | `donorBuildingEgrid` | Freitext (einzeilig) |
 | Erschliessung | Muss | Erschliessung | `donorBuildingAccess` | Freitext (mehrzeilig) |
@@ -184,19 +184,19 @@ Neben den Pflichtfeldern können **weitere Eigenschaften** in geeigneten zusätz
 | Präzise Mengenangabe | Muss | Menge (min) | `quantityMin` | Zahlenwert |
 |  |  | Menge (max) | `quantityMax` | Zahlenwert |
 |  |  | Einheit | `unit` | Auswahlliste |
-| Aussenmasse des Bauteils oder relevante kategoriespezifische Dimensionen | Muss | Aussenmass Höhe | `zDim` | Zahlenwert [cm] |
-|  |  | Aussenmass Breite | `yDim` | Zahlenwert [cm] |
-|  |  | Aussenmass Tiefe / Länge | `xDim` | Zahlenwert [cm] |
+| Aussenmasse des Bauteils oder relevante kategoriespezifische Dimensionen | Muss | Aussenmass Höhe | `dimensionZ` | Zahlenwert [cm] |
+|  |  | Aussenmass Breite | `dimensionY` | Zahlenwert [cm] |
+|  |  | Aussenmass Tiefe / Länge | `dimensionX` | Zahlenwert [cm] |
 |  |  | Freie Dimensionsangaben | `dimensionNotes` | Freitext (mehrzeilig) |
 | Mindestens eine Materialkategorie | Muss | Materialkategorie | `material` | Auswahlliste (Mehrfachauswahl) |
 | Weitere Materialangaben | Muss | Zusatzinformation Material | `materialNotes` | Freitext (mehrzeilig) |
-| Weitere Informationen | Sollte | Weitere Informationen | `description` | Freitext (mehrzeilig) |
+| Weitere Informationen | Sollte | Weitere Informationen | `details` | Freitext (mehrzeilig) |
 | Verweis auf Schadstoffgutachten | Muss | Schadstoffgutachten | `pollutantReport` | Auswahlliste |
 | Bewertung des Zustands | Muss | Visueller Zustand | `visualCondition` | Auswahlliste |
 |  |  | Funktionaler Zustand | `functionalCondition` | Auswahlliste |
 | Einschätzung des Demontageaufwands | Muss | Demontageaufwand | `demountability` | Auswahlliste |
-| Empfehlung für oder gegen eine Vermittlung | Muss | Empfehlung Vermittlung | `recDistribution` | Auswahlliste |
-| Begründung der Empfehlung | Sollte | Erläuterung der Empfehlung | `recNotes` | Freitext (mehrzeilig) |
+| Empfehlung für oder gegen eine Vermittlung | Muss | Empfehlung Vermittlung | `recommendationDistribution` | Auswahlliste |
+| Begründung der Empfehlung | Sollte | Erläuterung der Empfehlung | `recommendationNotes` | Freitext (mehrzeilig) |
 | Titelfoto des Bauteils | Muss | Bilddateien und andere Anhänge sind nicht im tabellarischen Datenformat enthalten, sondern separat abzugeben |  |  |
 | Mindestens zwei weitere Übersichts- oder Detailfotos | Sollte | Bilddateien und andere Anhänge sind nicht im tabellarischen Datenformat enthalten, sondern separat abzugeben |  |  |
 <!-- GENERIERT:ENDE -->

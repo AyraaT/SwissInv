@@ -60,6 +60,19 @@ fields:
     fr: Désignation correspondant au code eBKP-Gate; le code et la désignation doivent figurer dans des champs séparés
     it: Denominazione corrispondente al codice eBKP-Gate; codice e denominazione vanno indicati in campi separati
     en: Label belonging to the eBKP-Gate code; code and label are to be given in separate data fields
+- key: ifcEntity
+  label:
+    de: IFC-Entität
+    fr: Entité IFC
+    it: Entità IFC
+    en: IFC entity
+  group: identification
+  format: text
+  definition:
+    de: Gemäss IFC-Standard
+    fr: Selon le standard IFC
+    it: Secondo lo standard IFC
+    en: According to the IFC standard
 - key: quantityNotes
   label:
     de: Zusatzinformation Menge
@@ -82,10 +95,10 @@ fields:
   group: assessment
   format: multiline
   definition:
-    de: Weiterführende Angaben zum Schadstoffgutachten, zum Beispiel Verfasserin, Datum sowie Art und Grad der Schadstoffbelastung
-    fr: Indications complémentaires sur le diagnostic polluants, par exemple auteur, date ainsi que type et degré de pollution
-    it: Indicazioni supplementari sulla perizia, ad esempio autore, data nonché tipo e grado di contaminazione
-    en: Further details on the pollutant report, for example author, date, and type and degree of contamination
+    de: Zum Beispiel Details zur Schadstoffbelastung wie Art und Grad, Verfasserin und Datum des Schadstoffgutachtens oder ein Verweis auf das Schadstoffgutachten
+    fr: Par exemple détails sur la pollution tels que type et degré, auteur et date du diagnostic polluants ou renvoi au diagnostic polluants
+    it: Ad esempio dettagli sulla contaminazione come tipo e grado, autore e data della perizia o rimando alla perizia sulle sostanze nocive
+    en: For example details of contamination such as type and degree, author and date of the pollutant report, or a reference to the pollutant report
 - key: connection
   label:
     de: Verbindungsart
@@ -124,16 +137,42 @@ fields:
   format: code
   list: reuse-status
   definition:
-    de: Aktueller Stand des Bauteils im Wiederverwendungsprozess
-    fr: État actuel de l'élément dans le processus de réemploi
-    it: Stato attuale del componente nel processo di riuso
-    en: Current state of the component in the reuse process
+    de: Beschreibt die aktuelle Stufe im Wiederverwendungsprozess oder die alternative Anschlussnutzung
+    fr: Décrit l'étape actuelle du processus de réemploi ou l'utilisation alternative qui suit
+    it: Descrive la fase attuale del processo di riuso o l'utilizzo alternativo successivo
+    en: Describes the current stage in the reuse process or the alternative subsequent use
+- key: locationStreet
+  label:
+    de: Strasse
+    fr: Rue
+    it: Via
+    en: Street
+  group: logistics
+  format: text
+  definition:
+    de: Bezieht sich auf den aktuellen Standort des Bauteils (Quellobjekt oder Lager), in der Regel um die Abnehmerin über den Abholort oder die Entfernung der Lieferstrecke zu informieren
+    fr: Se rapporte à l'emplacement actuel de l'élément (bâtiment source ou dépôt), en règle générale pour informer l'acquéreuse du lieu d'enlèvement ou de la distance de livraison
+    it: Si riferisce all'ubicazione attuale del componente (edificio di origine o magazzino), di norma per informare l'acquirente sul luogo di ritiro o sulla distanza di consegna
+    en: Refers to the current location of the component (donor building or storage), usually to inform the buyer of the pick-up point or the delivery distance
+- key: locationHouseNumber
+  label:
+    de: Hausnummer
+    fr: Numéro
+    it: Numero civico
+    en: House number
+  group: logistics
+  format: text
+  definition:
+    de: Hausnummer des aktuellen Standorts des Bauteils
+    fr: Numéro de l'emplacement actuel de l'élément
+    it: Numero civico dell'ubicazione attuale del componente
+    en: House number of the current location of the component
 - key: locationPostalCode
   label:
-    de: Postleitzahl des Standorts
-    fr: Code postal du lieu
-    it: Codice postale dell'ubicazione
-    en: Postal code of location
+    de: Postleitzahl
+    fr: Code postal
+    it: Codice postale
+    en: Postal code
   group: logistics
   format: postalCode
   definition:
@@ -141,12 +180,25 @@ fields:
     fr: Code postal de l'emplacement actuel de l'élément
     it: Codice postale dell'ubicazione attuale del componente
     en: Postal code of the current location of the component
+- key: locationCity
+  label:
+    de: Ort
+    fr: Localité
+    it: Località
+    en: City
+  group: logistics
+  format: text
+  definition:
+    de: Ort des aktuellen Standorts des Bauteils
+    fr: Localité de l'emplacement actuel de l'élément
+    it: Località dell'ubicazione attuale del componente
+    en: Town or city of the current location of the component
 - key: locationCountry
   label:
-    de: Land des Standorts
-    fr: Pays du lieu
-    it: Paese dell'ubicazione
-    en: Country of location
+    de: Land
+    fr: Pays
+    it: Paese
+    en: Country
   group: logistics
   format: country
   definition:
@@ -163,10 +215,10 @@ fields:
   group: logistics
   format: date
   definition:
-    de: Datum, an dem das Bauteil eingelagert wurde
-    fr: Date à laquelle l'élément a été mis en stock
-    it: Data in cui il componente è stato immagazzinato
-    en: Date on which the component was put into storage
+    de: Datum der Einlagerung
+    fr: Date de l'entrée en stock
+    it: Data di entrata a magazzino
+    en: Date the component was put into storage
 - key: storageEndDate
   label:
     de: Datum Auslagerung
@@ -176,10 +228,10 @@ fields:
   group: logistics
   format: date
   definition:
-    de: Datum, an dem das Bauteil ausgelagert wurde oder spätestens ausgelagert werden muss
-    fr: Date à laquelle l'élément a quitté le stock ou doit le quitter au plus tard
-    it: Data in cui il componente è uscito dal magazzino o deve uscirne al più tardi
-    en: Date on which the component left storage or must leave it at the latest
+    de: Datum der Auslagerung
+    fr: Date de la sortie de stock
+    it: Data di uscita dal magazzino
+    en: Date the component was taken out of storage
 - key: logisticsNotes
   label:
     de: Zusatzinformation Logistik
@@ -189,10 +241,10 @@ fields:
   group: logistics
   format: multiline
   definition:
-    de: Zusatzinformationen zu Lagerung, Verpackung und Transport des Bauteils
-    fr: Informations complémentaires sur le stockage, l'emballage et le transport de l'élément
-    it: Informazioni supplementari su stoccaggio, imballaggio e trasporto del componente
-    en: Additional information on storage, packaging and transport of the component
+    de: Zusätzliche Informationen, z. B. Verpackung oder Lager- und Transportbedingungen
+    fr: Informations complémentaires, p. ex. emballage ou conditions de stockage et de transport
+    it: Informazioni supplementari, ad es. imballaggio o condizioni di stoccaggio e trasporto
+    en: Additional information, e.g. packaging or storage and transport conditions
 - key: availabilityStartDate
   label:
     de: Startdatum Verfügbarkeit
@@ -202,10 +254,10 @@ fields:
   group: conditions
   format: date
   definition:
-    de: Datum, ab dem das Bauteil für Abnehmerinnen verfügbar ist
-    fr: Date à partir de laquelle l'élément est disponible pour les repreneurs
-    it: Data a partire dalla quale il componente è disponibile per gli acquirenti
-    en: Date from which the component is available to takers
+    de: Datum, ab dem Bauteile für potenzielle Abnehmerinnen physisch verfügbar sind
+    fr: Date à partir de laquelle les éléments sont physiquement disponibles pour d'éventuelles acquéreuses
+    it: Data a partire dalla quale i componenti sono fisicamente disponibili per potenziali acquirenti
+    en: Date from which components are physically available to potential buyers
 - key: availabilityEndDate
   label:
     de: Enddatum Verfügbarkeit
@@ -215,10 +267,10 @@ fields:
   group: conditions
   format: date
   definition:
-    de: Datum, bis zu dem das Bauteil für Abnehmerinnen verfügbar ist
-    fr: Date jusqu'à laquelle l'élément est disponible pour les repreneurs
-    it: Data fino alla quale il componente è disponibile per gli acquirenti
-    en: Date until which the component is available to takers
+    de: Datum, bis zu dem Bauteile für potenzielle Abnehmerinnen physisch verfügbar sind
+    fr: Date jusqu'à laquelle les éléments sont physiquement disponibles pour d'éventuelles acquéreuses
+    it: Data fino alla quale i componenti sono fisicamente disponibili per potenziali acquirenti
+    en: Date until which components are physically available to potential buyers
 - key: price
   label:
     de: Verkaufspreis
@@ -229,10 +281,10 @@ fields:
   format: number
   unit: CHF
   definition:
-    de: Verkaufspreis in Schweizer Franken pro Einheit, welche für die Mengenangabe gewählt wurde
-    fr: Prix de vente en francs suisses par unité choisie pour l'indication de la quantité
-    it: Prezzo di vendita in franchi svizzeri per unità scelta per l'indicazione della quantità
-    en: Selling price in Swiss francs per unit chosen for the quantity
+    de: Preis pro Einheit, welche für die Mengenangabe gewählt wurde, zu dem eine Abnehmerin das Bauteil zu den Übergabekonditionen erwerben kann; Bruttopreis in Schweizer Franken inklusive aller Steuern
+    fr: Prix par unité choisie pour l'indication de la quantité auquel une acquéreuse peut acquérir l'élément aux conditions de remise; prix brut en francs suisses, toutes taxes comprises
+    it: Prezzo per unità scelta per l'indicazione della quantità al quale un'acquirente può acquistare il componente alle condizioni di consegna; prezzo lordo in franchi svizzeri, comprese tutte le imposte
+    en: Price per unit chosen for the quantity at which a buyer can acquire the component under the handover conditions; gross price in Swiss francs including all taxes
 - key: handoverConditions
   label:
     de: Übergabekonditionen
@@ -242,10 +294,10 @@ fields:
   group: conditions
   format: multiline
   definition:
-    de: Bedingungen der Übergabe, zum Beispiel Abholung ab Quellobjekt oder Lager, Demontage durch die Abnehmerin, Fristen
-    fr: Conditions de remise, par exemple retrait au bâtiment source ou au dépôt, démontage par le repreneur, délais
-    it: Condizioni di consegna, ad esempio ritiro presso l'edificio di origine o il magazzino, smontaggio a cura dell'acquirente, termini
-    en: Terms of handover, for example collection from the donor building or warehouse, dismantling by the taker, deadlines
+    de: Weitere Übergabekonditionen, z. B. Angaben zu Abholung, Lieferung, Selbstausbau, Aufbereitungsoptionen, Ansprechperson
+    fr: Autres conditions de remise, p. ex. indications sur l'enlèvement, la livraison, le démontage par l'acquéreuse, les options de remise en état, la personne de contact
+    it: Altre condizioni di consegna, ad es. indicazioni su ritiro, consegna, smontaggio in proprio, opzioni di ripristino, persona di contatto
+    en: Further handover conditions, e.g. details of pick-up, delivery, self-dismantling, refurbishment options, contact person
 - key: emissionSavingsPerUnit
   label:
     de: THG-Einsparung pro Einheit
@@ -366,19 +418,19 @@ fields:
     fr: Poids par unité choisie pour l'indication de la quantité
     it: Peso per unità scelta per l'indicazione della quantità
     en: Weight per unit chosen for the quantity
-- key: weatheringExposure
+- key: exposureInDonorBuilding
   label:
-    de: Bewitterung
-    fr: Exposition aux intempéries
-    it: Esposizione alle intemperie
-    en: Weathering exposure
+    de: Exposition im Quellobjekt
+    fr: Exposition dans le bâtiment source
+    it: Esposizione nell'edificio di origine
+    en: Exposure in donor building
   group: furtherAttributes
-  format: text
+  format: multiline
   definition:
-    de: Angabe, ob und wie stark das Bauteil der Witterung ausgesetzt war, zum Beispiel innen, aussen geschützt, aussen frei bewittert
-    fr: Indique si et dans quelle mesure l'élément a été exposé aux intempéries, par exemple intérieur, extérieur protégé, extérieur exposé
-    it: Indica se e in che misura il componente è stato esposto alle intemperie, ad esempio interno, esterno protetto, esterno esposto
-    en: States whether and how strongly the component was exposed to the weather, for example indoors, outdoors sheltered, outdoors fully exposed
+    de: Exposition des Bauteils im Quellobjekt (z. B. Witterung)
+    fr: Exposition de l'élément dans le bâtiment source (p. ex. intempéries)
+    it: Esposizione del componente nell'edificio di origine (ad es. agenti atmosferici)
+    en: Exposure of the component in the donor building (e.g. weathering)
 - key: zoneInDonorBuilding
   label:
     de: Zone im Gebäude

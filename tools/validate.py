@@ -12,6 +12,8 @@ from swissinv import CSV_COLUMNS, LANGS
 FORMATS = {}  # wird in main() aus data/core/vocabulary.yaml gefüllt
 SHEET_NAME = re.compile(r"^[^':\\/?*\[\]]{1,31}$")
 KEY = re.compile(r"^[a-z][A-Za-z0-9]*$")
+# Kontakt-Datenfelder: der Key der Rolle (z. B. projectOwner) ersetzt {prefix}, z. B. projectOwnerName
+PREFIXED = re.compile(r"^\{prefix\}[A-Z][A-Za-z0-9]*$")
 VALUE_KEY = re.compile(r"^[A-Za-z0-9][A-Za-z0-9.]*$")
 
 errors, warnings = [], []
@@ -89,8 +91,8 @@ def main():
         for f in e["fields"]:
             key = f.get("key")
             where = "%s [%s]" % (f["source"], key)
-            if not key or not KEY.match(str(key)):
-                errors.append("%s: key muss camelCase sein (a-z, A-Z, 0-9)" % where)
+            if not key or not (KEY.match(str(key)) or (ent == "contact" and PREFIXED.match(str(key)))):
+                errors.append("%s: key muss camelCase sein (a-z, A-Z, 0-9); Kontakte: {prefix}Name" % where)
             if key in seen:
                 errors.append("%s: key ist in '%s' bereits vergeben (%s)" % (where, ent, seen[key]))
             seen[key] = f["source"]

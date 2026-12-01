@@ -73,6 +73,11 @@ lists:
     it: Stato visivo
     en: Visual condition
   file: visual-condition.csv
+  note:
+    de: Die Definitionen der Bewertungsstufen sind keine strengen Vorgaben, sondern sollen eine Orientierung bieten. Im Wiederverwendungs-Audit können Bauteile mit unterschiedlichem visuellem Zustand zusammengefasst werden. Die Bewertung ist dann als überschlägiger Mittelwert der untersuchten Stichproben anzugeben.
+    fr: Les définitions des niveaux d'évaluation ne sont pas des prescriptions strictes, mais servent d'orientation. Dans l'audit de réemploi, des éléments d'état visuel différent peuvent être regroupés. L'évaluation est alors indiquée comme moyenne approximative des échantillons examinés.
+    it: Le definizioni dei livelli di valutazione non sono prescrizioni rigide, ma servono da orientamento. Nell'audit di riuso possono essere raggruppati componenti con stato visivo diverso. La valutazione va allora indicata come media approssimativa dei campioni esaminati.
+    en: The definitions of the rating levels are not strict requirements but are meant as guidance. In the reuse audit, components with different visual condition can be grouped together. The rating is then given as an approximate average of the samples examined.
 - name: functional-condition
   title:
     de: Funktionaler Zustand
@@ -80,6 +85,11 @@ lists:
     it: Stato funzionale
     en: Functional condition
   file: functional-condition.csv
+  note:
+    de: Die Definitionen der Bewertungsstufen sind keine strengen Vorgaben, sondern sollen eine Orientierung bieten. Im Wiederverwendungs-Audit können Bauteile mit unterschiedlichem funktionalem Zustand zusammengefasst werden. Die Bewertung ist dann als überschlägiger Mittelwert der untersuchten Stichproben anzugeben.
+    fr: Les définitions des niveaux d'évaluation ne sont pas des prescriptions strictes, mais servent d'orientation. Dans l'audit de réemploi, des éléments d'état fonctionnel différent peuvent être regroupés. L'évaluation est alors indiquée comme moyenne approximative des échantillons examinés.
+    it: Le definizioni dei livelli di valutazione non sono prescrizioni rigide, ma servono da orientamento. Nell'audit di riuso possono essere raggruppati componenti con stato funzionale diverso. La valutazione va allora indicata come media approssimativa dei campioni esaminati.
+    en: The definitions of the rating levels are not strict requirements but are meant as guidance. In the reuse audit, components with different functional condition can be grouped together. The rating is then given as an approximate average of the samples examined.
 - name: demountability
   title:
     de: Demontageaufwand
@@ -87,26 +97,31 @@ lists:
     it: Onere di smontaggio
     en: Dismantling effort
   file: demountability.csv
-- name: rec-detailed-assessment
+  note:
+    de: Die Definitionen der Bewertungsstufen sind keine strengen Vorgaben, sondern sollen eine Orientierung bieten. Der Demontageaufwand bezieht sich immer auf verbaute Bauteile im Quellobjekt. Im Wiederverwendungs-Audit können Bauteile mit unterschiedlichem Demontageaufwand zusammengefasst werden. Die Bewertung ist dann als überschlägiger Mittelwert der untersuchten Stichproben anzugeben.
+    fr: Les définitions des niveaux d'évaluation ne sont pas des prescriptions strictes, mais servent d'orientation. L'effort de démontage se rapporte toujours aux éléments en place dans le bâtiment source. Dans l'audit de réemploi, des éléments présentant un effort de démontage différent peuvent être regroupés. L'évaluation est alors indiquée comme moyenne approximative des échantillons examinés.
+    it: Le definizioni dei livelli di valutazione non sono prescrizioni rigide, ma servono da orientamento. L'onere di smontaggio si riferisce sempre ai componenti installati nell'edificio di origine. Nell'audit di riuso possono essere raggruppati componenti con onere di smontaggio diverso. La valutazione va allora indicata come media approssimativa dei campioni esaminati.
+    en: The definitions of the rating levels are not strict requirements but are meant as guidance. The dismantling effort always refers to components installed in the donor building. In the reuse audit, components with different dismantling effort can be grouped together. The rating is then given as an approximate average of the samples examined.
+- name: recommendation-detailed-assessment
   title:
     de: Empfehlung Detailaufnahme
     fr: Recommandation relevé détaillé
     it: Raccomandazione rilievo dettagliato
     en: Recommendation detailed survey
-  file: rec-detailed-assessment.csv
-- name: rec-distribution
+  file: recommendation-detailed-assessment.csv
+- name: recommendation-distribution
   title:
     de: Empfehlung Vermittlung
     fr: Recommandation placement
     it: Raccomandazione collocamento
     en: Recommendation placement
-  file: rec-distribution.csv
+  file: recommendation-distribution.csv
 - name: gwr-gkat
   title:
-    de: Gebäudekategorie (GWR GKAT)
-    fr: Catégorie de bâtiment (RegBL GKAT)
-    it: Categoria di edificio (REA GKAT)
-    en: Building category (RBD GKAT)
+    de: Nutzungsart (GWR GKAT)
+    fr: Type d'utilisation (RegBL GKAT)
+    it: Tipo di utilizzo (REA GKAT)
+    en: Type of use (RBD GKAT)
   file: gwr-gkat.csv
   note:
     de: 'Codes und Bezeichnungen wörtlich aus dem Merkmalskatalog des eidg. Gebäude- und Wohnungsregisters (BFS): Deutsch und Französisch aus Version 5.0.0, Italienisch und Englisch aus Version 4.3.2.'
@@ -115,10 +130,10 @@ lists:
     en: 'Codes and labels taken verbatim from the catalogue of attributes of the Federal Register of Buildings and Dwellings (FSO): German and French from version 5.0.0, Italian and English from version 4.3.2.'
 - name: gwr-gklas
   title:
-    de: Gebäudeklasse (GWR GKLAS)
-    fr: Classe de bâtiment (RegBL GKLAS)
-    it: Classe di edificio (REA GKLAS)
-    en: Building class (RBD GKLAS)
+    de: Bauwerksklasse (GWR GKLAS)
+    fr: Classe d'ouvrage (RegBL GKLAS)
+    it: Classe d'opera (REA GKLAS)
+    en: Structure class (RBD GKLAS)
   file: gwr-gklas.csv
   note:
     de: 'Codes und Bezeichnungen wörtlich aus dem Merkmalskatalog des eidg. Gebäude- und Wohnungsregisters (BFS): Deutsch und Französisch aus Version 5.0.0, Italienisch und Englisch aus Version 4.3.2.'

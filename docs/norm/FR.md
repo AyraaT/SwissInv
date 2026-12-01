@@ -69,14 +69,14 @@ Pour le projet et les bâtiments sources, il faut saisir au minimum les informat
 |  |  | Code postal | `donorBuildingPostalCode` | Code postal |
 |  |  | Localité | `donorBuildingCity` | Texte libre (une ligne) |
 | Pays du bâtiment source | Recommandé | Pays | `donorBuildingCountry` | Code pays selon ISO 3166 |
-| Données du bâtiment selon le RegBL et mode de construction | Recommandé | Classe de bâtiment | `donorBuildingGklas` | Liste de sélection |
-|  |  | Catégorie de bâtiment | `donorBuildingGkat` | Liste de sélection |
+| Données du bâtiment selon le RegBL et mode de construction | Recommandé | Classe d'ouvrage | `donorBuildingGklas` | Liste de sélection |
+|  |  | Type d'utilisation | `donorBuildingGkat` | Liste de sélection |
 |  |  | Epoque de construction | `donorBuildingGbaup` | Liste de sélection |
 |  |  | Mode de construction | `donorBuildingConstructionType` | Liste de sélection |
-|  |  | Année de construction du bâtiment | `donorBuildingGbauj` | AAAA |
+|  |  | Année de construction | `donorBuildingGbauj` | AAAA |
 |  |  | Volume du bâtiment | `donorBuildingGvol` | Valeur numérique [m³] |
-|  |  | Surface du bâtiment | `donorBuildingGarea` | Valeur numérique [m²] |
-|  |  | Nombre de niveaux | `donorBuildingGastw` | Valeur numérique |
+|  |  | Surface de plancher | `donorBuildingGarea` | Valeur numérique [m²] |
+|  |  | Nombre d'étages complets | `donorBuildingGastw` | Valeur numérique |
 <!-- GENERIERT:ENDE -->
 
 Pour chaque élément, il faut saisir au minimum les informations désignées comme «Obligatoire» dans la colonne «Obligation» du tableau X: «Informations à saisir par élément dans l'audit de réemploi niveau I». La colonne «Champ» recommande des champs appropriés du tableau Y: «Champs de données Éléments de réemploi», qui devraient être utilisés pour ces informations.
@@ -99,8 +99,8 @@ Les **autres propriétés** des éléments doivent être saisies sous forme de t
 |  |  | Quantité (max) | `quantityMax` | Valeur numérique |
 |  |  | Unité | `unit` | Liste de sélection |
 | Au moins une catégorie de matériau | Obligatoire | Catégorie de matériau | `material` | Liste de sélection (choix multiple) |
-| Informations complémentaires | Recommandé | Informations complémentaires | `description` | Texte libre (plusieurs lignes) |
-| Recommandation pour ou contre un relevé approfondi | Obligatoire | Recommandation relevé détaillé | `recDetailedAssessment` | Liste de sélection |
+| Informations complémentaires | Recommandé | Informations complémentaires | `details` | Texte libre (plusieurs lignes) |
+| Recommandation pour ou contre un relevé approfondi | Obligatoire | Recommandation relevé détaillé | `recommendationDetailedAssessment` | Liste de sélection |
 <!-- GENERIERT:ENDE -->
 
 Les définitions et les formats des champs figurent dans le [répertoire des champs de données](../dictionary/FR.md).
@@ -148,14 +148,14 @@ Pour le projet et les bâtiments sources, il faut saisir au minimum les informat
 |  |  | Code postal | `donorBuildingPostalCode` | Code postal |
 |  |  | Localité | `donorBuildingCity` | Texte libre (une ligne) |
 | Pays du bâtiment source | Recommandé | Pays | `donorBuildingCountry` | Code pays selon ISO 3166 |
-| Données du bâtiment selon le RegBL et mode de construction | Recommandé | Classe de bâtiment | `donorBuildingGklas` | Liste de sélection |
-|  |  | Catégorie de bâtiment | `donorBuildingGkat` | Liste de sélection |
+| Données du bâtiment selon le RegBL et mode de construction | Recommandé | Classe d'ouvrage | `donorBuildingGklas` | Liste de sélection |
+|  |  | Type d'utilisation | `donorBuildingGkat` | Liste de sélection |
 |  |  | Epoque de construction | `donorBuildingGbaup` | Liste de sélection |
 |  |  | Mode de construction | `donorBuildingConstructionType` | Liste de sélection |
-|  |  | Année de construction du bâtiment | `donorBuildingGbauj` | AAAA |
+|  |  | Année de construction | `donorBuildingGbauj` | AAAA |
 |  |  | Volume du bâtiment | `donorBuildingGvol` | Valeur numérique [m³] |
-|  |  | Surface du bâtiment | `donorBuildingGarea` | Valeur numérique [m²] |
-|  |  | Nombre de niveaux | `donorBuildingGastw` | Valeur numérique |
+|  |  | Surface de plancher | `donorBuildingGarea` | Valeur numérique [m²] |
+|  |  | Nombre d'étages complets | `donorBuildingGastw` | Valeur numérique |
 | EGID et EGRID | Obligatoire | EGID | `donorBuildingEgid` | Texte libre (une ligne) |
 |  |  | EGRID | `donorBuildingEgrid` | Texte libre (une ligne) |
 | Accès | Obligatoire | Accès | `donorBuildingAccess` | Texte libre (plusieurs lignes) |
@@ -184,19 +184,19 @@ Outre les champs obligatoires, d'**autres propriétés** peuvent être saisies d
 | Indication précise de la quantité | Obligatoire | Quantité (min) | `quantityMin` | Valeur numérique |
 |  |  | Quantité (max) | `quantityMax` | Valeur numérique |
 |  |  | Unité | `unit` | Liste de sélection |
-| Dimensions extérieures de l'élément ou dimensions pertinentes propres à la catégorie | Obligatoire | Dimension extérieure hauteur | `zDim` | Valeur numérique [cm] |
-|  |  | Dimension extérieure largeur | `yDim` | Valeur numérique [cm] |
-|  |  | Dimension extérieure profondeur / longueur | `xDim` | Valeur numérique [cm] |
+| Dimensions extérieures de l'élément ou dimensions pertinentes propres à la catégorie | Obligatoire | Dimension extérieure hauteur | `dimensionZ` | Valeur numérique [cm] |
+|  |  | Dimension extérieure largeur | `dimensionY` | Valeur numérique [cm] |
+|  |  | Dimension extérieure profondeur / longueur | `dimensionX` | Valeur numérique [cm] |
 |  |  | Indications libres sur les dimensions | `dimensionNotes` | Texte libre (plusieurs lignes) |
 | Au moins une catégorie de matériau | Obligatoire | Catégorie de matériau | `material` | Liste de sélection (choix multiple) |
 | Autres indications sur le matériau | Obligatoire | Informations complémentaires sur le matériau | `materialNotes` | Texte libre (plusieurs lignes) |
-| Informations complémentaires | Recommandé | Informations complémentaires | `description` | Texte libre (plusieurs lignes) |
+| Informations complémentaires | Recommandé | Informations complémentaires | `details` | Texte libre (plusieurs lignes) |
 | Renvoi au diagnostic polluants | Obligatoire | Diagnostic polluants | `pollutantReport` | Liste de sélection |
 | Évaluation de l'état | Obligatoire | État visuel | `visualCondition` | Liste de sélection |
 |  |  | État fonctionnel | `functionalCondition` | Liste de sélection |
 | Estimation de l'effort de démontage | Obligatoire | Effort de démontage | `demountability` | Liste de sélection |
-| Recommandation pour ou contre un placement | Obligatoire | Recommandation placement | `recDistribution` | Liste de sélection |
-| Justification de la recommandation | Recommandé | Explication de la recommandation | `recNotes` | Texte libre (plusieurs lignes) |
+| Recommandation pour ou contre un placement | Obligatoire | Recommandation placement | `recommendationDistribution` | Liste de sélection |
+| Justification de la recommandation | Recommandé | Explication de la recommandation | `recommendationNotes` | Texte libre (plusieurs lignes) |
 | Photo principale de l'élément | Obligatoire | Les fichiers d'images et autres annexes ne figurent pas dans le format de données tabulaire; ils sont à remettre séparément |  |  |
 | Au moins deux autres photos d'ensemble ou de détail | Recommandé | Les fichiers d'images et autres annexes ne figurent pas dans le format de données tabulaire; ils sont à remettre séparément |  |  |
 <!-- GENERIERT:ENDE -->

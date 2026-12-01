@@ -51,6 +51,11 @@
       "title": "eBKP-Gate label",
       "description": "Label belonging to the eBKP-Gate code; code and label are to be given in separate data fields"
     },
+    "ifcEntity": {
+      "type": "string",
+      "title": "IFC entity",
+      "description": "According to the IFC standard"
+    },
     "quantityMin": {
       "type": "number",
       "title": "Quantity (min)",
@@ -80,17 +85,17 @@
       "title": "Quantity notes",
       "description": "Additional information on the quantity, for example further reference quantities"
     },
-    "zDim": {
+    "dimensionZ": {
       "type": "number",
       "title": "Outer dimension height",
       "description": "The three outer dimensions are intended to standardise how dimensions are given for as many component shapes as possible; they follow the bounding box of the buildingSMART IFC standard"
     },
-    "yDim": {
+    "dimensionY": {
       "type": "number",
       "title": "Outer dimension width",
       "description": "The three outer dimensions are intended to standardise how dimensions are given for as many component shapes as possible; they follow the bounding box of the buildingSMART IFC standard"
     },
-    "xDim": {
+    "dimensionX": {
       "type": "number",
       "title": "Outer dimension depth / length",
       "description": "The three outer dimensions are intended to standardise how dimensions are given for as many component shapes as possible; they follow the bounding box of the buildingSMART IFC standard"
@@ -100,7 +105,7 @@
       "title": "Free dimension details",
       "description": "Relevant dimensions not covered by the outer dimensions or other attributes"
     },
-    "description": {
+    "details": {
       "type": "string",
       "title": "Further information",
       "description": "Description of relevant properties not covered by the outer dimensions or other attributes"
@@ -145,7 +150,7 @@
         "notAvailable"
       ],
       "title": "Pollutant report",
-      "description": "States whether an assessment of contamination by a pollutant report exists for the component"
+      "description": "States whether an assessment of contamination by a pollutant report exists for the components concerned"
     },
     "visualCondition": {
       "type": "string",
@@ -181,48 +186,41 @@
         "4"
       ],
       "title": "Dismantling effort",
-      "description": "Any remarks on the dismantling effort can be added in the data field «Explanation of the recommendation»"
+      "description": "Always refers to components installed in the donor building. Any remarks on the dismantling effort can be added in the data field «Explanation of the recommendation»"
     },
-    "recDetailedAssessment": {
+    "recommendationDetailedAssessment": {
       "type": "string",
       "enum": [
-        "unknown",
-        "yes",
-        "no"
+        "true",
+        "false"
       ],
       "title": "Recommendation detailed survey",
-      "description": "The auditor of the reuse audit stage I recommends whether an in-depth survey of the component should be carried out in the reuse audit stage II"
+      "description": "The auditor of the reuse audit stage I recommends whether an in-depth survey of the components should be carried out in the reuse audit stage II"
     },
-    "recDistribution": {
+    "recommendationDistribution": {
       "type": "string",
       "enum": [
-        "unknown",
-        "yes",
-        "no"
+        "true",
+        "false"
       ],
       "title": "Recommendation placement",
-      "description": "The auditor of the reuse audit stage II recommends whether placement of the component should be sought"
+      "description": "The auditor of the reuse audit stage II recommends whether placement of the components should be sought"
     },
-    "recNotes": {
+    "recommendationNotes": {
       "type": "string",
       "title": "Explanation of the recommendation",
-      "description": "Any remarks on the assessment and on the recommendation to place the component"
+      "description": "Any remarks on the assessment and on the recommendation to place the components"
     },
     "pollutantNotes": {
       "type": "string",
       "title": "Pollutant notes",
-      "description": "Further details on the pollutant report, for example author, date, and type and degree of contamination"
+      "description": "For example details of contamination such as type and degree, author and date of the pollutant report, or a reference to the pollutant report"
     },
     "connection": {
       "type": "array",
       "items": {
         "type": "string",
         "enum": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
           "unknown",
           "screwed",
           "nailed",
@@ -259,57 +257,72 @@
         "noReuse"
       ],
       "title": "Reuse status",
-      "description": "Current state of the component in the reuse process"
+      "description": "Describes the current stage in the reuse process or the alternative subsequent use"
+    },
+    "locationStreet": {
+      "type": "string",
+      "title": "Street",
+      "description": "Refers to the current location of the component (donor building or storage), usually to inform the buyer of the pick-up point or the delivery distance"
+    },
+    "locationHouseNumber": {
+      "type": "string",
+      "title": "House number",
+      "description": "House number of the current location of the component"
     },
     "locationPostalCode": {
       "type": "string",
-      "title": "Postal code of location",
+      "title": "Postal code",
       "description": "Postal code of the current location of the component"
+    },
+    "locationCity": {
+      "type": "string",
+      "title": "City",
+      "description": "Town or city of the current location of the component"
     },
     "locationCountry": {
       "type": "string",
       "pattern": "^[A-Z]{2}$",
-      "title": "Country of location",
+      "title": "Country",
       "description": "Country of the current location of the component as a two-letter country code according to ISO 3166-1 (e.g. CH)"
     },
     "storageStartDate": {
       "type": "string",
-      "format": "date",
+      "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4}$",
       "title": "Storage start date",
-      "description": "Date on which the component was put into storage"
+      "description": "Date the component was put into storage"
     },
     "storageEndDate": {
       "type": "string",
-      "format": "date",
+      "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4}$",
       "title": "Storage end date",
-      "description": "Date on which the component left storage or must leave it at the latest"
+      "description": "Date the component was taken out of storage"
     },
     "logisticsNotes": {
       "type": "string",
       "title": "Logistics notes",
-      "description": "Additional information on storage, packaging and transport of the component"
+      "description": "Additional information, e.g. packaging or storage and transport conditions"
     },
     "availabilityStartDate": {
       "type": "string",
-      "format": "date",
+      "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4}$",
       "title": "Availability start date",
-      "description": "Date from which the component is available to takers"
+      "description": "Date from which components are physically available to potential buyers"
     },
     "availabilityEndDate": {
       "type": "string",
-      "format": "date",
+      "pattern": "^\\d{2}\\.\\d{2}\\.\\d{4}$",
       "title": "Availability end date",
-      "description": "Date until which the component is available to takers"
+      "description": "Date until which components are physically available to potential buyers"
     },
     "price": {
       "type": "number",
       "title": "Selling price",
-      "description": "Selling price in Swiss francs per unit chosen for the quantity"
+      "description": "Price per unit chosen for the quantity at which a buyer can acquire the component under the handover conditions; gross price in Swiss francs including all taxes"
     },
     "handoverConditions": {
       "type": "string",
       "title": "Handover conditions",
-      "description": "Terms of handover, for example collection from the donor building or warehouse, dismantling by the taker, deadlines"
+      "description": "Further handover conditions, e.g. details of pick-up, delivery, self-dismantling, refurbishment options, contact person"
     },
     "emissionSavingsPerUnit": {
       "type": "number",
@@ -358,10 +371,10 @@
       "title": "Weight",
       "description": "Weight per unit chosen for the quantity"
     },
-    "weatheringExposure": {
+    "exposureInDonorBuilding": {
       "type": "string",
-      "title": "Weathering exposure",
-      "description": "States whether and how strongly the component was exposed to the weather, for example indoors, outdoors sheltered, outdoors fully exposed"
+      "title": "Exposure in donor building",
+      "description": "Exposure of the component in the donor building (e.g. weathering)"
     },
     "zoneInDonorBuilding": {
       "type": "string",
