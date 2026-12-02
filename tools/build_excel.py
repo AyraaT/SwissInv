@@ -285,9 +285,10 @@ class Book:
                 src = "%s!%s%d" % (name, src_col, r)
                 if spec.get("list") and f.get("list") in self.ranges and not f["key"].endswith("Code"):
                     labels, keys = self.ranges[f["list"]]
-                    if f.get("multiple"):  # Bezeichnungen mit ; getrennt -> Codes mit , getrennt
-                        text = ('=IF(%s="","",_xlfn.TEXTJOIN(",",TRUE,IF(ISNUMBER(SEARCH(";"&%s&";",";"&SUBSTITUTE(%s,"; ",";")&";")),%s,"")))'
-                                % (src, labels, src, keys))
+                    if f.get("multiple"):  # Bezeichnungen kommagetrennt -> Codes kommagetrennt (ohne Leerzeichen)
+                        norm = 'SUBSTITUTE(SUBSTITUTE(%s,";",","),", ",",")' % src  # ; wird wie ein Komma behandelt
+                        text = ('=IF(%s="","",_xlfn.TEXTJOIN(",",TRUE,IF(ISNUMBER(SEARCH(","&%s&",",","&%s&",")),%s,"")))'
+                                % (src, labels, norm, keys))
                         ws.cell(r, c).value = ArrayFormula("%s%d" % (col(c), r), text)
                         continue
                     value = '=IF(%s="","",IFERROR(INDEX(%s,MATCH(%s,%s,0)),%s))' % (src, keys, src, labels, src)

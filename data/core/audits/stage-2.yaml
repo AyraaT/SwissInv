@@ -4,6 +4,7 @@
 #             (noch) nicht existieren
 # entity bei einer Anforderung: Bereich des Datenfelds, wenn es kein Bauteil-Datenfeld ist.
 # label: Name des Blatts in der Excel-Vorlage und des Filters auf der Website; short: Spaltenkopf in Tabellen.
+# record: Bezeichnung eines Datensatzes in dieser Stufe (Titel der Tabelle im Normtext).
 profile: stage-2
 order: 2
 title:
@@ -21,6 +22,11 @@ short:
   fr: Niveau II
   it: Livello II
   en: Stage II
+record:
+  de: Bauteilpass
+  fr: passeport d'élément
+  it: passaporto del componente
+  en: component passport
 entity: component
 requirements:
 - information:
@@ -178,10 +184,10 @@ requirements:
   fields:
   - details
 - information:
-    de: Verweis auf Schadstoffgutachten
-    fr: Renvoi au diagnostic polluants
-    it: Rimando alla perizia sulle sostanze nocive
-    en: Reference to pollutant report
+    de: Liegt ein Schadstoffgutachten vor?
+    fr: Un diagnostic polluants est-il disponible?
+    it: È disponibile una perizia sulle sostanze nocive?
+    en: Is a pollutant report available?
   obligation: muss
   fields:
   - pollutantReport

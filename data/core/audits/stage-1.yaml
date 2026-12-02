@@ -2,6 +2,7 @@
 # obligation: muss | sollte
 # entity bei einer Anforderung: Bereich des Datenfelds, wenn es kein Bauteil-Datenfeld ist.
 # label: Name des Blatts in der Excel-Vorlage und des Filters auf der Website; short: Spaltenkopf in Tabellen.
+# record: Bezeichnung eines Datensatzes in dieser Stufe (Titel der Tabelle im Normtext).
 profile: stage-1
 order: 1
 title:
@@ -19,6 +20,11 @@ short:
   fr: Niveau I
   it: Livello I
   en: Stage I
+record:
+  de: Bauteilgruppe
+  fr: groupe d'éléments
+  it: gruppo di componenti
+  en: component group
 entity: component
 requirements:
 - information:
@@ -121,6 +127,14 @@ requirements:
   obligation: sollte
   fields:
   - details
+- information:
+    de: Liegt ein Schadstoffgutachten vor?
+    fr: Un diagnostic polluants est-il disponible?
+    it: È disponibile una perizia sulle sostanze nocive?
+    en: Is a pollutant report available?
+  obligation: muss
+  fields:
+  - pollutantReport
 - information:
     de: Empfehlung für oder gegen eine vertiefte Aufnahme
     fr: Recommandation pour ou contre un relevé approfondi

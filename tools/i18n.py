@@ -7,7 +7,7 @@ sondern in data/core/vocabulary.yaml und data/core/audits/. apply() übernimmt s
 T = {
     "de": {
         "name": "Deutsch",
-        "n_caption_component": "Tabelle: Zu erfassende Informationen pro Bauteil im {title}", "n_caption_project": "Tabelle: Zu erfassende Informationen zu Projekt und Quellobjekten im {title}", "n_information": "Information", "n_unresolved": "Datenfeld noch nicht festgelegt", "n_attachment": "Bilddateien und andere Anhänge sind nicht im tabellarischen Datenformat enthalten, sondern separat abzugeben", "h_formats": "Formate", "h_units": "Einheiten", "h_obligations": "Verpflichtung", "symbol": "Zeichen", "title": "Datenfeldverzeichnis Swiss Inv", "version": "Version",
+        "n_caption_component": "Tabelle: Zu erfassende Informationen pro {record} im {title}", "n_caption_project": "Tabelle: Zu erfassende Informationen zu Projekt und Quellobjekten im {title}", "n_information": "Information", "n_unresolved": "Datenfeld noch nicht festgelegt", "n_attachment": "Bilddateien und andere Anhänge sind nicht im tabellarischen Datenformat enthalten, sondern separat abzugeben", "h_formats": "Formate", "h_units": "Einheiten", "h_obligations": "Verpflichtung", "symbol": "Zeichen", "title": "Datenfeldverzeichnis Swiss Inv", "version": "Version",
         "intro": "**Kern** = stabil, ändert nur mit einer neuen Normausgabe. **Erweiterung** = optionale Datenfelder, die über Vorschläge wachsen.",
         "intro_site": "Diese Seite zeigt alle Datenfelder des Swiss Inv: was zu einem wiederverwendbaren Bauteil, seinem Quellobjekt und dem Projekt erfasst wird, in welchem Format und in welcher Audit-Stufe.",
         "fields_of": "Datenfelder", "field": "Datenfeld", "key": "Key", "format": "Format", "layer": "Ebene",
@@ -20,7 +20,7 @@ T = {
     },
     "fr": {
         "name": "Français",
-        "n_caption_component": "Tableau: informations à saisir par élément dans l'{title}", "n_caption_project": "Tableau: informations à saisir sur le projet et les bâtiments sources dans l'{title}", "n_information": "Information", "n_unresolved": "Champ pas encore défini", "n_attachment": "Les fichiers d'images et autres annexes ne figurent pas dans le format de données tabulaire; ils sont à remettre séparément", "h_formats": "Formats", "h_units": "Unités", "h_obligations": "Obligation", "symbol": "Symbole", "title": "Répertoire des champs de données Swiss Inv", "version": "Version",
+        "n_caption_component": "Tableau: informations à saisir par {record} dans l'{title}", "n_caption_project": "Tableau: informations à saisir sur le projet et les bâtiments sources dans l'{title}", "n_information": "Information", "n_unresolved": "Champ pas encore défini", "n_attachment": "Les fichiers d'images et autres annexes ne figurent pas dans le format de données tabulaire; ils sont à remettre séparément", "h_formats": "Formats", "h_units": "Unités", "h_obligations": "Obligation", "symbol": "Symbole", "title": "Répertoire des champs de données Swiss Inv", "version": "Version",
         "intro": "**Noyau** = stable, ne change qu'avec une nouvelle édition de la norme. **Extension** = champs facultatifs qui s'étoffent au fil des propositions.",
         "intro_site": "Cette page présente tous les champs de données du Swiss Inv: ce qui est saisi pour un élément réemployable, son bâtiment source et le projet, dans quel format et à quel niveau d'audit.",
         "fields_of": "Champs de données", "field": "Champ", "key": "Clé", "format": "Format", "layer": "Niveau",
@@ -33,7 +33,7 @@ T = {
     },
     "it": {
         "name": "Italiano",
-        "n_caption_component": "Tabella: informazioni da rilevare per componente nell'{title}", "n_caption_project": "Tabella: informazioni da rilevare su progetto ed edifici di origine nell'{title}", "n_information": "Informazione", "n_unresolved": "Campo non ancora definito", "n_attachment": "I file immagine e gli altri allegati non sono contenuti nel formato di dati tabellare; vanno consegnati separatamente", "h_formats": "Formati", "h_units": "Unità", "h_obligations": "Obbligo", "symbol": "Simbolo", "title": "Repertorio dei campi di dati Swiss Inv", "version": "Versione",
+        "n_caption_component": "Tabella: informazioni da rilevare per {record} nell'{title}", "n_caption_project": "Tabella: informazioni da rilevare su progetto ed edifici di origine nell'{title}", "n_information": "Informazione", "n_unresolved": "Campo non ancora definito", "n_attachment": "I file immagine e gli altri allegati non sono contenuti nel formato di dati tabellare; vanno consegnati separatamente", "h_formats": "Formati", "h_units": "Unità", "h_obligations": "Obbligo", "symbol": "Simbolo", "title": "Repertorio dei campi di dati Swiss Inv", "version": "Versione",
         "intro": "**Nucleo** = stabile, cambia solo con una nuova edizione della norma. **Estensione** = campi facoltativi che crescono tramite proposte.",
         "intro_site": "Questa pagina mostra tutti i campi di dati dello Swiss Inv: che cosa viene rilevato per un componente riutilizzabile, il suo edificio di origine e il progetto, in quale formato e a quale livello di audit.",
         "fields_of": "Campi di dati", "field": "Campo", "key": "Chiave", "format": "Formato", "layer": "Livello",
@@ -46,7 +46,7 @@ T = {
     },
     "en": {
         "name": "English",
-        "n_caption_component": "Table: information to be recorded per component in the {title}", "n_caption_project": "Table: information to be recorded on project and donor buildings in the {title}", "n_information": "Information", "n_unresolved": "Data field not yet defined", "n_attachment": "Image files and other attachments are not part of the tabular data format; they are delivered separately", "h_formats": "Formats", "h_units": "Units", "h_obligations": "Obligation", "symbol": "Symbol", "title": "Swiss Inv data dictionary", "version": "Version",
+        "n_caption_component": "Table: information to be recorded per {record} in the {title}", "n_caption_project": "Table: information to be recorded on project and donor buildings in the {title}", "n_information": "Information", "n_unresolved": "Data field not yet defined", "n_attachment": "Image files and other attachments are not part of the tabular data format; they are delivered separately", "h_formats": "Formats", "h_units": "Units", "h_obligations": "Obligation", "symbol": "Symbol", "title": "Swiss Inv data dictionary", "version": "Version",
         "intro": "**Core** = stable, changes only with a new edition of the standard. **Extension** = optional data fields that grow through proposals.",
         "intro_site": "This page shows all Swiss Inv data fields: what is recorded for a reusable building component, its donor building and the project, in which format and at which audit stage.",
         "fields_of": "Data fields", "field": "Data field", "key": "Key", "format": "Format", "layer": "Layer",
@@ -130,7 +130,7 @@ XL = {
             "Fotos und andere Anhänge sind separat abzugeben; in der Tabelle wird nur der Dateiname eingetragen.",
         ],
         "legend": "Legende", "must": "Muss", "should": "Sollte", "optional": "Optional", "missing": "Muss-Angabe fehlt",
-        "role": "Rolle", "multi": "Mehrere Werte mit ; trennen", "file": "Dateiname", "entity": "Bereich", "list": "Auswahlliste", "unit": "Einheit",
+        "role": "Rolle", "multi": "Mehrere Werte mit Komma trennen", "file": "Dateiname", "entity": "Bereich", "list": "Auswahlliste", "unit": "Einheit",
     },
     "fr": {
         "sheets": {"guide": "Guide", "project": "Projet", "all": "Elements tous les champs", "export": "Export", "fields": "Champs", "lists": "Listes"},
@@ -147,7 +147,7 @@ XL = {
             "Les photos et autres annexes sont à remettre séparément; seul le nom du fichier est saisi dans le tableau.",
         ],
         "legend": "Légende", "must": "Obligatoire", "should": "Recommandé", "optional": "Facultatif", "missing": "Indication obligatoire manquante",
-        "role": "Rôle", "multi": "Séparer plusieurs valeurs par ;", "file": "Nom du fichier", "entity": "Domaine", "list": "Liste de sélection", "unit": "Unité",
+        "role": "Rôle", "multi": "Séparer plusieurs valeurs par une virgule", "file": "Nom du fichier", "entity": "Domaine", "list": "Liste de sélection", "unit": "Unité",
     },
     "it": {
         "sheets": {"guide": "Guida", "project": "Progetto", "all": "Componenti tutti i campi", "export": "Esportazione", "fields": "Campi", "lists": "Elenchi"},
@@ -164,7 +164,7 @@ XL = {
             "Foto e altri allegati vanno consegnati separatamente; nella tabella si inserisce solo il nome del file.",
         ],
         "legend": "Legenda", "must": "Obbligatorio", "should": "Raccomandato", "optional": "Facoltativo", "missing": "Indicazione obbligatoria mancante",
-        "role": "Ruolo", "multi": "Separare più valori con ;", "file": "Nome del file", "entity": "Ambito", "list": "Elenco di selezione", "unit": "Unità",
+        "role": "Ruolo", "multi": "Separare più valori con una virgola", "file": "Nome del file", "entity": "Ambito", "list": "Elenco di selezione", "unit": "Unità",
     },
     "en": {
         "sheets": {"guide": "Guide", "project": "Project", "all": "Components all fields", "export": "Export", "fields": "Data fields", "lists": "Code lists"},
@@ -181,7 +181,7 @@ XL = {
             "Photos and other attachments are delivered separately; only the file name is entered in the table.",
         ],
         "legend": "Legend", "must": "Must", "should": "Should", "optional": "Optional", "missing": "Required value missing",
-        "role": "Role", "multi": "Separate several values with ;", "file": "File name", "entity": "Area", "list": "Code list", "unit": "Unit",
+        "role": "Role", "multi": "Separate several values with a comma", "file": "File name", "entity": "Area", "list": "Code list", "unit": "Unit",
     },
 }
 

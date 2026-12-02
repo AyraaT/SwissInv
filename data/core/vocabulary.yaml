@@ -3,6 +3,7 @@
 # groups:       Gruppen, in denen die Datenfelder dargestellt werden (bei einem Datenfeld unter group)
 # formats:      Formate der Datenfelder (bei einem Datenfeld unter format)
 #                 label / label_multiple  Bezeichnung in vier Sprachen (label_multiple: bei Mehrfachauswahl)
+#                 definition              Erläuterung des Formats in vier Sprachen (Datenfeldverzeichnis)
 #                 schema                  Abbildung im JSON Schema
 #                 unit: true              das Datenfeld darf eine Einheit aus units tragen
 #                 list: true          das Datenfeld braucht eine Auswahlliste
@@ -106,6 +107,11 @@ formats:
       fr: Texte libre (une ligne)
       it: Testo libero (una riga)
       en: Free text (single line)
+    definition:
+      de: Freitext; keine Umbrüche; empfohlen werden nicht mehr als 255 Zeichen sowie Zeichen innerhalb der UTF-8-Kodierung
+      fr: Texte libre; sans retour à la ligne; il est recommandé de ne pas dépasser 255 caractères et d'utiliser des caractères du codage UTF-8
+      it: Testo libero; senza a capo; si raccomandano al massimo 255 caratteri e caratteri della codifica UTF-8
+      en: Free text; no line breaks; no more than 255 characters and characters within UTF-8 encoding are recommended
     schema:
       type: string
     excel:
@@ -116,6 +122,11 @@ formats:
       fr: Texte libre (plusieurs lignes)
       it: Testo libero (più righe)
       en: Free text (multi-line)
+    definition:
+      de: Freitext; Umbrüche erlaubt; empfohlen werden Zeichen innerhalb der UTF-8-Kodierung
+      fr: Texte libre; retours à la ligne autorisés; il est recommandé d'utiliser des caractères du codage UTF-8
+      it: Testo libero; a capo consentiti; si raccomandano caratteri della codifica UTF-8
+      en: Free text; line breaks allowed; characters within UTF-8 encoding are recommended
     schema:
       type: string
     excel:
@@ -126,6 +137,11 @@ formats:
       fr: Valeur numérique
       it: Valore numerico
       en: Number
+    definition:
+      de: Ein numerischer Wert mit optionaler Dezimalstelle; teilweise ist die Einheit vorgegeben; als Dezimaltrennzeichen wird der Punkt empfohlen; keine Buchstaben, Sonderzeichen oder Tausendertrennzeichen im Wert
+      fr: Valeur numérique avec décimale facultative; l'unité est parfois prescrite; le point est recommandé comme séparateur décimal; pas de lettres, de caractères spéciaux ni de séparateurs de milliers dans la valeur
+      it: Valore numerico con decimale facoltativo; in parte l'unità è prescritta; come separatore decimale si raccomanda il punto; nessuna lettera, carattere speciale o separatore delle migliaia nel valore
+      en: A numeric value with optional decimals; the unit is prescribed for some fields; a full stop is recommended as decimal separator; no letters, special characters or thousands separators in the value
     schema:
       type: number
     unit: true
@@ -138,6 +154,11 @@ formats:
       fr: Oui/Non
       it: Sì/No
       en: Yes/No
+    definition:
+      de: Ja oder Nein; im Datenaustausch als true oder false
+      fr: Oui ou non; dans l'échange de données sous la forme true ou false
+      it: Sì o no; nello scambio di dati come true o false
+      en: Yes or no; exchanged as true or false
     schema:
       type: boolean
     excel:
@@ -153,6 +174,11 @@ formats:
       fr: Liste de sélection (choix multiple)
       it: Elenco di selezione (scelta multipla)
       en: Code list (multiple choice)
+    definition:
+      de: Der Feldwert muss der entsprechenden Auswahlliste entsprechen; im Datenaustausch wird der Key des Werts verwendet; bei Mehrfachauswahl werden mehrere gewählte Werte kommagetrennt aufgelistet
+      fr: La valeur du champ doit correspondre à la liste de sélection concernée; l'échange de données utilise la clé de la valeur; en cas de sélection multiple, les valeurs choisies sont séparées par des virgules
+      it: Il valore del campo deve corrispondere all'elenco di selezione corrispondente; nello scambio di dati si usa la chiave del valore; in caso di selezione multipla i valori scelti sono separati da virgole
+      en: The value must match the corresponding code list; data exchange uses the key of the value; with multiple selection, the chosen values are listed separated by commas
     schema:
       type: string
     list: true
@@ -164,6 +190,11 @@ formats:
       fr: Contact
       it: Contatto
       en: Contact
+    definition:
+      de: Für jeden Kontakt sollten die relevanten Datenfelder der Kontakte genutzt werden; ihr Key wird mit dem Key der Rolle als Präfix gebildet
+      fr: Pour chaque contact, les champs pertinents des contacts devraient être utilisés; leur clé est formée avec la clé du rôle comme préfixe
+      it: Per ogni contatto andrebbero utilizzati i campi pertinenti dei contatti; la loro chiave è formata con la chiave del ruolo come prefisso
+      en: For each contact, the relevant contact fields should be used; their key is formed with the key of the role as prefix
     schema:
       type: string
     excel:
@@ -174,6 +205,11 @@ formats:
       fr: Code pays selon ISO 3166
       it: Codice paese secondo ISO 3166
       en: Country code according to ISO 3166
+    definition:
+      de: Ein zweistelliger Ländercode (Alpha-2) nach ISO 3166, zum Beispiel «CH» für Schweiz
+      fr: Code pays à deux lettres (alpha-2) selon ISO 3166, par exemple «CH» pour la Suisse
+      it: Codice paese a due lettere (alpha-2) secondo ISO 3166, ad esempio «CH» per la Svizzera
+      en: A two-letter country code (alpha-2) according to ISO 3166, for example «CH» for Switzerland
     schema:
       type: string
       pattern: ^[A-Z]{2}$
@@ -185,6 +221,11 @@ formats:
       fr: Numéro de téléphone
       it: Numero di telefono
       en: Telephone number
+    definition:
+      de: "Angabe einer Telefonnummer, zum Beispiel nach ITU-T E.164: +41 12 345 67 89"
+      fr: "Numéro de téléphone, par exemple selon ITU-T E.164: +41 12 345 67 89"
+      it: "Numero di telefono, ad esempio secondo ITU-T E.164: +41 12 345 67 89"
+      en: "A telephone number, for example according to ITU-T E.164: +41 12 345 67 89"
     schema:
       type: string
     excel:
@@ -195,6 +236,11 @@ formats:
       fr: Adresse e-mail
       it: Indirizzo e-mail
       en: Email address
+    definition:
+      de: Angabe einer E-Mail-Adresse nach RFC 5322, zum Beispiel «example@mail.ch»
+      fr: Adresse e-mail selon RFC 5322, par exemple «example@mail.ch»
+      it: Indirizzo e-mail secondo RFC 5322, ad esempio «example@mail.ch»
+      en: An e-mail address according to RFC 5322, for example «example@mail.ch»
     schema:
       type: string
     excel:
@@ -205,6 +251,11 @@ formats:
       fr: UUID
       it: UUID
       en: UUID
+    definition:
+      de: Universell eindeutiger Identifikator nach ISO/IEC 9834-8, zum Beispiel «123e4567-e89b-12d3-a456-426614174000»
+      fr: Identifiant unique universel selon ISO/IEC 9834-8, par exemple «123e4567-e89b-12d3-a456-426614174000»
+      it: Identificatore univoco universale secondo ISO/IEC 9834-8, ad esempio «123e4567-e89b-12d3-a456-426614174000»
+      en: Universally unique identifier according to ISO/IEC 9834-8, for example «123e4567-e89b-12d3-a456-426614174000»
     schema:
       type: string
       format: uuid
@@ -216,6 +267,11 @@ formats:
       fr: AAAA
       it: AAAA
       en: YYYY
+    definition:
+      de: Jahresangabe im Format JJJJ
+      fr: Année au format AAAA
+      it: Anno nel formato AAAA
+      en: Year in the format YYYY
     schema:
       type: string
       pattern: ^\d{4}$
@@ -228,6 +284,11 @@ formats:
       fr: JJ.MM.AAAA
       it: GG.MM.AAAA
       en: DD.MM.YYYY
+    definition:
+      de: Datumsangabe im Format DD.MM.JJJJ
+      fr: Date au format JJ.MM.AAAA
+      it: Data nel formato GG.MM.AAAA
+      en: Date in the format DD.MM.YYYY
     schema:
       type: string
       pattern: ^\d{2}\.\d{2}\.\d{4}$
@@ -240,6 +301,11 @@ formats:
       fr: Code postal
       it: Codice postale
       en: Postal code
+    definition:
+      de: Eine Zeichenkette gemäss dem jeweiligen nationalen Postleitzahlsystem, zum Beispiel «3000» für Bern
+      fr: Chaîne de caractères selon le système national des numéros postaux, par exemple «3000» pour Berne
+      it: Stringa di caratteri secondo il sistema nazionale dei codici postali, ad esempio «3000» per Berna
+      en: A string according to the national postal code system, for example «3000» for Bern
     schema:
       type: string
     excel:
@@ -250,6 +316,11 @@ formats:
       fr: Coordonnée
       it: Coordinata
       en: Coordinate
+    definition:
+      de: Eine Koordinate als Zahlenwert (siehe Format «Zahlenwert»); Koordinatenreferenzsystem WGS84 (EPSG:4326)
+      fr: Coordonnée sous forme de valeur numérique (voir format «Valeur numérique»); système de référence WGS84 (EPSG:4326)
+      it: Coordinata come valore numerico (vedi formato «Valore numerico»); sistema di riferimento WGS84 (EPSG:4326)
+      en: A coordinate as a number (see format «Number»); coordinate reference system WGS84 (EPSG:4326)
     schema:
       type: number
     excel:

@@ -144,7 +144,7 @@ Version: `2.0.0-draft`
 
 | Data field | Key | Format | Layer | Stage I | Stage II | Definition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Pollutant report | `pollutantReport` | Code list → [pollutant-report](#list-pollutant-report) | Core |  | Must | States whether an assessment of contamination by a pollutant report exists for the components concerned |
+| Pollutant report | `pollutantReport` | Code list → [pollutant-report](#list-pollutant-report) | Core | Must | Must | States whether an assessment of contamination by a pollutant report exists for the components concerned |
 | Visual condition | `visualCondition` | Code list → [visual-condition](#list-visual-condition) | Core |  | Must | Any remarks on the visual condition can be added in the data field «Explanation of the recommendation» |
 | Functional condition | `functionalCondition` | Code list → [functional-condition](#list-functional-condition) | Core |  | Must | Any remarks on the functional condition can be added in the data field «Explanation of the recommendation» |
 | Dismantling effort | `demountability` | Code list → [demountability](#list-demountability) | Core |  | Must | Always refers to components installed in the donor building. Any remarks on the dismantling effort can be added in the data field «Explanation of the recommendation» |
@@ -521,22 +521,22 @@ External classification; Swiss Inv does not hold its own selection list.
 
 ## Formats
 
-| Key | Label |
-| --- | --- |
-| `text` | Free text (single line) |
-| `multiline` | Free text (multi-line) |
-| `number` | Number |
-| `boolean` | Yes/No |
-| `code` | Code list / Code list (multiple choice) |
-| `contact` | Contact |
-| `country` | Country code according to ISO 3166 |
-| `phone` | Telephone number |
-| `email` | Email address |
-| `uuid` | UUID |
-| `year` | YYYY |
-| `date` | DD.MM.YYYY |
-| `postalCode` | Postal code |
-| `coordinate` | Coordinate |
+| Key | Label | Definition |
+| --- | --- | --- |
+| `text` | Free text (single line) | Free text; no line breaks; no more than 255 characters and characters within UTF-8 encoding are recommended |
+| `multiline` | Free text (multi-line) | Free text; line breaks allowed; characters within UTF-8 encoding are recommended |
+| `number` | Number | A numeric value with optional decimals; the unit is prescribed for some fields; a full stop is recommended as decimal separator; no letters, special characters or thousands separators in the value |
+| `boolean` | Yes/No | Yes or no; exchanged as true or false |
+| `code` | Code list / Code list (multiple choice) | The value must match the corresponding code list; data exchange uses the key of the value; with multiple selection, the chosen values are listed separated by commas |
+| `contact` | Contact | For each contact, the relevant contact fields should be used; their key is formed with the key of the role as prefix |
+| `country` | Country code according to ISO 3166 | A two-letter country code (alpha-2) according to ISO 3166, for example «CH» for Switzerland |
+| `phone` | Telephone number | A telephone number, for example according to ITU-T E.164: +41 12 345 67 89 |
+| `email` | Email address | An e-mail address according to RFC 5322, for example «example@mail.ch» |
+| `uuid` | UUID | Universally unique identifier according to ISO/IEC 9834-8, for example «123e4567-e89b-12d3-a456-426614174000» |
+| `year` | YYYY | Year in the format YYYY |
+| `date` | DD.MM.YYYY | Date in the format DD.MM.YYYY |
+| `postalCode` | Postal code | A string according to the national postal code system, for example «3000» for Bern |
+| `coordinate` | Coordinate | A coordinate as a number (see format «Number»); coordinate reference system WGS84 (EPSG:4326) |
 
 ## Obligation
 

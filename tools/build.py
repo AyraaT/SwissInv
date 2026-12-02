@@ -99,9 +99,9 @@ def build_markdown(data, obl, lang):
                 out.append("| " + " | ".join(cell(c) for c in row) + " |")
             out.append("")
     # Formate, Verpflichtungen und Einheiten: die Wertevorräte aus data/core/vocabulary.yaml
-    out += ["## " + t["h_formats"], "", "| %s | %s |" % (t["key"], t["label"]), "| --- | --- |"]
+    out += ["## " + t["h_formats"], "", "| %s | %s | %s |" % (t["key"], t["label"], t["definition"]), "| --- | --- | --- |"]
     for k, v in data["formats"].items():
-        out.append("| `%s` | %s |" % (k, cell(" / ".join(x for x in [tr(v["label"]), tr(v.get("label_multiple"))] if x))))
+        out.append("| `%s` | %s | %s |" % (k, cell(" / ".join(x for x in [tr(v["label"]), tr(v.get("label_multiple"))] if x)), cell(tr(v["definition"]))))
     out += ["", "## " + t["h_obligations"], "", "| %s | %s |" % (t["key"], t["label"]), "| --- | --- |"]
     out += ["| `%s` | %s |" % (k, cell(tr(v["label"]))) for k, v in data["obligations"].items()]
     out += ["", "## " + t["h_units"], "", "| %s | %s |" % (t["symbol"], t["label"]), "| --- | --- |"]
@@ -124,7 +124,7 @@ def norm_table(data, profile, scope, lang):
     p = next(x for x in data["profiles"] if x["profile"] == profile)
     fields = {f["key"]: f for e in data["entities"].values() for f in e["fields"]}
     component = scope == "bauteile"
-    caption = (t["n_caption_component"] if component else t["n_caption_project"]).replace("{title}", tr(p["title"]))
+    caption = (t["n_caption_component"] if component else t["n_caption_project"]).replace("{title}", tr(p["title"])).replace("{record}", tr(p["record"]))
     out = ["**%s**" % caption, "", "| %s |" % " | ".join([t["n_information"], t["h_obligations"], t["field"], t["key"], t["format"]]),
            "| --- | --- | --- | --- | --- |"]
     for r in p["requirements"]:

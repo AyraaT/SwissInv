@@ -35,6 +35,7 @@ def main():
         check_langs(where, "label", f.get("label"))
         if f.get("label_multiple"):
             check_langs(where, "label_multiple", f.get("label_multiple"))
+        check_langs(where, "definition", f.get("definition"))
         if not (f.get("schema") or {}).get("type"):
             errors.append("%s: schema.type fehlt" % where)
     for key, v in data["obligations"].items():
@@ -124,6 +125,7 @@ def main():
         check_langs(p["source"], "title", p.get("title"))
         check_langs(p["source"], "label", p.get("label"))
         check_langs(p["source"], "short", p.get("short"))
+        check_langs(p["source"], "record", p.get("record"))
         for l in LANGS:
             if not SHEET_NAME.match(str((p.get("label") or {}).get(l) or "")):
                 errors.append("%s: label (%s) muss als Excel-Blattname taugen (1-31 Zeichen, ohne ' : \\ / ? * [ ])" % (p["source"], l))

@@ -144,7 +144,7 @@ Versione: `2.0.0-draft`
 
 | Campo | Chiave | Formato | Livello | Livello I | Livello II | Definizione |
 | --- | --- | --- | --- | --- | --- | --- |
-| Perizia sulle sostanze nocive | `pollutantReport` | Elenco di selezione → [pollutant-report](#list-pollutant-report) | Nucleo |  | Obbligatorio | Indica se per i componenti interessati è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
+| Perizia sulle sostanze nocive | `pollutantReport` | Elenco di selezione → [pollutant-report](#list-pollutant-report) | Nucleo | Obbligatorio | Obbligatorio | Indica se per i componenti interessati è disponibile una valutazione della contaminazione mediante perizia sulle sostanze nocive |
 | Stato visivo | `visualCondition` | Elenco di selezione → [visual-condition](#list-visual-condition) | Nucleo |  | Obbligatorio | Eventuali precisazioni sullo stato visivo possono essere aggiunte nel campo «Spiegazione della raccomandazione» |
 | Stato funzionale | `functionalCondition` | Elenco di selezione → [functional-condition](#list-functional-condition) | Nucleo |  | Obbligatorio | Eventuali precisazioni sullo stato funzionale possono essere aggiunte nel campo «Spiegazione della raccomandazione» |
 | Onere di smontaggio | `demountability` | Elenco di selezione → [demountability](#list-demountability) | Nucleo |  | Obbligatorio | Si riferisce sempre ai componenti installati nell'edificio di origine. Eventuali precisazioni sull'onere di smontaggio possono essere aggiunte nel campo «Spiegazione della raccomandazione» |
@@ -521,22 +521,22 @@ Classificazione esterna; lo Swiss Inv non contiene un proprio elenco di selezion
 
 ## Formati
 
-| Chiave | Denominazione |
-| --- | --- |
-| `text` | Testo libero (una riga) |
-| `multiline` | Testo libero (più righe) |
-| `number` | Valore numerico |
-| `boolean` | Sì/No |
-| `code` | Elenco di selezione / Elenco di selezione (scelta multipla) |
-| `contact` | Contatto |
-| `country` | Codice paese secondo ISO 3166 |
-| `phone` | Numero di telefono |
-| `email` | Indirizzo e-mail |
-| `uuid` | UUID |
-| `year` | AAAA |
-| `date` | GG.MM.AAAA |
-| `postalCode` | Codice postale |
-| `coordinate` | Coordinata |
+| Chiave | Denominazione | Definizione |
+| --- | --- | --- |
+| `text` | Testo libero (una riga) | Testo libero; senza a capo; si raccomandano al massimo 255 caratteri e caratteri della codifica UTF-8 |
+| `multiline` | Testo libero (più righe) | Testo libero; a capo consentiti; si raccomandano caratteri della codifica UTF-8 |
+| `number` | Valore numerico | Valore numerico con decimale facoltativo; in parte l'unità è prescritta; come separatore decimale si raccomanda il punto; nessuna lettera, carattere speciale o separatore delle migliaia nel valore |
+| `boolean` | Sì/No | Sì o no; nello scambio di dati come true o false |
+| `code` | Elenco di selezione / Elenco di selezione (scelta multipla) | Il valore del campo deve corrispondere all'elenco di selezione corrispondente; nello scambio di dati si usa la chiave del valore; in caso di selezione multipla i valori scelti sono separati da virgole |
+| `contact` | Contatto | Per ogni contatto andrebbero utilizzati i campi pertinenti dei contatti; la loro chiave è formata con la chiave del ruolo come prefisso |
+| `country` | Codice paese secondo ISO 3166 | Codice paese a due lettere (alpha-2) secondo ISO 3166, ad esempio «CH» per la Svizzera |
+| `phone` | Numero di telefono | Numero di telefono, ad esempio secondo ITU-T E.164: +41 12 345 67 89 |
+| `email` | Indirizzo e-mail | Indirizzo e-mail secondo RFC 5322, ad esempio «example@mail.ch» |
+| `uuid` | UUID | Identificatore univoco universale secondo ISO/IEC 9834-8, ad esempio «123e4567-e89b-12d3-a456-426614174000» |
+| `year` | AAAA | Anno nel formato AAAA |
+| `date` | GG.MM.AAAA | Data nel formato GG.MM.AAAA |
+| `postalCode` | Codice postale | Stringa di caratteri secondo il sistema nazionale dei codici postali, ad esempio «3000» per Berna |
+| `coordinate` | Coordinata | Coordinata come valore numerico (vedi formato «Valore numerico»); sistema di riferimento WGS84 (EPSG:4326) |
 
 ## Obbligo
 

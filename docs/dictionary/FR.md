@@ -144,7 +144,7 @@ Version: `2.0.0-draft`
 
 | Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Diagnostic polluants | `pollutantReport` | Liste de sélection → [pollutant-report](#list-pollutant-report) | Noyau |  | Obligatoire | Indique s'il existe, pour les éléments concernés, une évaluation de la pollution par un diagnostic polluants |
+| Diagnostic polluants | `pollutantReport` | Liste de sélection → [pollutant-report](#list-pollutant-report) | Noyau | Obligatoire | Obligatoire | Indique s'il existe, pour les éléments concernés, une évaluation de la pollution par un diagnostic polluants |
 | État visuel | `visualCondition` | Liste de sélection → [visual-condition](#list-visual-condition) | Noyau |  | Obligatoire | D'éventuelles précisions sur l'état visuel peuvent être ajoutées dans le champ «Explication de la recommandation» |
 | État fonctionnel | `functionalCondition` | Liste de sélection → [functional-condition](#list-functional-condition) | Noyau |  | Obligatoire | D'éventuelles précisions sur l'état fonctionnel peuvent être ajoutées dans le champ «Explication de la recommandation» |
 | Effort de démontage | `demountability` | Liste de sélection → [demountability](#list-demountability) | Noyau |  | Obligatoire | Se rapporte toujours aux éléments en place dans le bâtiment source. D'éventuelles précisions sur l'effort de démontage peuvent être ajoutées dans le champ «Explication de la recommandation» |
@@ -521,22 +521,22 @@ Classification externe; le Swiss Inv ne contient pas de liste de sélection prop
 
 ## Formats
 
-| Clé | Désignation |
-| --- | --- |
-| `text` | Texte libre (une ligne) |
-| `multiline` | Texte libre (plusieurs lignes) |
-| `number` | Valeur numérique |
-| `boolean` | Oui/Non |
-| `code` | Liste de sélection / Liste de sélection (choix multiple) |
-| `contact` | Contact |
-| `country` | Code pays selon ISO 3166 |
-| `phone` | Numéro de téléphone |
-| `email` | Adresse e-mail |
-| `uuid` | UUID |
-| `year` | AAAA |
-| `date` | JJ.MM.AAAA |
-| `postalCode` | Code postal |
-| `coordinate` | Coordonnée |
+| Clé | Désignation | Définition |
+| --- | --- | --- |
+| `text` | Texte libre (une ligne) | Texte libre; sans retour à la ligne; il est recommandé de ne pas dépasser 255 caractères et d'utiliser des caractères du codage UTF-8 |
+| `multiline` | Texte libre (plusieurs lignes) | Texte libre; retours à la ligne autorisés; il est recommandé d'utiliser des caractères du codage UTF-8 |
+| `number` | Valeur numérique | Valeur numérique avec décimale facultative; l'unité est parfois prescrite; le point est recommandé comme séparateur décimal; pas de lettres, de caractères spéciaux ni de séparateurs de milliers dans la valeur |
+| `boolean` | Oui/Non | Oui ou non; dans l'échange de données sous la forme true ou false |
+| `code` | Liste de sélection / Liste de sélection (choix multiple) | La valeur du champ doit correspondre à la liste de sélection concernée; l'échange de données utilise la clé de la valeur; en cas de sélection multiple, les valeurs choisies sont séparées par des virgules |
+| `contact` | Contact | Pour chaque contact, les champs pertinents des contacts devraient être utilisés; leur clé est formée avec la clé du rôle comme préfixe |
+| `country` | Code pays selon ISO 3166 | Code pays à deux lettres (alpha-2) selon ISO 3166, par exemple «CH» pour la Suisse |
+| `phone` | Numéro de téléphone | Numéro de téléphone, par exemple selon ITU-T E.164: +41 12 345 67 89 |
+| `email` | Adresse e-mail | Adresse e-mail selon RFC 5322, par exemple «example@mail.ch» |
+| `uuid` | UUID | Identifiant unique universel selon ISO/IEC 9834-8, par exemple «123e4567-e89b-12d3-a456-426614174000» |
+| `year` | AAAA | Année au format AAAA |
+| `date` | JJ.MM.AAAA | Date au format JJ.MM.AAAA |
+| `postalCode` | Code postal | Chaîne de caractères selon le système national des numéros postaux, par exemple «3000» pour Berne |
+| `coordinate` | Coordonnée | Coordonnée sous forme de valeur numérique (voir format «Valeur numérique»); système de référence WGS84 (EPSG:4326) |
 
 ## Obligation
 

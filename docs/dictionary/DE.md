@@ -144,7 +144,7 @@ Version: `2.0.0-draft`
 
 | Datenfeld | Key | Format | Ebene | Stufe I | Stufe II | Definition |
 | --- | --- | --- | --- | --- | --- | --- |
-| Schadstoffgutachten | `pollutantReport` | Auswahlliste → [pollutant-report](#list-pollutant-report) | Kern |  | Muss | Angabe, ob für die betroffenen Bauteile eine Beurteilung der Schadstoffbelastung durch ein Schadstoffgutachten vorliegt |
+| Schadstoffgutachten | `pollutantReport` | Auswahlliste → [pollutant-report](#list-pollutant-report) | Kern | Muss | Muss | Angabe, ob für die betroffenen Bauteile eine Beurteilung der Schadstoffbelastung durch ein Schadstoffgutachten vorliegt |
 | Visueller Zustand | `visualCondition` | Auswahlliste → [visual-condition](#list-visual-condition) | Kern |  | Muss | Allfällige Ausführungen zum visuellen Zustand können im Datenfeld «Erläuterung der Empfehlung» ergänzt werden |
 | Funktionaler Zustand | `functionalCondition` | Auswahlliste → [functional-condition](#list-functional-condition) | Kern |  | Muss | Allfällige Ausführungen zum funktionalen Zustand können im Datenfeld «Erläuterung der Empfehlung» ergänzt werden |
 | Demontageaufwand | `demountability` | Auswahlliste → [demountability](#list-demountability) | Kern |  | Muss | Bezieht sich immer auf im Quellobjekt verbaute Bauteile. Allfällige Ausführungen zum Demontageaufwand können im Datenfeld «Erläuterung der Empfehlung» ergänzt werden |
@@ -521,22 +521,22 @@ Externe Klassifikation; im Swiss Inv ist keine eigene Auswahlliste hinterlegt.
 
 ## Formate
 
-| Key | Bezeichnung |
-| --- | --- |
-| `text` | Freitext (einzeilig) |
-| `multiline` | Freitext (mehrzeilig) |
-| `number` | Zahlenwert |
-| `boolean` | Ja/Nein |
-| `code` | Auswahlliste / Auswahlliste (Mehrfachauswahl) |
-| `contact` | Kontakt |
-| `country` | Ländercode nach ISO 3166 |
-| `phone` | Telefonnummer |
-| `email` | E-Mail-Adresse |
-| `uuid` | UUID |
-| `year` | JJJJ |
-| `date` | DD.MM.JJJJ |
-| `postalCode` | Postleitzahl |
-| `coordinate` | Koordinate |
+| Key | Bezeichnung | Definition |
+| --- | --- | --- |
+| `text` | Freitext (einzeilig) | Freitext; keine Umbrüche; empfohlen werden nicht mehr als 255 Zeichen sowie Zeichen innerhalb der UTF-8-Kodierung |
+| `multiline` | Freitext (mehrzeilig) | Freitext; Umbrüche erlaubt; empfohlen werden Zeichen innerhalb der UTF-8-Kodierung |
+| `number` | Zahlenwert | Ein numerischer Wert mit optionaler Dezimalstelle; teilweise ist die Einheit vorgegeben; als Dezimaltrennzeichen wird der Punkt empfohlen; keine Buchstaben, Sonderzeichen oder Tausendertrennzeichen im Wert |
+| `boolean` | Ja/Nein | Ja oder Nein; im Datenaustausch als true oder false |
+| `code` | Auswahlliste / Auswahlliste (Mehrfachauswahl) | Der Feldwert muss der entsprechenden Auswahlliste entsprechen; im Datenaustausch wird der Key des Werts verwendet; bei Mehrfachauswahl werden mehrere gewählte Werte kommagetrennt aufgelistet |
+| `contact` | Kontakt | Für jeden Kontakt sollten die relevanten Datenfelder der Kontakte genutzt werden; ihr Key wird mit dem Key der Rolle als Präfix gebildet |
+| `country` | Ländercode nach ISO 3166 | Ein zweistelliger Ländercode (Alpha-2) nach ISO 3166, zum Beispiel «CH» für Schweiz |
+| `phone` | Telefonnummer | Angabe einer Telefonnummer, zum Beispiel nach ITU-T E.164: +41 12 345 67 89 |
+| `email` | E-Mail-Adresse | Angabe einer E-Mail-Adresse nach RFC 5322, zum Beispiel «example@mail.ch» |
+| `uuid` | UUID | Universell eindeutiger Identifikator nach ISO/IEC 9834-8, zum Beispiel «123e4567-e89b-12d3-a456-426614174000» |
+| `year` | JJJJ | Jahresangabe im Format JJJJ |
+| `date` | DD.MM.JJJJ | Datumsangabe im Format DD.MM.JJJJ |
+| `postalCode` | Postleitzahl | Eine Zeichenkette gemäss dem jeweiligen nationalen Postleitzahlsystem, zum Beispiel «3000» für Bern |
+| `coordinate` | Koordinate | Eine Koordinate als Zahlenwert (siehe Format «Zahlenwert»); Koordinatenreferenzsystem WGS84 (EPSG:4326) |
 
 ## Verpflichtung
 
