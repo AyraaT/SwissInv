@@ -21,6 +21,7 @@ from openpyxl.formatting.rule import FormulaRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter as col
 from openpyxl.worksheet.datavalidation import DataValidation
+from openpyxl.worksheet.formula import ArrayFormula
 
 import i18n
 import swissinv
@@ -265,6 +266,39 @@ class Book:
                     formula=['AND(COUNTA($A%d:$%s%d)>0,%s%d="")' % (r1, lastc, r1, L, r1)], fill=FILL["missing"]))
         ws.column_dimensions["A"].width = 26
 
+    def export(self, comp, source):
+        """Blatt für den Datenaustausch: alle Datenfelder der Audit-Stufen, erste Zeile Keys,
+        Werte von Auswahllisten als Codes, Mehrfachauswahl kommagetrennt, Datum als TT.MM.JJJJ.
+        Die Werte stammen aus dem Blatt mit allen Datenfeldern; das Blatt kann als CSV gespeichert werden."""
+        ws = self.wb.create_sheet(self.x["sheets"]["export"])
+        wanted = {k for p in self.profiles for r in p["requirements"]
+                  if r.get("entity", "component") == "component" for k in r.get("fields") or []}
+        fields = [f for f in comp if f["key"] in wanted]
+        name = "'%s'" % source[fields[0]["key"]][0].replace("'", "''")
+        for c, f in enumerate(fields, start=1):
+            cell = ws.cell(1, c, f["key"])
+            cell.font, cell.fill, cell.border = Font(name="Consolas", bold=True, color="FFFFFF"), FILL["dark"], BOX
+            ws.column_dimensions[col(c)].width = max(14, min(len(f["key"]) + 4, 34))
+            src_col = source[f["key"]][1]
+            spec = self.data["formats"][f["format"]]
+            for r in range(2, FORMULA_ROWS + 2):
+                src = "%s!%s%d" % (name, src_col, r)
+                if spec.get("list") and f.get("list") in self.ranges and not f["key"].endswith("Code"):
+                    labels, keys = self.ranges[f["list"]]
+                    if f.get("multiple"):  # Bezeichnungen mit ; getrennt -> Codes mit , getrennt
+                        text = ('=IF(%s="","",_xlfn.TEXTJOIN(",",TRUE,IF(ISNUMBER(SEARCH(";"&%s&";",";"&SUBSTITUTE(%s,"; ",";")&";")),%s,"")))'
+                                % (src, labels, src, keys))
+                        ws.cell(r, c).value = ArrayFormula("%s%d" % (col(c), r), text)
+                        continue
+                    value = '=IF(%s="","",IFERROR(INDEX(%s,MATCH(%s,%s,0)),%s))' % (src, keys, src, labels, src)
+                elif f["format"] == "date":  # sprachunabhängig, ohne TEXT-Formatcode
+                    value = ('=IF(%s="","",IF(ISNUMBER(%s),TEXT(DAY(%s),"00")&"."&TEXT(MONTH(%s),"00")&"."&YEAR(%s),%s))'
+                             % (src, src, src, src, src, src))
+                else:
+                    value = '=IF(%s="","",%s)' % (src, src)
+                ws.cell(r, c).value = value
+        ws.freeze_panes = "A2"
+
     def fields(self):
         ws = self.wb.create_sheet(self.x["sheets"]["fields"])
         t = self.t
@@ -304,10 +338,11 @@ class Book:
             attach = [r for r in p["requirements"] if r.get("attachment")]
             names.append(self.tr(p["label"]))
             source.update(self.component_sheet(names[-1], [by_key[k] for k in dict.fromkeys(keys)], self.obl[p["profile"]], attach, source))
-        self.component_sheet(self.x["sheets"]["all"], comp, self.ob_max, source=source)
+        everything = self.component_sheet(self.x["sheets"]["all"], comp, self.ob_max, source=source)
+        self.export(comp, everything)
         self.fields()
         sh = self.x["sheets"]
-        order = [sh["guide"], sh["project"]] + names + [sh["all"], sh["fields"], sh["lists"]]
+        order = [sh["guide"], sh["project"]] + names + [sh["all"], sh["export"], sh["fields"], sh["lists"]]
         self.wb._sheets.sort(key=lambda ws: order.index(ws.title))
         self.wb.active = 0
         return self.wb

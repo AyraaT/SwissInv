@@ -116,7 +116,7 @@ for _lang in T:
 # Texte der Excel-Vorlage (docs/excel/<SPRACHE>.xlsx). Blattnamen: höchstens 31 Zeichen, ohne ' : \ / ? * [ ]
 XL = {
     "de": {
-        "sheets": {"guide": "Anleitung", "project": "Projekt", "all": "Bauteile alle Felder", "fields": "Datenfelder", "lists": "Auswahllisten"},
+        "sheets": {"guide": "Anleitung", "project": "Projekt", "all": "Bauteile alle Felder", "export": "Export", "fields": "Datenfelder", "lists": "Auswahllisten"},
         "guide_title": "Swiss Inv – Erfassungsvorlage",
         "guide": [
             "Diese Vorlage wurde automatisch aus dem Datenfeldverzeichnis Swiss Inv erzeugt (Version {v}).",
@@ -126,13 +126,14 @@ XL = {
             "Fehlt in einer begonnenen Zeile eine Muss-Angabe, wird die Zelle farbig markiert.",
             "Datenfelder mit Auswahlliste bieten die Werte aus dem Blatt «Auswahllisten» an. Die Definition eines Datenfelds erscheint als Notiz am Spaltenkopf.",
             "Die technischen Namen (Keys) der Datenfelder stehen im Blatt «Datenfelder».",
+            "Blatt «Export»: die Bauteile mit allen Datenfeldern der Audit-Stufen im Austauschformat des Swiss Inv: erste Zeile mit den Keys, Auswahllisten als Codes, Mehrfachauswahl kommagetrennt, Datum als TT.MM.JJJJ. Es wird automatisch aus dem Blatt «Bauteile alle Felder» befüllt und kann als «CSV UTF-8» gespeichert werden.",
             "Fotos und andere Anhänge sind separat abzugeben; in der Tabelle wird nur der Dateiname eingetragen.",
         ],
         "legend": "Legende", "must": "Muss", "should": "Sollte", "optional": "Optional", "missing": "Muss-Angabe fehlt",
         "role": "Rolle", "multi": "Mehrere Werte mit ; trennen", "file": "Dateiname", "entity": "Bereich", "list": "Auswahlliste", "unit": "Einheit",
     },
     "fr": {
-        "sheets": {"guide": "Guide", "project": "Projet", "all": "Elements tous les champs", "fields": "Champs", "lists": "Listes"},
+        "sheets": {"guide": "Guide", "project": "Projet", "all": "Elements tous les champs", "export": "Export", "fields": "Champs", "lists": "Listes"},
         "guide_title": "Swiss Inv – Modèle de saisie",
         "guide": [
             "Ce modèle a été généré automatiquement à partir du répertoire des champs de données Swiss Inv (version {v}).",
@@ -142,13 +143,14 @@ XL = {
             "Si une indication obligatoire manque dans une ligne commencée, la cellule est mise en couleur.",
             "Les champs avec liste de sélection proposent les valeurs de la feuille «Listes». La définition d'un champ apparaît en note sur l'en-tête de colonne.",
             "Les noms techniques (clés) des champs figurent dans la feuille «Champs».",
+            "Feuille «Export»: les éléments avec tous les champs des niveaux d'audit au format d'échange du Swiss Inv: première ligne avec les clés, listes de sélection sous forme de codes, sélection multiple séparée par des virgules, date au format JJ.MM.AAAA. Elle est remplie automatiquement à partir de la feuille «Elements tous les champs» et peut être enregistrée au format «CSV UTF-8».",
             "Les photos et autres annexes sont à remettre séparément; seul le nom du fichier est saisi dans le tableau.",
         ],
         "legend": "Légende", "must": "Obligatoire", "should": "Recommandé", "optional": "Facultatif", "missing": "Indication obligatoire manquante",
         "role": "Rôle", "multi": "Séparer plusieurs valeurs par ;", "file": "Nom du fichier", "entity": "Domaine", "list": "Liste de sélection", "unit": "Unité",
     },
     "it": {
-        "sheets": {"guide": "Guida", "project": "Progetto", "all": "Componenti tutti i campi", "fields": "Campi", "lists": "Elenchi"},
+        "sheets": {"guide": "Guida", "project": "Progetto", "all": "Componenti tutti i campi", "export": "Esportazione", "fields": "Campi", "lists": "Elenchi"},
         "guide_title": "Swiss Inv – Modello di rilevamento",
         "guide": [
             "Questo modello è stato generato automaticamente dal repertorio dei campi di dati Swiss Inv (versione {v}).",
@@ -158,13 +160,14 @@ XL = {
             "Se in una riga iniziata manca un'indicazione obbligatoria, la cella viene evidenziata a colori.",
             "I campi con elenco di selezione propongono i valori del foglio «Elenchi». La definizione di un campo appare come nota nell'intestazione di colonna.",
             "I nomi tecnici (chiavi) dei campi si trovano nel foglio «Campi».",
+            "Foglio «Esportazione»: i componenti con tutti i campi dei livelli di audit nel formato di scambio dello Swiss Inv: prima riga con le chiavi, elenchi di selezione come codici, selezione multipla separata da virgole, data nel formato GG.MM.AAAA. Viene compilato automaticamente dal foglio «Componenti tutti i campi» e può essere salvato come «CSV UTF-8».",
             "Foto e altri allegati vanno consegnati separatamente; nella tabella si inserisce solo il nome del file.",
         ],
         "legend": "Legenda", "must": "Obbligatorio", "should": "Raccomandato", "optional": "Facoltativo", "missing": "Indicazione obbligatoria mancante",
         "role": "Ruolo", "multi": "Separare più valori con ;", "file": "Nome del file", "entity": "Ambito", "list": "Elenco di selezione", "unit": "Unità",
     },
     "en": {
-        "sheets": {"guide": "Guide", "project": "Project", "all": "Components all fields", "fields": "Data fields", "lists": "Code lists"},
+        "sheets": {"guide": "Guide", "project": "Project", "all": "Components all fields", "export": "Export", "fields": "Data fields", "lists": "Code lists"},
         "guide_title": "Swiss Inv – capture template",
         "guide": [
             "This template was generated automatically from the Swiss Inv data dictionary (version {v}).",
@@ -174,6 +177,7 @@ XL = {
             "If a required value is missing in a row that has been started, the cell is highlighted.",
             "Data fields with a code list offer the values from the sheet «Code lists». The definition of a data field appears as a note on the column header.",
             "The technical names (keys) of the data fields are listed in the sheet «Data fields».",
+            "Sheet «Export»: the components with all data fields of the audit stages in the Swiss Inv exchange format: first row with the keys, code lists as codes, multiple selections separated by commas, dates as DD.MM.YYYY. It is filled automatically from the sheet «Components all fields» and can be saved as «CSV UTF-8».",
             "Photos and other attachments are delivered separately; only the file name is entered in the table.",
         ],
         "legend": "Legend", "must": "Must", "should": "Should", "optional": "Optional", "missing": "Required value missing",
