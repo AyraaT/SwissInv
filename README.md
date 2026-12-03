@@ -12,6 +12,13 @@ Datenstandard für die Wiederverwendung von Bauteilen: Wiederverwendungs-Audit (
 
 Dazu die durchsuchbare Website `docs/index.html` und das [JSON Schema](docs/schema.json) für Software.
 
+## Branches
+
+| Branch | Inhalt |
+| --- | --- |
+| `main` | Datenfeldverzeichnis gemäss Normentwurf: nur die Datenfelder, die im aktuellen Entwurf des Swiss Inv aufgeführt sind. |
+| `dev` | Arbeitsstand: zusätzlich weitere vorgeschlagene Datenfelder, die noch nicht im Normentwurf stehen. |
+
 ## Aufbau
 
 | Ordner | Inhalt |
