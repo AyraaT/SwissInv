@@ -17,8 +17,6 @@ groups:
 - conditions
 - analysis
 - furtherAttributes
-- technical
-- platform
 fields:
 - key: name
   label:

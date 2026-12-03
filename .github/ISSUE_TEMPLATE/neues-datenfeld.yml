@@ -31,7 +31,6 @@ body:
         - "Kontakte"
         - "Quellobjekte"
         - "Re-Use-Bauteile"
-        - "Änderungsprotokoll"
         # GENERIERT:ENDE
     validations:
       required: true
@@ -44,7 +43,6 @@ body:
         - "Freitext (einzeilig)"
         - "Freitext (mehrzeilig)"
         - "Zahlenwert"
-        - "Ja/Nein"
         - "Auswahlliste"
         - "Auswahlliste (Mehrfachauswahl)"
         - "Kontakt"

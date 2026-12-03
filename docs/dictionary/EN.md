@@ -82,7 +82,6 @@ Version: `2.0.0-draft`
 | Building volume | `donorBuildingGvol` | Number [m³] | Core | Should | Should | Volume of the building according to the GWR catalogue of attributes 5.0 (attribute GVOL) or SIA 416 |
 | Floor area | `donorBuildingGarea` | Number [m²] | Core | Should | Should | Floor area of the building according to the GWR catalogue of attributes 5.0 (attribute GAREA) or SIA 416 |
 | Number of full storeys | `donorBuildingGastw` | Number | Core | Should | Should | Number of floors and basements, including ground floor. Source: GWR catalogue of attributes 5.0, attribute GASTW. |
-| Construction date | `donorBuildingConstructionDate` | DD.MM.YYYY | Extension |  |  | Date of completion of the building, where known more precisely than the year of construction |
 
 ### Details
 
@@ -91,11 +90,6 @@ Version: `2.0.0-draft`
 | Previous renovations | `donorBuildingPreviousRenovations` | Free text (multi-line) | Core |  |  | Chronological list of all known conversion works |
 | Access | `donorBuildingAccess` | Free text (multi-line) | Core |  | Must | Information on access that may be relevant for deconstruction logistics (e.g. lift available, at ground level) |
 | Further information | `donorBuildingDetails` | Free text (multi-line) | Core |  |  | Any further information on the donor buildings that may be relevant for reuse |
-| Exceptional events | `donorBuildingSpecialEvents` | Free text (multi-line) | Extension |  |  | Exceptional events that may have affected the condition of the components, for example fire, water damage or a long vacancy |
-| Year of last renovation | `donorBuildingLastRenovationYear` | YYYY | Extension |  |  | Year in which the building was last converted or refurbished |
-| Dismantling from | `donorBuildingDismantlingStartDate` | DD.MM.YYYY | Extension |  |  | Date from which components can be dismantled in the donor building |
-| Dismantling until | `donorBuildingDismantlingEndDate` | DD.MM.YYYY | Extension |  |  | Date by which dismantling of the components must be completed |
-| Attachments | `donorBuildingAttachments` | Free text (multi-line) | Extension |  |  | Name and storage location of documents on the donor building, for example plans or the pollutant report |
 
 ## Data fields Reuse components
 
@@ -197,48 +191,6 @@ Version: `2.0.0-draft`
 | Colour | `color` | Free text (single line) | Extension |  |  | Relevant colours of the component |
 | Weight | `weight` | Number [kg] | Extension |  |  | Weight per unit chosen for the quantity |
 | Exposure in donor building | `exposureInDonorBuilding` | Free text (multi-line) | Extension |  |  | Exposure of the component in the donor building (e.g. weathering) |
-| Zone in building | `zoneInDonorBuilding` | Free text (single line) | Extension |  |  | Zone or area of the donor building to which the component is assigned |
-| Material according to KBOB | `materialKbob` | Free text (multi-line) | Extension |  |  | Materials of the component according to the KBOB list, with their respective shares |
-| Colour as HEX | `colorInHex` | Free text (single line) | Extension |  |  | Colour of the component as a hexadecimal value, for example #A0522D |
-| Warranty | `warranty` | Free text (multi-line) | Extension |  |  | Details of any warranty or guarantee given on the reused component |
-| Original price | `priceOriginal` | Number [CHF] | Extension |  |  | Price of the component when new, in Swiss francs, where known |
-| Defects | `defects` | Free text (multi-line) | Extension |  |  | Known defects of or damage to the component |
-
-### Technical data
-
-| Data field | Key | Format | Layer | Stage I | Stage II | Definition |
-| --- | --- | --- | --- | --- | --- | --- |
-| U-value | `uValue` | Number [W/m²K] | Extension |  |  | Thermal transmittance of the component according to the manufacturer or a measurement |
-| Usable volume in litres | `volumeInLiters` | Number [l] | Extension |  |  | Usable volume of the component in litres, for example for tanks or basins |
-| Usable volume in cubic metres | `volumeInM3` | Number [m³] | Extension |  |  | Usable volume of the component in cubic metres, for example for containers or silos |
-| Electrical connection | `electricConnector` | Free text (single line) | Extension |  |  | Type of electrical connection, for example plug type or fixed connection |
-| Voltage | `electricVoltage` | Number [V] | Extension |  |  | Rated voltage of the component |
-| Electrical power | `electricWatt` | Number [W] | Extension |  |  | Rated power of the component |
-| Current | `electricAmp` | Number [A] | Extension |  |  | Rated current of the component |
-| Kitchen standard | `kitchenNorm` | Free text (single line) | Extension |  |  | Dimensional standard to which kitchen units are built, for example SMS (55 cm) or EURO (60 cm) |
-| Hole spacing | `holeSpacing` | Number [mm] | Extension |  |  | Distance between fixing or connection holes, measured centre to centre |
-
-### Platform
-
-| Data field | Key | Format | Layer | Stage I | Stage II | Definition |
-| --- | --- | --- | --- | --- | --- | --- |
-| Active on platform | `activeOnPlatform` | Yes/No | Extension |  |  | States whether the component is visible on the placement platform |
-| Top offer on platform | `topOfferOnPlatform` | Yes/No | Extension |  |  | States whether the component is featured on the platform |
-| Payment method | `paymentMethod` | Free text (single line) | Extension |  |  | Accepted payment methods, for example invoice or advance payment |
-| Shipping method | `shippingMethod` | Free text (single line) | Extension |  |  | Possible ways of handover or delivery, for example collection or haulier |
-| Reserved stock | `reservedStock` | Number | Extension |  |  | Quantity already reserved for takers, in the chosen unit |
-
-## Data fields Change log
-
-### Change log
-
-| Data field | Key | Format | Layer | Definition |
-| --- | --- | --- | --- | --- |
-| Author | `logAuthor` | Free text (single line) | Extension | Person who made the entry |
-| Date | `logDate` | DD.MM.YYYY | Extension | Date of the event |
-| Event | `logEvent` | Free text (single line) | Extension | What was created or changed, for example «Audit stage I completed» |
-| Phone | `logPhone` | Telephone number | Extension | Telephone number of the author |
-| Email | `logEmail` | Email address | Extension | Email address of the author |
 
 ## Code lists
 
@@ -526,7 +478,6 @@ External classification; Swiss Inv does not hold its own selection list.
 | `text` | Free text (single line) | Free text; no line breaks; no more than 255 characters and characters within UTF-8 encoding are recommended |
 | `multiline` | Free text (multi-line) | Free text; line breaks allowed; characters within UTF-8 encoding are recommended |
 | `number` | Number | A numeric value with optional decimals; the unit is prescribed for some fields; a full stop is recommended as decimal separator; no letters, special characters or thousands separators in the value |
-| `boolean` | Yes/No | Yes or no; exchanged as true or false |
 | `code` | Code list / Code list (multiple choice) | The value must match the corresponding code list; data exchange uses the key of the value; with multiple selection, the chosen values are listed separated by commas |
 | `contact` | Contact | For each contact, the relevant contact fields should be used; their key is formed with the key of the role as prefix |
 | `country` | Country code according to ISO 3166 | A two-letter country code (alpha-2) according to ISO 3166, for example «CH» for Switzerland |
@@ -549,15 +500,9 @@ External classification; Swiss Inv does not hold its own selection list.
 
 | Symbol | Label |
 | --- | --- |
-| mm | Millimetre |
 | cm | Centimetre |
 | m² | Square metre |
 | m³ | Cubic metre |
-| l | Litre |
 | kg | Kilogram |
 | kg CO₂-eq | Kilogram of CO₂ equivalent |
 | CHF | Swiss franc |
-| W/m²K | Watt per square metre kelvin |
-| V | Volt |
-| W | Watt |
-| A | Ampere |

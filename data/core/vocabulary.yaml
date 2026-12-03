@@ -85,21 +85,6 @@ groups:
     fr: Autres attributs
     it: Altri attributi
     en: Further attributes
-  technical:
-    de: Technische Angaben
-    fr: Données techniques
-    it: Dati tecnici
-    en: Technical data
-  platform:
-    de: Plattform
-    fr: Plateforme
-    it: Piattaforma
-    en: Platform
-  changeLog:
-    de: Änderungsprotokoll
-    fr: Journal des modifications
-    it: Registro delle modifiche
-    en: Change log
 formats:
   text:
     label:
@@ -148,21 +133,6 @@ formats:
     excel:
       width: 17
       number_format: General
-  boolean:
-    label:
-      de: Ja/Nein
-      fr: Oui/Non
-      it: Sì/No
-      en: Yes/No
-    definition:
-      de: Ja oder Nein; im Datenaustausch als true oder false
-      fr: Oui ou non; dans l'échange de données sous la forme true ou false
-      it: Sì o no; nello scambio di dati come true o false
-      en: Yes or no; exchanged as true or false
-    schema:
-      type: boolean
-    excel:
-      width: 14
   code:
     label:
       de: Auswahlliste
@@ -352,12 +322,6 @@ obligations:
       en: Recommended in {audit}
     required: false
 units:
-  mm:
-    name:
-      de: Millimeter
-      fr: Millimètre
-      it: Millimetro
-      en: Millimetre
   cm:
     name:
       de: Zentimeter
@@ -376,12 +340,6 @@ units:
       fr: Mètre cube
       it: Metro cubo
       en: Cubic metre
-  l:
-    name:
-      de: Liter
-      fr: Litre
-      it: Litro
-      en: Litre
   kg:
     name:
       de: Kilogramm
@@ -400,27 +358,3 @@ units:
       fr: Franc suisse
       it: Franco svizzero
       en: Swiss franc
-  W/m²K:
-    name:
-      de: Watt pro Quadratmeter und Kelvin
-      fr: Watt par mètre carré-kelvin
-      it: Watt per metro quadrato kelvin
-      en: Watt per square metre kelvin
-  V:
-    name:
-      de: Volt
-      fr: Volt
-      it: Volt
-      en: Volt
-  W:
-    name:
-      de: Watt
-      fr: Watt
-      it: Watt
-      en: Watt
-  A:
-    name:
-      de: Ampere
-      fr: Ampère
-      it: Ampere
-      en: Ampere

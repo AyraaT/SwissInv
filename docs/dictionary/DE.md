@@ -82,7 +82,6 @@ Version: `2.0.0-draft`
 | Gebäudevolumen | `donorBuildingGvol` | Zahlenwert [m³] | Kern | Sollte | Sollte | Volumen des Gebäudes gemäss GWR-Merkmalskatalog 5.0 (Merkmal GVOL) oder SIA 416 |
 | Geschossfläche | `donorBuildingGarea` | Zahlenwert [m²] | Kern | Sollte | Sollte | Geschossfläche des Gebäudes gemäss GWR-Merkmalskatalog 5.0 (Merkmal GAREA) oder SIA 416 |
 | Anzahl Vollgeschosse | `donorBuildingGastw` | Zahlenwert | Kern | Sollte | Sollte | Anzahl Geschosse und Untergeschosse, einschliesslich Erdgeschoss. Quelle: GWR-Merkmalskatalog 5.0, Merkmal GASTW. |
-| Baudatum | `donorBuildingConstructionDate` | DD.MM.JJJJ | Erweiterung |  |  | Datum der Fertigstellung des Gebäudes, sofern genauer bekannt als das Baujahr |
 
 ### Details
 
@@ -91,11 +90,6 @@ Version: `2.0.0-draft`
 | Vergangene Umbaumassnahmen | `donorBuildingPreviousRenovations` | Freitext (mehrzeilig) | Kern |  |  | Chronologische Auflistung aller bekannten Umbaumassnahmen |
 | Erschliessung | `donorBuildingAccess` | Freitext (mehrzeilig) | Kern |  | Muss | Angaben zur Erschliessung, welche für die Rückbaulogistik relevant sein können (z. B. Fahrstuhl vorhanden, ebenerdig) |
 | Weitere Informationen | `donorBuildingDetails` | Freitext (mehrzeilig) | Kern |  |  | Allfällige weitere Informationen zu den Quellobjekten, welche für die Wiederverwendung relevant sein können |
-| Aussergewöhnliche Einzelereignisse | `donorBuildingSpecialEvents` | Freitext (mehrzeilig) | Erweiterung |  |  | Aussergewöhnliche Ereignisse, die den Zustand der Bauteile beeinflusst haben können, zum Beispiel Brand, Wasserschaden oder längerer Leerstand |
-| Jahr der letzten Umbaumassnahme | `donorBuildingLastRenovationYear` | JJJJ | Erweiterung |  |  | Jahr, in dem das Gebäude zuletzt umgebaut oder saniert wurde |
-| Ausbau von | `donorBuildingDismantlingStartDate` | DD.MM.JJJJ | Erweiterung |  |  | Datum, ab dem Bauteile im Quellobjekt ausgebaut werden können |
-| Ausbau bis | `donorBuildingDismantlingEndDate` | DD.MM.JJJJ | Erweiterung |  |  | Datum, bis zu dem der Ausbau der Bauteile abgeschlossen sein muss |
-| Anhänge | `donorBuildingAttachments` | Freitext (mehrzeilig) | Erweiterung |  |  | Bezeichnung und Ablageort von Unterlagen zum Quellobjekt, zum Beispiel Pläne oder Schadstoffgutachten |
 
 ## Datenfelder Re-Use-Bauteile
 
@@ -197,48 +191,6 @@ Version: `2.0.0-draft`
 | Farbe | `color` | Freitext (einzeilig) | Erweiterung |  |  | Relevante Farben des Bauteils |
 | Gewicht | `weight` | Zahlenwert [kg] | Erweiterung |  |  | Gewichtsangabe pro Einheit, welche für die Mengenangabe gewählt wurde |
 | Exposition im Quellobjekt | `exposureInDonorBuilding` | Freitext (mehrzeilig) | Erweiterung |  |  | Exposition des Bauteils im Quellobjekt (z. B. Witterung) |
-| Zone im Gebäude | `zoneInDonorBuilding` | Freitext (einzeilig) | Erweiterung |  |  | Zone oder Bereich des Quellobjekts, dem das Bauteil zugeordnet ist |
-| Material nach KBOB | `materialKbob` | Freitext (mehrzeilig) | Erweiterung |  |  | Materialien des Bauteils nach der KBOB-Liste mit ihrem jeweiligen Anteil |
-| Farbe als HEX | `colorInHex` | Freitext (einzeilig) | Erweiterung |  |  | Farbe des Bauteils als Hexadezimalwert, zum Beispiel #A0522D |
-| Gewährleistung | `warranty` | Freitext (mehrzeilig) | Erweiterung |  |  | Angaben zu einer Gewährleistung oder Garantie auf das wiederverwendete Bauteil |
-| Originalpreis | `priceOriginal` | Zahlenwert [CHF] | Erweiterung |  |  | Neupreis des Bauteils in Schweizer Franken, soweit bekannt |
-| Mängel | `defects` | Freitext (mehrzeilig) | Erweiterung |  |  | Bekannte Mängel oder Schäden des Bauteils |
-
-### Technische Angaben
-
-| Datenfeld | Key | Format | Ebene | Stufe I | Stufe II | Definition |
-| --- | --- | --- | --- | --- | --- | --- |
-| U-Wert | `uValue` | Zahlenwert [W/m²K] | Erweiterung |  |  | Wärmedurchgangskoeffizient des Bauteils gemäss Herstellerangabe oder Messung |
-| Nutzvolumen in Litern | `volumeInLiters` | Zahlenwert [l] | Erweiterung |  |  | Nutzbares Volumen des Bauteils in Litern, zum Beispiel bei Speichern oder Becken |
-| Nutzvolumen in Kubikmetern | `volumeInM3` | Zahlenwert [m³] | Erweiterung |  |  | Nutzbares Volumen des Bauteils in Kubikmetern, zum Beispiel bei Containern oder Silos |
-| Stromanschluss | `electricConnector` | Freitext (einzeilig) | Erweiterung |  |  | Art des Stromanschlusses, zum Beispiel Steckertyp oder Festanschluss |
-| Elektrische Spannung | `electricVoltage` | Zahlenwert [V] | Erweiterung |  |  | Nennspannung des Bauteils |
-| Elektrische Leistung | `electricWatt` | Zahlenwert [W] | Erweiterung |  |  | Nennleistung des Bauteils |
-| Stromstärke | `electricAmp` | Zahlenwert [A] | Erweiterung |  |  | Nennstrom des Bauteils |
-| Küchennorm | `kitchenNorm` | Freitext (einzeilig) | Erweiterung |  |  | Massnorm, nach der Küchenelemente gebaut sind, zum Beispiel SMS (55 cm) oder EURO (60 cm) |
-| Lochabstand | `holeSpacing` | Zahlenwert [mm] | Erweiterung |  |  | Abstand zwischen den Befestigungs- oder Anschlusslöchern, von Mitte zu Mitte gemessen |
-
-### Plattform
-
-| Datenfeld | Key | Format | Ebene | Stufe I | Stufe II | Definition |
-| --- | --- | --- | --- | --- | --- | --- |
-| Aktiviert auf Plattform | `activeOnPlatform` | Ja/Nein | Erweiterung |  |  | Angabe, ob das Bauteil auf der Vermittlungsplattform sichtbar ist |
-| Top-Angebot auf Plattform | `topOfferOnPlatform` | Ja/Nein | Erweiterung |  |  | Angabe, ob das Bauteil auf der Plattform hervorgehoben wird |
-| Zahlungsart | `paymentMethod` | Freitext (einzeilig) | Erweiterung |  |  | Zulässige Zahlungsarten, zum Beispiel Rechnung oder Vorauskasse |
-| Versandart | `shippingMethod` | Freitext (einzeilig) | Erweiterung |  |  | Mögliche Arten der Übergabe oder Lieferung, zum Beispiel Abholung oder Spedition |
-| Reservierte Bestände | `reservedStock` | Zahlenwert | Erweiterung |  |  | Menge, die bereits für Abnehmerinnen reserviert ist, in der gewählten Einheit |
-
-## Datenfelder Änderungsprotokoll
-
-### Änderungsprotokoll
-
-| Datenfeld | Key | Format | Ebene | Definition |
-| --- | --- | --- | --- | --- |
-| Verfasserin | `logAuthor` | Freitext (einzeilig) | Erweiterung | Person, die den Eintrag erstellt hat |
-| Datum | `logDate` | DD.MM.JJJJ | Erweiterung | Datum des Ereignisses |
-| Ereignis | `logEvent` | Freitext (einzeilig) | Erweiterung | Was erstellt oder geändert wurde, zum Beispiel «Audit Stufe I erstellt» |
-| Telefon | `logPhone` | Telefonnummer | Erweiterung | Telefonnummer der Verfasserin |
-| E-Mail | `logEmail` | E-Mail-Adresse | Erweiterung | E-Mail-Adresse der Verfasserin |
 
 ## Auswahllisten
 
@@ -526,7 +478,6 @@ Externe Klassifikation; im Swiss Inv ist keine eigene Auswahlliste hinterlegt.
 | `text` | Freitext (einzeilig) | Freitext; keine Umbrüche; empfohlen werden nicht mehr als 255 Zeichen sowie Zeichen innerhalb der UTF-8-Kodierung |
 | `multiline` | Freitext (mehrzeilig) | Freitext; Umbrüche erlaubt; empfohlen werden Zeichen innerhalb der UTF-8-Kodierung |
 | `number` | Zahlenwert | Ein numerischer Wert mit optionaler Dezimalstelle; teilweise ist die Einheit vorgegeben; als Dezimaltrennzeichen wird der Punkt empfohlen; keine Buchstaben, Sonderzeichen oder Tausendertrennzeichen im Wert |
-| `boolean` | Ja/Nein | Ja oder Nein; im Datenaustausch als true oder false |
 | `code` | Auswahlliste / Auswahlliste (Mehrfachauswahl) | Der Feldwert muss der entsprechenden Auswahlliste entsprechen; im Datenaustausch wird der Key des Werts verwendet; bei Mehrfachauswahl werden mehrere gewählte Werte kommagetrennt aufgelistet |
 | `contact` | Kontakt | Für jeden Kontakt sollten die relevanten Datenfelder der Kontakte genutzt werden; ihr Key wird mit dem Key der Rolle als Präfix gebildet |
 | `country` | Ländercode nach ISO 3166 | Ein zweistelliger Ländercode (Alpha-2) nach ISO 3166, zum Beispiel «CH» für Schweiz |
@@ -549,15 +500,9 @@ Externe Klassifikation; im Swiss Inv ist keine eigene Auswahlliste hinterlegt.
 
 | Zeichen | Bezeichnung |
 | --- | --- |
-| mm | Millimeter |
 | cm | Zentimeter |
 | m² | Quadratmeter |
 | m³ | Kubikmeter |
-| l | Liter |
 | kg | Kilogramm |
 | kg CO₂-eq | Kilogramm CO₂-Äquivalente |
 | CHF | Schweizer Franken |
-| W/m²K | Watt pro Quadratmeter und Kelvin |
-| V | Volt |
-| W | Watt |
-| A | Ampere |

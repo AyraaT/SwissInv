@@ -82,7 +82,6 @@ Version: `2.0.0-draft`
 | Volume du bâtiment | `donorBuildingGvol` | Valeur numérique [m³] | Noyau | Recommandé | Recommandé | Volume du bâtiment selon le catalogue des caractères RegBL 5.0 (caractère GVOL) ou SIA 416 |
 | Surface de plancher | `donorBuildingGarea` | Valeur numérique [m²] | Noyau | Recommandé | Recommandé | Surface de plancher du bâtiment selon le catalogue des caractères RegBL 5.0 (caractère GAREA) ou SIA 416 |
 | Nombre d'étages complets | `donorBuildingGastw` | Valeur numérique | Noyau | Recommandé | Recommandé | Nombre d'étages et de sous-sols, rez-de-chaussée inclus. Source: catalogue des caractères RegBL 5.0, caractère GASTW. |
-| Date de construction | `donorBuildingConstructionDate` | JJ.MM.AAAA | Extension |  |  | Date d'achèvement du bâtiment, si elle est connue plus précisément que l'année de construction |
 
 ### Détails
 
@@ -91,11 +90,6 @@ Version: `2.0.0-draft`
 | Transformations antérieures | `donorBuildingPreviousRenovations` | Texte libre (plusieurs lignes) | Noyau |  |  | Liste chronologique de toutes les transformations connues |
 | Accès | `donorBuildingAccess` | Texte libre (plusieurs lignes) | Noyau |  | Obligatoire | Indications sur la desserte pouvant être pertinentes pour la logistique de déconstruction (p. ex. ascenseur disponible, de plain-pied) |
 | Informations complémentaires | `donorBuildingDetails` | Texte libre (plusieurs lignes) | Noyau |  |  | Autres informations éventuelles sur les bâtiments sources pouvant être pertinentes pour le réemploi |
-| Événements exceptionnels | `donorBuildingSpecialEvents` | Texte libre (plusieurs lignes) | Extension |  |  | Événements exceptionnels ayant pu influencer l'état des éléments, par exemple incendie, dégât d'eau ou vacance prolongée |
-| Année de la dernière transformation | `donorBuildingLastRenovationYear` | AAAA | Extension |  |  | Année de la dernière transformation ou rénovation du bâtiment |
-| Démontage dès le | `donorBuildingDismantlingStartDate` | JJ.MM.AAAA | Extension |  |  | Date à partir de laquelle les éléments peuvent être démontés dans le bâtiment source |
-| Démontage jusqu'au | `donorBuildingDismantlingEndDate` | JJ.MM.AAAA | Extension |  |  | Date à laquelle le démontage des éléments doit être terminé |
-| Annexes | `donorBuildingAttachments` | Texte libre (plusieurs lignes) | Extension |  |  | Désignation et emplacement des documents relatifs au bâtiment source, par exemple plans ou diagnostic polluants |
 
 ## Champs de données Éléments de réemploi
 
@@ -197,48 +191,6 @@ Version: `2.0.0-draft`
 | Couleur | `color` | Texte libre (une ligne) | Extension |  |  | Couleurs pertinentes de l'élément |
 | Poids | `weight` | Valeur numérique [kg] | Extension |  |  | Poids par unité choisie pour l'indication de la quantité |
 | Exposition dans le bâtiment source | `exposureInDonorBuilding` | Texte libre (plusieurs lignes) | Extension |  |  | Exposition de l'élément dans le bâtiment source (p. ex. intempéries) |
-| Zone dans le bâtiment | `zoneInDonorBuilding` | Texte libre (une ligne) | Extension |  |  | Zone ou secteur du bâtiment source auquel l'élément est attribué |
-| Matériau selon KBOB | `materialKbob` | Texte libre (plusieurs lignes) | Extension |  |  | Matériaux de l'élément selon la liste KBOB, avec leur part respective |
-| Couleur en HEX | `colorInHex` | Texte libre (une ligne) | Extension |  |  | Couleur de l'élément en valeur hexadécimale, par exemple #A0522D |
-| Garantie | `warranty` | Texte libre (plusieurs lignes) | Extension |  |  | Indications sur une garantie accordée pour l'élément réemployé |
-| Prix d'origine | `priceOriginal` | Valeur numérique [CHF] | Extension |  |  | Prix à neuf de l'élément en francs suisses, s'il est connu |
-| Défauts | `defects` | Texte libre (plusieurs lignes) | Extension |  |  | Défauts ou dommages connus de l'élément |
-
-### Données techniques
-
-| Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
-| --- | --- | --- | --- | --- | --- | --- |
-| Valeur U | `uValue` | Valeur numérique [W/m²K] | Extension |  |  | Coefficient de transmission thermique de l'élément selon les indications du fabricant ou une mesure |
-| Volume utile en litres | `volumeInLiters` | Valeur numérique [l] | Extension |  |  | Volume utile de l'élément en litres, par exemple pour des réservoirs ou des bassins |
-| Volume utile en mètres cubes | `volumeInM3` | Valeur numérique [m³] | Extension |  |  | Volume utile de l'élément en mètres cubes, par exemple pour des conteneurs ou des silos |
-| Raccordement électrique | `electricConnector` | Texte libre (une ligne) | Extension |  |  | Type de raccordement électrique, par exemple type de fiche ou raccordement fixe |
-| Tension électrique | `electricVoltage` | Valeur numérique [V] | Extension |  |  | Tension nominale de l'élément |
-| Puissance électrique | `electricWatt` | Valeur numérique [W] | Extension |  |  | Puissance nominale de l'élément |
-| Intensité du courant | `electricAmp` | Valeur numérique [A] | Extension |  |  | Courant nominal de l'élément |
-| Norme de cuisine | `kitchenNorm` | Texte libre (une ligne) | Extension |  |  | Norme dimensionnelle des éléments de cuisine, par exemple SMS (55 cm) ou EURO (60 cm) |
-| Entraxe des trous | `holeSpacing` | Valeur numérique [mm] | Extension |  |  | Distance entre les trous de fixation ou de raccordement, mesurée d'axe en axe |
-
-### Plateforme
-
-| Champ | Clé | Format | Niveau | Niveau I | Niveau II | Définition |
-| --- | --- | --- | --- | --- | --- | --- |
-| Activé sur la plateforme | `activeOnPlatform` | Oui/Non | Extension |  |  | Indique si l'élément est visible sur la plateforme de placement |
-| Offre vedette sur la plateforme | `topOfferOnPlatform` | Oui/Non | Extension |  |  | Indique si l'élément est mis en avant sur la plateforme |
-| Mode de paiement | `paymentMethod` | Texte libre (une ligne) | Extension |  |  | Modes de paiement admis, par exemple facture ou paiement anticipé |
-| Mode d'expédition | `shippingMethod` | Texte libre (une ligne) | Extension |  |  | Modes de remise ou de livraison possibles, par exemple retrait ou transporteur |
-| Stocks réservés | `reservedStock` | Valeur numérique | Extension |  |  | Quantité déjà réservée pour des repreneurs, dans l'unité choisie |
-
-## Champs de données Journal des modifications
-
-### Journal des modifications
-
-| Champ | Clé | Format | Niveau | Définition |
-| --- | --- | --- | --- | --- |
-| Auteur | `logAuthor` | Texte libre (une ligne) | Extension | Personne qui a créé l'entrée |
-| Date | `logDate` | JJ.MM.AAAA | Extension | Date de l'événement |
-| Événement | `logEvent` | Texte libre (une ligne) | Extension | Ce qui a été créé ou modifié, par exemple «Audit niveau I établi» |
-| Téléphone | `logPhone` | Numéro de téléphone | Extension | Numéro de téléphone de l'auteur |
-| E-mail | `logEmail` | Adresse e-mail | Extension | Adresse e-mail de l'auteur |
 
 ## Listes de sélection
 
@@ -526,7 +478,6 @@ Classification externe; le Swiss Inv ne contient pas de liste de sélection prop
 | `text` | Texte libre (une ligne) | Texte libre; sans retour à la ligne; il est recommandé de ne pas dépasser 255 caractères et d'utiliser des caractères du codage UTF-8 |
 | `multiline` | Texte libre (plusieurs lignes) | Texte libre; retours à la ligne autorisés; il est recommandé d'utiliser des caractères du codage UTF-8 |
 | `number` | Valeur numérique | Valeur numérique avec décimale facultative; l'unité est parfois prescrite; le point est recommandé comme séparateur décimal; pas de lettres, de caractères spéciaux ni de séparateurs de milliers dans la valeur |
-| `boolean` | Oui/Non | Oui ou non; dans l'échange de données sous la forme true ou false |
 | `code` | Liste de sélection / Liste de sélection (choix multiple) | La valeur du champ doit correspondre à la liste de sélection concernée; l'échange de données utilise la clé de la valeur; en cas de sélection multiple, les valeurs choisies sont séparées par des virgules |
 | `contact` | Contact | Pour chaque contact, les champs pertinents des contacts devraient être utilisés; leur clé est formée avec la clé du rôle comme préfixe |
 | `country` | Code pays selon ISO 3166 | Code pays à deux lettres (alpha-2) selon ISO 3166, par exemple «CH» pour la Suisse |
@@ -549,15 +500,9 @@ Classification externe; le Swiss Inv ne contient pas de liste de sélection prop
 
 | Symbole | Désignation |
 | --- | --- |
-| mm | Millimètre |
 | cm | Centimètre |
 | m² | Mètre carré |
 | m³ | Mètre cube |
-| l | Litre |
 | kg | Kilogramme |
 | kg CO₂-eq | Kilogramme d'équivalent CO₂ |
 | CHF | Franc suisse |
-| W/m²K | Watt par mètre carré-kelvin |
-| V | Volt |
-| W | Watt |
-| A | Ampère |
